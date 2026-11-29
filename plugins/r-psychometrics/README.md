@@ -2,7 +2,7 @@
 
 Research-editable measurement workflows for R: item diagnostics and reliability, exploratory factor analysis, and conventional CFA/basic SEM.
 
-**Release: 0.2.0.** Independently versioned as `r-psychometrics-v0.2.0`, with Codex, Claude Code and Antigravity CLI adapters. Native discovery and sampled behavior are documented in the [release evidence](https://github.com/brianmsm/r-workflow-plugins/blob/r-psychometrics-v0.1.0/docs/research-methods-release-evidence.md); this is not a guarantee that arbitrary generated code is correct.
+**Release: 0.2.1.** Independently versioned as `r-psychometrics-v0.2.1`, with Codex, Claude Code and Antigravity CLI adapters. Native discovery and sampled behavior are documented in the [release evidence](https://github.com/brianmsm/r-workflow-plugins/blob/r-psychometrics-v0.1.0/docs/research-methods-release-evidence.md); this is not a guarantee that arbitrary generated code is correct.
 
 ## Implemented skills
 
@@ -16,7 +16,7 @@ Invoke a skill explicitly, for example `$r-cfa-sem`, or request its task in ordi
 
 ## Working principles
 
-Keep each model's syntax, native fitting call and `summary(..., fit.measures = TRUE, standardized = TRUE)` together. Preserve item/score definitions, identification, estimators, missing-data handling and uncertainty. Use concise on-demand references with runnable synthetic examples; there is no model factory, automatic installer or statistical wrapper layer.
+Keep each model's syntax, native fitting call and `summary(..., fit.measures = TRUE, standardized = TRUE)` together. Preserve item/score definitions, identification, estimators, missing-data handling and uncertainty. The method references describe the expected inputs so the analysis can start with an existing data frame. Follow the linked example data sections to reproduce a synthetic case.
 
 Native model objects and diagnostics are primary. The verified psymetrics layer uses `model_fit()`, `compare_model_fit()`, `model_estimates()` and `compare_model_estimates()` for supported lavaan classes. Comparison tables are descriptive; inferential model comparisons use explicit valid native procedures.
 
@@ -26,9 +26,9 @@ Native model objects and diagnostics are primary. The verified psymetrics layer 
 
 ## Packages and evidence
 
-Examples were executed with R 4.6.1, psych 2.6.9, lavaan 0.7.3, semTools 0.5.10 and psymetrics 0.5.0. dplyr/tidyr support transparent data work. These are tested versions, not commands to change an existing environment. `mirt` belongs to the next bounded IRT slice and is not required for this delivery.
+Examples were executed with R 4.6.1, psych 2.6.9, lavaan 0.7.3, semTools 0.5.10 and psymetrics 0.5.0. dplyr and tidyr support data preparation and item summaries. `mirt` belongs to the next bounded IRT slice and is not required for this delivery.
 
-See [validation](docs/validation.md) for numerical comparisons, negative cases, actual behavioral evidence and remaining limitations. Synthetic checks execute the R blocks in the references, then compare meaningful quantities with native results/formulas:
+See [validation](docs/validation.md) for numerical comparisons, negative cases, actual behavioral evidence and remaining limitations. The synthetic checks run the linked data preparation and the documented analysis blocks, then compare the results with native output or formulas.
 
 ```sh
 Rscript --vanilla plugins/r-psychometrics/tests/synthetic-validation.R plugins/r-psychometrics
@@ -37,13 +37,13 @@ Rscript --vanilla plugins/r-psychometrics/tests/indirect-effects-inference.R
 Rscript --vanilla plugins/r-psychometrics/tests/reporting-metric-validation.R
 ```
 
-The second script uses a separately designed ordinal fixture to check fit families, standardized uncertainty and corrected nesting. The other focused scripts check derived-effect inference and reporting on raw and standardized metrics. Run these commands from the monorepo root with the listed packages available. The tests do not install packages or read external datasets. Test assertions belong to this verification script, not to the researcher-facing analysis examples.
+The second script uses a separately designed ordinal fixture to check fit families, standardized uncertainty and corrected nesting. The other focused scripts check derived-effect inference and reporting on raw and standardized metrics. Run these commands from the monorepo root with the listed packages installed. For a standalone copy, invoke the scripts from that copy and pass the plugin directory as an argument to the synthetic and indirect-effects scripts.
 
 ## Boundaries
 
 [Architecture](docs/architecture.md) defines ownership and [roadmap](docs/roadmap.md) separates the next delivery from advanced deferred methods. Standard invariance and basic unidimensional IRT require additional validated procedures. ESEM, DIF, networks, bifactor/S-1, linking, mixtures, advanced SEM and survey/MI/latent combinations are not covered by the initial support claim.
 
-Source examples are newly written synthetic cases. Private source collections informed reusable workflow requirements only and are not bundled. Host manifests preserve this monorepo's Codex/Claude layout and add the minimal Antigravity adapter; see release evidence for actual native-host coverage.
+Private source collections informed reusable workflow requirements. The examples ship with synthetic data preparation and use public R packages. Host manifests preserve this monorepo's Codex/Claude layout and add the minimal Antigravity adapter. See release evidence for actual native-host coverage.
 
 ## Installation
 
@@ -54,4 +54,4 @@ codex plugin add r-psychometrics@r-workflow-plugins
 claude plugin install --scope user r-psychometrics@r-workflow-plugins
 ```
 
-For Antigravity CLI, install a local directory extracted from `r-psychometrics-v0.2.0` with `agy plugin install <directory>`. See the [agent setup guide](https://github.com/brianmsm/r-workflow-plugins/blob/r-psychometrics-v0.1.0/docs/agent-setup.md) for registration, exact tag extraction and native invocation.
+For Antigravity CLI, install a local directory extracted from `r-psychometrics-v0.2.1` with `agy plugin install <directory>`. See the [agent setup guide](https://github.com/brianmsm/r-workflow-plugins/blob/r-psychometrics-v0.1.0/docs/agent-setup.md) for registration, exact tag extraction and native invocation.

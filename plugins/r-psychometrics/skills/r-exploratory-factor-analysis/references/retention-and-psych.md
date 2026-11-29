@@ -10,34 +10,11 @@ Use common-factor parallel analysis (`fa = "fa"`) and a defensible extraction me
 
 Consider adjacent plausible counts using scree, residual correlations, content coverage, sufficiently defined factors and replication. Do not turn `fa.parallel()`'s suggested number into a compulsory answer. A small Monte Carlo run tests the API, not retention uncertainty in a real application.
 
-## Runnable continuous example
+## Retention and extraction
 
-The invented population has two correlated domains with four indicators each. It is a known synthetic fixture; knowing its generating structure is not evidence for selecting two factors in a new study.
+Use `efa_items`, one row per independent respondent and only the continuous item columns. This example compares one and two common factors on complete records. For a standalone run, start with the [continuous indicator data](example-data.md#continuous-indicators). Its two generating domains provide a check on this illustration. Decide how many factors to retain from the evidence available in the actual study.
 
 ```r
-library(dplyr)
-
-# Transparent population for a small numerical example ----
-set.seed(20311)
-population_efa <- '
-  domain_a =~ 0.8*a1 + 0.7*a2 + 0.9*a3 + 0.6*a4
-  domain_b =~ 0.9*b1 + 0.7*b2 + 0.8*b3 + 0.6*b4
-  domain_a ~~ 1*domain_a
-  domain_b ~~ 1*domain_b
-  domain_a ~~ 0.35*domain_b
-  a1 ~~ 0.36*a1
-  a2 ~~ 0.51*a2
-  a3 ~~ 0.19*a3
-  a4 ~~ 0.64*a4
-  b1 ~~ 0.19*b1
-  b2 ~~ 0.51*b2
-  b3 ~~ 0.36*b3
-  b4 ~~ 0.64*b4
-'
-efa_items <- lavaan::simulateData(
-  population_efa, sample.nobs = 600, meanstructure = TRUE
-) |> as_tibble()
-
 # Retention evidence; use a larger justified run for a final analysis ----
 set.seed(20312)
 parallel_fit <- psych::fa.parallel(

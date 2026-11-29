@@ -3,14 +3,15 @@
 
 args <- commandArgs(trailingOnly = TRUE)
 plugin_root <- if (length(args)) args[[1L]] else "plugins/r-psychometrics"
-reference <- file.path(
-  plugin_root, "skills/r-cfa-sem/references/indirect-effects-inference.md"
+source(file.path(plugin_root, "tests/reference-code.R"))
+references <- file.path(plugin_root, "skills/r-cfa-sem/references")
+setup_path <- file.path(references, "example-data.md")
+setup <- c(
+  reference_code(setup_path, "Continuous mediation data"),
+  reference_code(setup_path, "Ordered mediation data"),
+  reference_code(setup_path, "Observed moderation data")
 )
-lines <- readLines(reference, warn = FALSE)
-starts <- which(lines == "```r")
-ends <- which(lines == "```")
-stopifnot(length(starts) > 0L, length(starts) == length(ends), all(starts < ends))
-code <- unlist(Map(function(start, end) lines[(start + 1L):(end - 1L)], starts, ends))
+code <- c(setup, reference_code(file.path(references, "indirect-effects-inference.md")))
 suppressPackageStartupMessages(library(lavaan))
 invisible(eval(parse(text = code)))
 
@@ -118,11 +119,12 @@ expect_error <- function(expr, text) {
   stopifnot(inherits(caught, "error"), grepl(text, conditionMessage(caught), fixed = TRUE))
 }
 expect_error(
-  sem(model, data = dat, estimator = "MLR", se = "bootstrap"),
+  sem(mediation_model, data = mediation_data, estimator = "MLR", se = "bootstrap"),
   "use ML estimator for bootstrap"
 )
 expect_error(
-  sem(model, data = ord, ordered = ordered_names, estimator = "WLSMV", se = "bootstrap"),
+  sem(mediation_model, data = ordinal_mediation_data, ordered = ordered_names,
+      estimator = "WLSMV", se = "bootstrap"),
   "use (D)WLS estimator for bootstrap"
 )
 
@@ -135,20 +137,21 @@ collect_warnings <- function(expr) {
   list(value = value, warnings = messages)
 }
 
-some_missing <- dat
+some_missing <- mediation_data
 some_missing$y[1:5] <- NA_real_
 changed_missing <- collect_warnings(sem(
-  model, data = some_missing, estimator = "ML", fixed_x = FALSE,
+  mediation_model, data = some_missing, estimator = "ML", fixed_x = FALSE,
   missing = "fiml", test = "scaled.shifted"
 ))
 stopifnot(
   any(grepl("missing will be set", changed_missing$warnings, fixed = TRUE)),
   identical(lavInspect(changed_missing$value, "options")$missing, "listwise"),
-  lavInspect(changed_missing$value, "nobs") == n - 5L
+  lavInspect(changed_missing$value, "nobs") == nrow(mediation_data) - 5L
 )
 
 multiple_tests <- collect_warnings(sem(
-  model, data = dat, estimator = "ML", fixed_x = FALSE, information = "observed",
+  mediation_model, data = mediation_data, estimator = "ML", fixed_x = FALSE,
+  information = "observed",
   test = c("yuan.bentler.mplus", "satorra.bentler")
 ))
 stopifnot(
@@ -159,7 +162,7 @@ stopifnot(
 
 set.seed(20360)
 both <- sem(
-  model, data = dat, estimator = "ML", fixed_x = FALSE,
+  mediation_model, data = mediation_data, estimator = "ML", fixed_x = FALSE,
   test = "yuan.bentler.mplus", se = "bootstrap", bootstrap = 79L,
   se_def = "monte_carlo", monte_carlo = list(R = 200L, seed = 20354L)
 )
@@ -184,7 +187,7 @@ weak <- data.frame(
   y = .4 * middle_small + .15 * x_small + rnorm(n_small)
 )
 stress <- collect_warnings(sem(
-  model, data = weak, estimator = "ML", fixed_x = FALSE,
+  mediation_model, data = weak, estimator = "ML", fixed_x = FALSE,
   se = "bootstrap", bootstrap = 59L
 ))
 stress_draws <- lavInspect(stress$value, "boot")
@@ -215,7 +218,7 @@ stopifnot(
 )
 set.seed(20358)
 fit_bollen_both <- sem(
-  model, data = dat, estimator = "ML", fixed_x = FALSE,
+  mediation_model, data = mediation_data, estimator = "ML", fixed_x = FALSE,
   test = "bollen.stine", se = "bootstrap", bootstrap = 99L
 )
 bollen_draws <- lavInspect(fit_bollen_both, "boot")

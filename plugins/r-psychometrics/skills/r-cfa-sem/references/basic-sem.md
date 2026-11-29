@@ -6,27 +6,19 @@ For a conceptual, specification or results figure, see [path-diagrams.md](path-d
 
 ## Observed-path example
 
-This synthetic complete-data model is saturated. Its perfect global fit is a consequence of zero df, not support for its causal interpretation. Coefficients are a statistical decomposition on the specified linear scale.
+Suppose access to a resource predicts preparation and a later score. Use a data frame named `practice_data` with one row per independent unit and numeric columns `access`, `preparation` and `score`. The [observed-path example data](example-data.md#observed-path-data) supply these inputs and the additional mediator used below. This model is saturated, with zero degrees of freedom. Interpret its coefficients as a statistical decomposition on the specified linear scale.
 
 ```r
 library(lavaan)
-library(dplyr)
-
-set.seed(20351)
-path_data <- tibble(predictor = rnorm(600)) |>
-  mutate(
-    mediator = 0.45 * predictor + rnorm(600),
-    outcome = 0.55 * mediator + 0.20 * predictor + rnorm(600)
-  )
 
 model_path <- '
-  mediator ~ a*predictor
-  outcome ~ b*mediator + direct*predictor
+  preparation ~ a*access
+  score ~ b*preparation + direct*access
   indirect := a*b
   total := direct + a*b
 '
 fit_path <- sem(
-  model_path, data = path_data, estimator = "MLR",
+  model_path, data = practice_data, estimator = "MLR",
   fixed.x = TRUE, meanstructure = TRUE, missing = "fiml"
 )
 summary(fit_path, fit.measures = TRUE, standardized = TRUE,
@@ -47,16 +39,10 @@ The default interval for these defined parameters uses first-order delta uncerta
 
 ## Several routes from the same exposure to the same outcome
 
-Suppose access to a new resource predicts preparation, preparation predicts practice, and both predict a later score. Practice may also depend directly on access. In a linear additive model, trace each directed route once and define its contribution on the same outcome scale per unit of exposure. This synthetic example uses complete independent records.
+Add `practice` to examine its role between access, preparation and the later score. Use the same complete rows of `practice_data`, now including the numeric column `practice`. In the linear additive model, trace each directed route once and define its contribution on the same outcome scale per unit of access. The [observed-path example data](example-data.md#observed-path-data) provide all four columns.
 
 ```r
-set.seed(20353)
-practice_data <- tibble(access = rnorm(500)) |>
-  mutate(
-    preparation = 0.45 * access + rnorm(500),
-    practice = 0.30 * access + 0.40 * preparation + rnorm(500),
-    score = 0.15 * access + 0.35 * preparation + 0.50 * practice + rnorm(500)
-  )
+library(lavaan)
 
 practice_model <- '
   preparation ~ a1*access
@@ -76,24 +62,14 @@ summary(practice_fit, ci = TRUE)
 
 Here the contrast compares the two single-mediator routes. To compare *all* routes through preparation with the practice-only route, the target would also include `via_both` on the preparation side. Specify that choice before inspecting the estimates. A purely parallel model omits the between-mediator regression and its serial product. Decide separately whether the parallel mediators have residual covariance. Estimating the contrast within the same fit preserves the covariance between the products. Separate significance decisions for the two paths do not test their difference. [Preacher and Hayes (2008)](https://doi.org/10.3758/BRM.40.3.879)
 
+With the same complete rows, the one-mediator indirect estimate combines `via_preparation` and `via_both`. Its direct estimate combines the expanded model's `direct` and `via_practice`. The total estimate is shared. These point-estimate identities follow from the recursive linear equations. The expanded model uses an additional observed response, which rules out a likelihood-ratio comparison of the two fits.
+
 ## Confirmatory latent SEM example
 
-The second example treats measurement error in two separately specified factors. It remains a linear single-group model with no cross-loadings or correlated indicator residuals. Marker indicators set the factor scales; structural coefficient units follow those scales. With `std.lv = TRUE` in other structural models, endogenous latent residual variances, not necessarily total variances, can be the scaling quantities.
+Use a data frame named `latent_data` with one row per independent unit, a numeric `predictor`, and numeric indicators `m1` through `m3` and `y1` through `y3`. The [latent SEM example data](example-data.md#latent-sem-data) supply these inputs. This example accounts for measurement error in two separately specified factors. It remains a linear single-group model with no cross-loadings or correlated indicator residuals. Marker indicators set the factor scales; structural coefficient units follow those scales. With `std.lv = TRUE` in other structural models, endogenous latent residual variances, not necessarily total variances, can be the scaling quantities.
 
 ```r
-set.seed(20352)
-latent_predictor <- rnorm(750)
-latent_middle <- 0.50 * latent_predictor + rnorm(750)
-latent_outcome <- 0.40 * latent_middle + 0.25 * latent_predictor + rnorm(750)
-latent_data <- tibble(
-  predictor = latent_predictor,
-  m1 = latent_middle + 0.7 * rnorm(750),
-  m2 = 0.8 * latent_middle + 0.8 * rnorm(750),
-  m3 = 1.1 * latent_middle + 0.6 * rnorm(750),
-  y1 = latent_outcome + 0.7 * rnorm(750),
-  y2 = 0.9 * latent_outcome + 0.8 * rnorm(750),
-  y3 = 0.8 * latent_outcome + 0.8 * rnorm(750)
-)
+library(lavaan)
 
 model_latent_path <- '
   middle =~ m1 + m2 + m3
@@ -129,7 +105,7 @@ latent_path_standardized
 
 In a real study, defend the measurement specification before interpreting structural relations. Distinguish measurement misspecification from structural misspecification. `fixed.x = TRUE` conditions on the fully observed predictor here; inspect deletion and reconsider modeling assumptions if exogenous values are missing. A cluster ID is not just another covariate that repairs dependent observations.
 
-Raw and standardized structural effects answer different metric questions. Keep each CI on its own metric. Treat `std.nox` separately when observed exogenous variables should retain their units. The two examples use different data/models and are **not** candidates for a nested difference test or AIC ranking against each other.
+Raw and standardized structural effects answer different metric questions. Keep each CI on its own metric. Treat `std.nox` separately when observed exogenous variables should retain their units. The latent and observed examples use different samples and variables. Nested difference tests and likelihood criteria require compatible fits to the same observed data.
 
 ## Interpretation limits
 

@@ -10,26 +10,12 @@ For a unidimensional congeneric measurement model, the common variance of the su
 
 For ordinal indicators, `ord.scale = TRUE` targets the observed category-score composite using the Green-Yang correction. `ord.scale = FALSE` concerns the underlying continuous responses. Those values need not match. The observed ordinal route does not validate arbitrary unequal category weights; the example uses consecutive category scores and equal item weights. The current function does not support a composite mixing continuous and ordinal indicators.
 
-## Runnable synthetic examples
+## Continuous indicators
+
+Use an admissible single-factor fit or fit the model below to `reliability_continuous`, with one row per independent respondent and columns `q1`–`q6`. To reproduce both examples, use the [congeneric item data](example-data.md#congeneric-indicators).
 
 ```r
 library(lavaan)
-library(dplyr)
-
-set.seed(20305)
-population_reliability <- '
-  trait =~ 0.8*q1 + 0.7*q2 + 0.65*q3 + 0.9*q4 + 0.6*q5 + 0.75*q6
-  trait ~~ 1*trait
-  q1 ~~ 0.36*q1
-  q2 ~~ 0.51*q2
-  q3 ~~ 0.5775*q3
-  q4 ~~ 0.19*q4
-  q5 ~~ 0.64*q5
-  q6 ~~ 0.4375*q6
-'
-reliability_continuous <- simulateData(
-  population_reliability, sample.nobs = 650, meanstructure = TRUE
-) |> as_tibble()
 
 # Congeneric CFA for the continuous unit-weighted sum ----
 model_reliability <- 'trait =~ q1 + q2 + q3 + q4 + q5 + q6'
@@ -50,12 +36,14 @@ reliability_model_denominator <- semTools::compRelSEM(
 )
 reliability_observed_denominator
 reliability_model_denominator
+```
 
-# Ordered categories, still with the declared unit-weighted sum ----
-reliability_ordinal <- reliability_continuous |>
-  mutate(across(everything(), ~ as.integer(cut(
-    .x, breaks = c(-Inf, -1, -0.2, 0.7, Inf), labels = FALSE
-  ))))
+## Ordered indicators
+
+Use `reliability_ordinal` containing only the six ordered items, with consecutive scores in instrument order. The [same preparation](example-data.md#congeneric-indicators) supplies a four-category version to illustrate reliability on the observed score and latent-response scales.
+
+```r
+library(lavaan)
 
 model_reliability_ordinal <- 'trait =~ q1 + q2 + q3 + q4 + q5 + q6'
 fit_reliability_ordinal <- cfa(

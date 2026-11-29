@@ -22,41 +22,22 @@ A request for ordinal FIML does not determine a substitute. First inspect item/c
 
 Keep any proposed incomplete-data fit conditional until that choice is justified; do not present a convenient fallback as resolved. For comparison, verify compatible analysis rows, categories and estimation inputs; separately assess identification and information adequacy within each model. Equal nominal sample sizes alone are insufficient. Missing exogenous covariates can introduce additional deletion depending on the model options. A sensitivity analysis may be needed when reasonable missingness assumptions differ.
 
-## Runnable synthetic example
+## Inspect and compare two ordered-item models
 
-The population has a known residual association; two otherwise identical candidate models make a legitimate nested comparison possible.
+Use a data frame named `ordinal_cfa_items` with one row per respondent and columns `a1` through `a4` and `b1` through `b4`. Their codes or factor levels must follow the intended category order. The [ordered CFA indicators](example-data.md#ordered-cfa-indicators) supply complete responses in four categories. The models differ by one prespecified residual covariance.
 
 ```r
 library(lavaan)
 library(dplyr)
 library(tidyr)
 
-set.seed(20341)
-population_ordinal_cfa <- '
-  domain_a =~ 0.8*a1 + 0.7*a2 + 0.9*a3 + 0.6*a4
-  domain_b =~ 0.9*b1 + 0.7*b2 + 0.8*b3 + 0.6*b4
-  domain_a ~~ 1*domain_a
-  domain_b ~~ 1*domain_b
-  domain_a ~~ 0.35*domain_b
-  a1 ~~ 0.36*a1
-  a2 ~~ 0.51*a2
-  a3 ~~ 0.19*a3
-  a4 ~~ 0.64*a4
-  b1 ~~ 0.19*b1
-  b2 ~~ 0.51*b2
-  b3 ~~ 0.36*b3
-  b4 ~~ 0.64*b4
-  a2 ~~ 0.20*a4
-'
-ordinal_cfa_items <- simulateData(
-  population_ordinal_cfa, sample.nobs = 1000, meanstructure = TRUE
-) |>
-  as_tibble() |>
-  mutate(across(everything(), ~ as.integer(cut(
-    .x, breaks = c(-Inf, -0.9, -0.1, 0.6, Inf), labels = FALSE
-  ))))
+ordered_items <- c("a1", "a2", "a3", "a4", "b1", "b2", "b3", "b4")
 ordinal_cfa_counts <- ordinal_cfa_items |>
-  pivot_longer(everything(), names_to = "item", values_to = "category") |>
+  select(all_of(ordered_items)) |>
+  pivot_longer(
+    everything(), names_to = "item", values_to = "category",
+    values_transform = list(category = as.character)
+  ) |>
   count(item, category)
 ordinal_cfa_counts
 
@@ -67,7 +48,7 @@ model_ordinal <- '
 '
 fit_ordinal <- cfa(
   model_ordinal, data = ordinal_cfa_items,
-  ordered = c("a1", "a2", "a3", "a4", "b1", "b2", "b3", "b4"),
+  ordered = ordered_items,
   estimator = "WLSMV", parameterization = "delta",
   std.lv = TRUE, missing = "listwise"
 )
@@ -112,7 +93,7 @@ model_ordinal_residual <- '
 '
 fit_ordinal_residual <- cfa(
   model_ordinal_residual, data = ordinal_cfa_items,
-  ordered = c("a1", "a2", "a3", "a4", "b1", "b2", "b3", "b4"),
+  ordered = ordered_items,
   estimator = "WLSMV", parameterization = "delta",
   std.lv = TRUE, missing = "listwise"
 )

@@ -1,6 +1,10 @@
 # Changelog
 
-## [Unreleased]
+## [0.2.1] - 2026-11-29
+
+### Changed
+
+- Started worked examples from declared analysis inputs and moved synthetic data preparation to linked references. The numerical suites run the linked preparation and the analysis blocks.
 
 ## [0.2.0] - 2026-11-28
 

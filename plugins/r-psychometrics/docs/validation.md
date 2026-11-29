@@ -144,3 +144,9 @@ The current worktree was checked with R 4.6.1, lavaan 0.7-3 and psymetrics 0.5.0
 An independent comparison on 99 matched case resamples found that raw indirect estimates agreed across refits but standardized percentile intervals differed when each refit used the resample’s own X variance. The reporting test checks native standardization using the original fixed-exogenous variance.
 
 These are checks of implementation, extraction and algebra on named models. They do not estimate interval coverage, establish causal identification or validate extensions to latent interactions, dependent samples or nonlinear response-scale mediation.
+
+## Example-input reorganization (2026-11-28)
+
+The main synthetic and derived-effects suites passed from a copy of the plugin outside the monorepo. Both execute the linked example data and the published analysis blocks. The independent ordinal and reporting-metric suites also passed.
+
+The one- and two-mediator examples now use the same 500 complete rows. The one-mediator indirect estimate was 0.1883777 with delta SE 0.02823499. The checks recovered it by summing the expanded model's preparation-only and serial routes. They also recovered the one-mediator direct estimate by adding the practice-only route to the expanded direct estimate, and verified that the total was common to both fits. The earlier S01 result above comes from the original draw.

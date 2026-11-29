@@ -10,33 +10,23 @@ The first-order delta method is the default for `:=` when fitting with conventio
 
 A Monte Carlo interval draws the coefficient vector jointly from a multivariate normal distribution centered on the estimates, using their estimated covariance matrix. Evaluate the entire expression in each draw, then take its empirical quantiles. The product distribution can be asymmetric even when the coefficients are approximately normal. This method assumes that the joint normal approximation and fitted covariance are adequate. The simulation uses one model fit. Choose the number of draws for the endpoint precision needed and check stability with another seed or a larger draw count. Increasing draws reduces numerical variation while the sample information and the joint approximation stay the same. Use the same row of draws for every term in a sum or contrast.
 
-The example retains a latent measurement model with positive df so that it can also illustrate global fit tests. The outcome and the predictor are continuous here. The marker loading sets the mediator's metric.
+Use `mediation_data` with a continuous predictor `x`, outcome `y` and mediator indicators `m1` through `m3`. The [continuous mediation example data](example-data.md#continuous-mediation-data) give independent, complete rows. The latent measurement model gives positive degrees of freedom for the global fit tests below. The marker loading sets the mediator's metric.
 
 ```r
 library(lavaan)
 
-set.seed(20354)
-n <- 450L
-x <- rnorm(n)
-middle <- 0.40 * x + 0.7 * (rchisq(n, df = 3) - 3) / sqrt(6)
-y <- 0.35 * middle + 0.15 * x + rnorm(n)
-dat <- data.frame(
-  x, y,
-  m1 = middle + 0.65 * rnorm(n),
-  m2 = 0.8 * middle + 0.60 * rnorm(n),
-  m3 = 1.1 * middle + 0.65 * rnorm(n)
-)
-
-model <- '
+mediation_model <- '
   middle =~ m1 + m2 + m3
   middle ~ a*x
   y ~ b*middle + direct*x
   indirect := a*b
   total := direct + a*b
 '
-fit_delta <- sem(model, data = dat, estimator = "MLR", fixed_x = FALSE)
+fit_delta <- sem(
+  mediation_model, data = mediation_data, estimator = "MLR", fixed_x = FALSE
+)
 fit_mc <- sem(
-  model, data = dat, estimator = "MLR", fixed_x = FALSE,
+  mediation_model, data = mediation_data, estimator = "MLR", fixed_x = FALSE,
   se_def = "monte_carlo", monte_carlo = list(R = 20000L, seed = 20355L)
 )
 
@@ -59,26 +49,24 @@ The estimator for coefficients, the method for their SEs, the global fit test an
 
 Use `yuan.bentler.mplus` to match the MLR test, since lavaan also provides a distinct `yuan.bentler` variant. Compare the original-data solutions and the actual scaled statistics at positive df under the same modeling options. The scaled tests and coefficients agreed in these examples. Bootstrap SEs replace the robust analytic SEs. For other designs or missing-data settings, inspect warnings and effective options. For example, requesting `scaled.shifted` with continuous ML and FIML switched the checked fit to listwise deletion and warned. Multiple adjusted tests can change the information matrix used for the tests. Inspect `lavInspect(fit, "options")` and `lavInspect(fit, "test")` when reproducing an adjusted result. When `se = "bootstrap"` is combined with `se_def = "monte_carlo"`, the bootstrap supplies the defined-parameter inference even if the effective options still list the requested Monte Carlo setting. Fit separately to compare the two approaches.
 
+The continuous fits use `mediation_data` and the mediation model above. For the ordered fits, supply `ordinal_mediation_data` with continuous `x` and ordered `m1`, `m2`, `m3` and `y`. The [ordered mediation example data](example-data.md#ordered-mediation-data) provide a worked version with four categories.
+
 ```r
 set.seed(20356)
 fit_boot <- sem(
-  model, data = dat, estimator = "ML", fixed_x = FALSE,
+  mediation_model, data = mediation_data, estimator = "ML", fixed_x = FALSE,
   test = "yuan.bentler.mplus", se = "bootstrap", bootstrap = 499L
 )
 
-ord <- dat
 ordered_names <- c("m1", "m2", "m3", "y")
-ord[ordered_names] <- lapply(ord[ordered_names], function(z) {
-  ordered(cut(z, breaks = c(-Inf, -0.7, 0, 0.8, Inf), labels = FALSE))
-})
 fit_ordinal <- sem(
-  model, data = ord, ordered = ordered_names, estimator = "WLSMV",
-  fixed_x = FALSE, conditional_x = FALSE
+  mediation_model, data = ordinal_mediation_data, ordered = ordered_names,
+  estimator = "WLSMV", fixed_x = FALSE, conditional_x = FALSE
 )
 set.seed(20357)
 fit_ordinal_boot <- sem(
-  model, data = ord, ordered = ordered_names, estimator = "DWLS",
-  fixed_x = FALSE, conditional_x = FALSE, test = "scaled.shifted",
+  mediation_model, data = ordinal_mediation_data, ordered = ordered_names,
+  estimator = "DWLS", fixed_x = FALSE, conditional_x = FALSE, test = "scaled.shifted",
   se = "bootstrap", bootstrap = 99L
 )
 
@@ -100,7 +88,7 @@ Bollen–Stine resampling transforms continuous data so the fitted model is the 
 ```r
 set.seed(20358)
 fit_bollen_stine <- sem(
-  model, data = dat, estimator = "ML", fixed_x = FALSE,
+  mediation_model, data = mediation_data, estimator = "ML", fixed_x = FALSE,
   test = "bollen.stine", se = "standard", bootstrap = 99L
 )
 lavInspect(fit_bollen_stine, "test")$bollen.stine[c(
@@ -164,15 +152,13 @@ Use the teaching counts here to run the example quickly. For reporting, select e
 
 ## Conditional indirect effects and contrasts
 
-For a continuous moderator `w` on the first leg, with `xw = x * w` and a constant second-leg slope, the conditional indirect effect is `(a0 + aw*w)*b`. Include the interaction and constituent main effects in the moderated equation. Choose meaningful fixed values of `w` in its supported range and describe the original or centered units. The example uses −1, 0 and 1 in the simulated moderator's units. The index `aw*b` expresses the change in the indirect effect per unit increase in the moderator for this linear first-leg interaction.
+For a continuous moderator `w` on the first leg, with `xw = x * w` and a constant second-leg slope, the conditional indirect effect is `(a0 + aw*w)*b`. Include the interaction and constituent main effects in the moderated equation. Choose meaningful fixed values of `w` in its supported range and describe the original or centered units. The example evaluates −1, 0 and 1 in the moderator's units. Use `moderation_data` with numeric variables `x`, `w`, `m` and `outcome`, or use the [observed moderation example data](example-data.md#observed-moderation-data). The index `aw*b` expresses the change in the indirect effect per unit increase in the moderator for this linear first-leg interaction.
 
 ```r
-set.seed(20359)
-w <- rnorm(n)
-xw <- x * w
-m <- 0.4 * x + 0.2 * w + 0.25 * xw + rnorm(n)
-outcome <- 0.5 * m + 0.15 * x + 0.1 * w + 0.1 * xw + rnorm(n)
-moderation_data <- data.frame(x, w, xw, m, outcome)
+library(lavaan)
+
+moderation_data$xw <- with(moderation_data, x * w)
+
 moderation_model <- '
   m ~ a0*x + w + aw*xw
   outcome ~ b*m + direct*x + w + xw

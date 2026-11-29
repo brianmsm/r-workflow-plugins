@@ -10,30 +10,15 @@ With `ordered = TRUE, estimator = "WLSMV"`, lavaan estimates parameters by DWLS 
 
 Oblimin is justified here because the domains may correlate. The version-tested rotation-list syntax exposes the oblique assumption and starts. A fixed seed supports replay of stochastic starts; plausible alternative solutions still require inspection. The default nonnegative-variance bounds can hold an estimate at the boundary, so convergence with a zero uniqueness is not automatically reassuring.
 
-## Runnable synthetic example
+## Category counts, retention and extraction
+
+Use `ordinal_items`, one row per independent respondent and one column per ordered item, with categories in instrument order. For a standalone run, prepare the [ordinal indicator data](example-data.md#ordinal-indicators). The example is complete and uses scores 1–4.
 
 ```r
 library(lavaan)
 library(dplyr)
 library(tidyr)
 
-# Independent synthetic respondents with two correlated domains ----
-set.seed(20321)
-latent_a <- rnorm(800)
-latent_b <- 0.35 * latent_a + sqrt(1 - 0.35^2) * rnorm(800)
-ordinal_items <- tibble(
-  a1 = 0.8 * latent_a + 0.6 * rnorm(800),
-  a2 = 0.7 * latent_a + sqrt(0.51) * rnorm(800),
-  a3 = 0.9 * latent_a + sqrt(0.19) * rnorm(800),
-  a4 = 0.6 * latent_a + 0.8 * rnorm(800),
-  b1 = 0.9 * latent_b + sqrt(0.19) * rnorm(800),
-  b2 = 0.7 * latent_b + sqrt(0.51) * rnorm(800),
-  b3 = 0.8 * latent_b + 0.6 * rnorm(800),
-  b4 = 0.6 * latent_b + 0.8 * rnorm(800)
-) |>
-  mutate(across(everything(), ~ as.integer(cut(
-    .x, breaks = c(-Inf, -0.9, -0.1, 0.6, Inf), labels = FALSE
-  ))))
 ordinal_counts <- ordinal_items |>
   pivot_longer(everything(), names_to = "item", values_to = "category") |>
   count(item, category)

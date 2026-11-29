@@ -10,34 +10,13 @@ Raw alpha describes a unit-weighted sum on the original metric; standardized alp
 
 Item-rest correlations use the other items, avoiding item-total overlap. Inspect them together with item wording, response distributions and the intended subscale. Alpha-if-deleted does not decide whether an item should be removed.
 
-## Runnable synthetic example
+## Key the items and estimate alpha
 
-These six invented items have response categories 1 to 5; q3 and q6 have a declared reverse key. The example requires all six responses for a score and estimates alpha on the same complete cases. This is a transparent illustration, not a recommended missing-item rule for other instruments. The missing pattern is artificial.
+Use `items_raw` with one respondent per row and only the six item columns (`q1`–`q6`). The response categories are 1 to 5; q3 and q6 have a declared reverse key. The example requires all six responses for a score and estimates alpha on the same complete cases. This is a transparent illustration, not a recommended missing-item rule for other instruments. For a standalone run, use the [raw responses with missing items](example-data.md#raw-item-responses).
 
 ```r
 library(dplyr)
 library(tidyr)
-
-# Synthetic responses and original key direction ----
-set.seed(20301)
-trait <- rnorm(480)
-items_positive <- tibble(
-  q1 = 0.8 * trait + rnorm(480),
-  q2 = 0.7 * trait + rnorm(480),
-  q3 = 0.9 * trait + rnorm(480),
-  q4 = 0.6 * trait + rnorm(480),
-  q5 = 0.8 * trait + rnorm(480),
-  q6 = 0.7 * trait + rnorm(480)
-) |>
-  mutate(across(everything(), ~ as.integer(cut(
-    .x, breaks = c(-Inf, -1, -0.3, 0.4, 1.2, Inf), labels = FALSE
-  ))))
-
-items_raw <- items_positive |>
-  mutate(q3 = 6L - q3, q6 = 6L - q6)
-items_raw$q2[1:30] <- NA_integer_
-items_raw$q5[21:50] <- NA_integer_
-items_raw[51, ] <- NA_integer_
 
 # Apply the documented key; retain items_raw ----
 items_scored <- items_raw |>

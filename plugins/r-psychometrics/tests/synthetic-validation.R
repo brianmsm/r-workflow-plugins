@@ -5,22 +5,14 @@
 
 args <- commandArgs(trailingOnly = TRUE)
 plugin_root <- if (length(args)) args[[1]] else "plugins/r-psychometrics"
+source(file.path(plugin_root, "tests/reference-code.R"))
 
 # Execute the actual documented R blocks, not a separately maintained recipe.
-run_reference <- function(relative_path) {
-  lines <- readLines(file.path(plugin_root, relative_path), warn = FALSE)
-  code <- character()
-  in_r <- FALSE
-  for (line in lines) {
-    if (!in_r && identical(line, "```r")) {
-      in_r <- TRUE
-    } else if (in_r && identical(line, "```")) {
-      in_r <- FALSE
-    } else if (in_r) {
-      code <- c(code, line)
-    }
-  }
-  stopifnot(length(code) > 0L, !in_r)
+run_reference <- function(relative_path, example = NULL) {
+  path <- file.path(plugin_root, relative_path)
+  setup_path <- file.path(dirname(path), "example-data.md")
+  setup <- lapply(example, function(section) reference_code(setup_path, section))
+  code <- c(unlist(setup, use.names = FALSE), reference_code(path))
   result <- new.env(parent = globalenv())
   invisible(capture.output(eval(parse(text = code), envir = result)))
   result
@@ -96,7 +88,8 @@ check_comparison <- function(fit1, fit2, fit_table, estimate_table, family) {
 }
 
 # Item key, denominators, alpha and item-rest correlations ----
-item <- run_reference("skills/r-item-and-reliability-analysis/references/items-and-consistency.md")
+item <- run_reference("skills/r-item-and-reliability-analysis/references/items-and-consistency.md",
+  example = "Raw item responses")
 stopifnot(item$score_counts$n_respondents == 480L,
           item$score_counts$n_scored == 429L,
           is.na(item$scores$total[51]),
@@ -120,7 +113,8 @@ cat("EVIDENCE alpha =", format(alpha_formula, digits = 10),
     "; scored N =", item$score_counts$n_scored, "\n")
 
 # CFA-based reliability and native covariance denominators ----
-rel <- run_reference("skills/r-item-and-reliability-analysis/references/model-based-reliability.md")
+rel <- run_reference("skills/r-item-and-reliability-analysis/references/model-based-reliability.md",
+  example = "Congeneric indicators")
 stopifnot(lavaan::lavInspect(rel$fit_reliability_continuous, "post.check"),
           lavaan::lavInspect(rel$fit_reliability_ordinal, "post.check"))
 mat <- lavaan::lavInspect(rel$fit_reliability_continuous, "est")
@@ -145,7 +139,8 @@ cat("EVIDENCE ordinal score reliability =", ordinal_score_reliability,
     "; latent-response reliability =", latent_response_reliability, "\n")
 
 # Continuous EFA: rotation-invariant covariance and structure relationships ----
-efa <- run_reference("skills/r-exploratory-factor-analysis/references/retention-and-psych.md")
+efa <- run_reference("skills/r-exploratory-factor-analysis/references/retention-and-psych.md",
+  example = "Continuous indicators")
 pattern <- unclass(efa$efa_two$loadings)
 factor_cov <- efa$efa_two$Phi
 common_efa <- pattern %*% factor_cov %*% t(pattern)
@@ -159,7 +154,8 @@ stopifnot(efa$efa_two$dof == 13L, all(efa$efa_two$uniquenesses > 0),
 cat("EVIDENCE continuous parallel-analysis suggestion =", efa$parallel_fit$nfact, "\n")
 
 # Ordinal EFA: return classes, estimator/inference and native representation ----
-efa_ord <- run_reference("skills/r-exploratory-factor-analysis/references/ordinal-lavaan.md")
+efa_ord <- run_reference("skills/r-exploratory-factor-analysis/references/ordinal-lavaan.md",
+  example = "Ordinal indicators")
 stopifnot(inherits(efa_ord$efa_ordinal_overview, "efaList"),
           inherits(efa_ord$efa_ordinal, "lavaan"),
           lavaan::lavInspect(efa_ord$efa_ordinal, "converged"),
@@ -184,7 +180,10 @@ cat("EVIDENCE ordinal EFA scaled fit\n")
 print(efa_ord$efa_ordinal_scaled)
 
 # Continuous MLR/FIML CFA and all four psymetrics operations ----
-cont <- run_reference("skills/r-cfa-sem/references/continuous-cfa.md")
+cont <- run_reference(
+  "skills/r-cfa-sem/references/continuous-cfa.md",
+  example = c("Two-domain CFA population", "Continuous CFA indicators")
+)
 stopifnot(lavaan::lavInspect(cont$fit_continuous, "converged"),
           lavaan::lavInspect(cont$fit_continuous, "post.check"),
           lavaan::lavInspect(cont$fit_continuous_residual, "post.check"),
@@ -235,7 +234,10 @@ expect_near(lavaan::coef(fit_ml_check), lavaan::coef(fit_mlr_complete_check),
      "ML and MLR point estimates on identical complete data")
 
 # Ordinal CFA: exact scaled default, distinct optional alternatives and tables.
-ord <- run_reference("skills/r-cfa-sem/references/ordinal-cfa.md")
+ord <- run_reference(
+  "skills/r-cfa-sem/references/ordinal-cfa.md",
+  example = c("Two-domain CFA population", "Ordered CFA indicators")
+)
 stopifnot(lavaan::lavInspect(ord$fit_ordinal, "converged"),
           lavaan::lavInspect(ord$fit_ordinal, "post.check"),
           lavaan::lavInspect(ord$fit_ordinal_residual, "post.check"))
@@ -284,7 +286,10 @@ cat("EVIDENCE issue 55 component =", raw_table$Component[cov_row],
     "; covariance =", native_covariance, "; correlation =", native_correlation, "\n")
 
 # Basic SEM: native regression reference and a direct delta-method identity.
-sem_case <- run_reference("skills/r-cfa-sem/references/basic-sem.md")
+sem_case <- run_reference(
+  "skills/r-cfa-sem/references/basic-sem.md",
+  example = c("Observed-path data", "Latent SEM data")
+)
 check_estimates(sem_case$fit_path, sem_case$path_estimates)
 check_estimates(sem_case$fit_latent_path, sem_case$latent_path_raw)
 check_estimates(sem_case$fit_latent_path, sem_case$latent_path_standardized, "std.all")
@@ -292,10 +297,10 @@ check_fit(sem_case$fit_latent_path, sem_case$latent_path_fit, "scaled")
 stopifnot(lavaan::lavInspect(sem_case$fit_latent_path, "post.check"),
           lavaan::fitMeasures(sem_case$fit_path, "df") == 0L)
 path_coef <- lavaan::coef(sem_case$fit_path)
-lm_a <- stats::lm(mediator ~ predictor, data = sem_case$path_data)
-lm_b <- stats::lm(outcome ~ mediator + predictor, data = sem_case$path_data)
-expect_near(path_coef["a"], stats::coef(lm_a)["predictor"], "path a versus native lm")
-expect_near(path_coef[c("b", "direct")], stats::coef(lm_b)[c("mediator", "predictor")],
+lm_a <- stats::lm(preparation ~ access, data = sem_case$practice_data)
+lm_b <- stats::lm(score ~ preparation + access, data = sem_case$practice_data)
+expect_near(path_coef["a"], stats::coef(lm_a)["access"], "path a versus native lm")
+expect_near(path_coef[c("b", "direct")], stats::coef(lm_b)[c("preparation", "access")],
      "path b/direct versus native lm")
 indirect <- sem_case$path_native[sem_case$path_native$lhs == "indirect" &
                                  sem_case$path_native$op == ":=", ]
@@ -326,6 +331,12 @@ paths <- lavaan::parameterEstimates(sem_case$practice_fit)
 derived <- paths[paths$op == ":=", ]
 stopifnot(setequal(derived$lhs, names(expected)))
 expect_near(derived$est, expected[derived$lhs], "multiple routes, total and contrast")
+expect_near(indirect$est, route_one + route_both, "one-mediator indirect includes both preparation routes")
+expect_near(path_coef["direct"], lavaan::coef(sem_case$practice_fit)["direct"] + route_two,
+            "one-mediator direct includes the practice-only route")
+expect_near(sem_case$path_native$est[sem_case$path_native$lhs == "total" &
+                                     sem_case$path_native$op == ":="],
+            expected["total"], "same total in the one- and two-mediator models")
 # Differentiate a1*b1 - a2*b2 in the same order as the covariance submatrix.
 gradient <- c(a1 = unname(outcome["preparation"]), b1 = a1,
               a2 = -unname(outcome["practice"]), b2 = -unname(second["access"]))
