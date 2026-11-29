@@ -33,13 +33,13 @@ Prefer Quarto cell options as comments at the top of executable blocks. This pat
 
 ````markdown
 ```{r}
-#| label: fig-sales-trend
+#| label: fig-passengers
 #| echo: false
 #| warning: false
 #| message: false
-#| fig-cap: "Monthly sales trend."
+#| fig-cap: "Monthly airline passengers (thousands)."
 
-plot(sales$date, sales$value, type = "l")
+plot(datasets::AirPassengers, ylab = "Passengers (thousands)")
 ```
 ````
 
@@ -68,17 +68,17 @@ Use type-specific label prefixes:
 - Equations: `eq-`
 - Sections: `sec-`
 
-Figure and table cross-references normally include the localized type name. Prefer a sentence such as `See @fig-sales-trend` over adding another literal "Figure" before the reference; inspect the rendered wording when localization matters.
+Figure and table cross-references normally include the localized type name. Prefer a sentence such as `See @fig-passengers` over adding another literal "Figure" before the reference; inspect the rendered wording when localization matters.
 
 Examples:
 
 ````markdown
-See @fig-sales-trend for the monthly pattern.
+See @fig-passengers for the monthly pattern.
 
 ```{r}
-#| label: fig-sales-trend
-#| fig-cap: "Monthly sales trend."
-plot(sales$date, sales$value, type = "l")
+#| label: fig-passengers
+#| fig-cap: "Monthly airline passengers (thousands)."
+plot(datasets::AirPassengers, ylab = "Passengers (thousands)")
 ```
 ````
 
@@ -99,7 +99,7 @@ For a Markdown table:
 See @tbl-summary.
 ```
 
-For a computational table:
+For a computational table, let an earlier analysis cell produce `summary_table`, a table of group summaries. The display cell then supplies the label and caption:
 
 ````markdown
 ```{r}
