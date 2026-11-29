@@ -43,7 +43,7 @@ When revising a supplied classroom script, **inspect the latest file and preserv
 
 ## Keep classroom inputs self-contained
 
-- Make the student script or notebook runnable from the **lesson folder** with documented local `data/` files where practical. A verified small dataset can be simpler than dependencies on undistributed parent folders.
+- Make the student script or notebook runnable from the **lesson folder** with documented local `data/` files where practical. When students are learning an analysis, start with the course data or a suitable dataset from an available package. A verified local extract works when the original source is unavailable to students. Show how the data are generated when students need to inspect or change that process.
 - Follow the course’s data-inspection order. Preview the raw file when helpful and verify any column-range selectors against the actual data.
 - Select fields in the call that needs them. When tidying an existing script, trace any column-only copy through its consumers: if summaries, transformations and formula-based models can use the original table with identical results, remove the redundant copy. Preserve selections that define a score, sample, analysis matrix or intentional teaching object. Keep meaningful derived variables and eligible samples visible where students first need them.
 - Make the entry point and any standalone practice file obvious; distribute only learner-facing files that serve a distinct purpose.
@@ -54,6 +54,8 @@ When revising a supplied classroom script, **inspect the latest file and preserv
 - An optional script that uses objects from the main script must state **run the main script first** and have a name describing its actual content.
 
 ## Keep teacher evidence separate
+
+When a brief specifies population parameters, check the generating equation and allow the realized estimates to vary. Choose a seed before inspecting the estimates. If the teaching objective requires a particular sample pattern, document the selection criterion in the instructor material.
 
 Long Monte Carlo runs, seed sweeps, validation logs, checksums, complex diagnostics, and answer keys may stay in teacher artifacts. **Do not delete substantive research computations** to shorten the student-facing script; separate the audience-facing path while preserving the evidence.
 

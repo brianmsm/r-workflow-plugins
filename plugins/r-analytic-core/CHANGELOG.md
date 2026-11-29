@@ -2,7 +2,9 @@
 
 All notable changes to `r-analytic-core` will be documented here. Versions and tags are independent of other plugins.
 
-## [Unreleased]
+## [0.1.4] - 2026-11-29
+
+- Clarified how to use existing research or classroom data in worked examples and when learners need to see the generator. Distinguished requested population parameters from deliberately selected sample patterns.
 
 ## [0.1.3] - 2026-11-28
 
