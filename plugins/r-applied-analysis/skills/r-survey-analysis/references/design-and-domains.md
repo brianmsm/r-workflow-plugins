@@ -19,23 +19,11 @@ Inspect PSUs per stratum and the design's actual df, not just the record count. 
 
 Here PSU IDs repeat across strata; `nest = TRUE` relabels them. It does not correct genuinely wrong IDs. The data have four sampled PSUs per stratum and four records per PSU. There is no asserted FPC.
 
+To reproduce the example, create `survey_data` with the [synthetic input setup](example-data.md). For an actual survey, identify the equivalent design columns from its sampling documentation before declaring the design.
+
 ```r
 library(dplyr)
 
-survey_data <- tidyr::expand_grid(
-  stratum = factor(c("S1", "S2")), psu = 1:4, person = 1:4
-) |>
-  mutate(
-    weight = if_else(stratum == "S1", 2, 3),
-    x = person + psu / 4,
-    score = 10 + 2 * x + 3 * (stratum == "S2") +
-      c(-4, -1, 2, 5)[psu] + c(-1, 1, -0.5, 0.5)[person],
-    event = as.integer((person + psu + as.integer(stratum)) %% 3 == 0),
-    domain = psu <= 3 & person <= 2,
-    score_observed = if_else(psu == 3 & person == 2, NA_real_, score),
-    observed_score = as.integer(!is.na(score_observed)),
-    eligible = 1
-  )
 psu_counts <- survey_data |>
   distinct(stratum, psu) |>
   count(stratum, name = "n_psu")
@@ -58,12 +46,12 @@ Read degrees of freedom from the actual domain object. A domain can have fewer c
 
 `survey::SE()` can return a matrix, not a named vector. Inspect its shape rather than assuming `SE(statistic)[["term"]]` works. For a native single-statistic object, pair `names(coef(statistic))` and `as.numeric(coef(statistic))` with `sqrt(diag(vcov(statistic)))` in coefficient order; establish correspondence before combining different objects.
 
-Build the design on the full sampled records covered by the sampling documentation, with valid design metadata, then subset the design. Express analytic eligibility as a domain when appropriate. PSUs with no domain members still contribute zeros to the parent design's domain variance calculation. Rebuilding from filtered rows can discard that information.
+Build the design on the full sampled records covered by the sampling documentation, with valid design metadata, then subset the design. Here `domain` identifies eligible respondents, `event` is a 0/1 outcome, and `score_observed` contains the recorded scores including missing responses. Express analytic eligibility as a domain when appropriate. PSUs with no domain members still contribute zeros to the parent design's domain variance calculation. Rebuilding from filtered rows can discard that information.
 
 ```r
-domain_design <- subset(survey_design, domain)
-domain_counts <- survey_data |>
-  filter(domain) |>
+domain_design <- subset(survey_design, domain) |>
+  update(eligible = 1L, observed_score = as.integer(!is.na(score_observed)))
+domain_counts <- model.frame(domain_design) |>
   summarise(
     n_eligible = n(),
     n_observed = sum(observed_score),

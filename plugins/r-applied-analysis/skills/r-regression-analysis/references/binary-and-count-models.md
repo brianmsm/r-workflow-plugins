@@ -6,17 +6,11 @@ Read for ordinary independent-observation binary logit or Poisson models. Valida
 
 For a 0/1 outcome, 1 is the modeled event. A factor outcome's first level represents failure in native binomial GLMs; make this choice explicit. Check events/non-events, sample selection, separation, convergence, functional form on the link scale and influential observations. A finite output table alone does not rule out separation. Penalized separation remedies require a separately justified estimator.
 
-The synthetic data contain 200 independent-observation records: observed event proportions are 0.20 and 0.40, balanced over `x`. The fitted coefficient is a conditional log odds ratio; exponentiation is an odds ratio, not a risk ratio.
+Use one row per independent observation with `event`, `group` and `x`. To reproduce the 200-record example with event proportions 0.20 and 0.40, create `binary_data` with the [binary logit setup](example-data.md#binary-logit). The fitted group coefficient is a conditional log odds ratio. Its exponentiated value is an odds ratio.
 
 ```r
 library(dplyr)
 library(ggplot2)
-
-binary_data <- tidyr::expand_grid(
-  group = factor(c("Control", "Program"), levels = c("Control", "Program")),
-  x = c(-1, 1), row = 1:50
-) |>
-  mutate(event = as.integer(row <= if_else(group == "Control", 10, 20)))
 
 binary_counts <- binary_data |>
   group_by(group) |>
@@ -88,14 +82,9 @@ This is one prespecified contrast. It is not automatically a population-average 
 
 A count is not a continuous score. For a rate model require positive exposure and retain its units in `offset(log(exposure))`; the offset coefficient is fixed at one. Modeling a precomputed rate with an ordinary Poisson likelihood loses the count/exposure structure.
 
-```r
-set.seed(6301)
-count_data <- tidyr::expand_grid(
-  group = factor(c("Control", "Program"), levels = c("Control", "Program")),
-  exposure = c(1, 2, 3), replicate = 1:12
-) |>
-  mutate(events = rpois(n(), lambda = exposure * if_else(group == "Control", 2, 3)))
+Use `events`, `exposure` and `group` for each observation. To reproduce the example, create `count_data` with the [Poisson counts setup](example-data.md#poisson-counts).
 
+```r
 count_fit <- stats::glm(
   events ~ group + offset(log(exposure)),
   data = count_data, family = poisson(link = "log"), na.action = na.exclude

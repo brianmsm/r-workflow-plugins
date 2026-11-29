@@ -1,7 +1,7 @@
 # Numerical validation of documented synthetic examples.
 # From the repository root:
 # Rscript --vanilla plugins/r-applied-analysis/tests/numerical-validation.R plugins/r-applied-analysis
-# This developer-only runner reads only these six plugin references.
+# This developer-only runner reads the named references in dependency order.
 # Assertions belong to this test, not to generated researcher analysis scripts.
 
 plugin_root <- commandArgs(trailingOnly = TRUE)[1]
@@ -9,8 +9,10 @@ if (is.na(plugin_root)) stop("Supply the plugin directory as the only argument."
 reference_paths <- c(
   "skills/r-descriptive-and-comparative-analysis/references/denominators-and-comparisons.md",
   "skills/r-descriptive-and-comparative-analysis/references/correlation-and-rank-methods.md",
+  "skills/r-regression-analysis/references/example-data.md",
   "skills/r-regression-analysis/references/linear-models-and-contrasts.md",
   "skills/r-regression-analysis/references/binary-and-count-models.md",
+  "skills/r-survey-analysis/references/example-data.md",
   "skills/r-survey-analysis/references/design-and-domains.md",
   "skills/r-survey-analysis/references/regression-and-reporting.md"
 )

@@ -1,6 +1,6 @@
 # Survey regression and reporting
 
-Read for associations or contrasts under an already established probability-sample design. Use [design-and-domains.md](design-and-domains.md) to construct/check the design; its synthetic setup supplies `survey_design` for these examples.
+Read for associations or contrasts under an established probability-sample design. To reproduce these examples, follow the linked data setup and design declaration under [A synthetic Taylor design](design-and-domains.md#a-synthetic-taylor-design) to create `survey_design`.
 
 ## Fit on the design
 

@@ -1,6 +1,11 @@
 # Changelog
 
-## [Unreleased]
+## [0.1.3] - 2026-11-29
+
+### Changed
+
+- Matched signed contrast weights to the group labels in the fitted grid so reversing the factor order preserves the reported direction.
+- Linked to optional synthetic inputs from the ordinary regression and survey examples so the analysis references can start with the prepared data.
 
 ## [0.1.2] - 2026-11-28
 

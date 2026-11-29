@@ -6,22 +6,11 @@ Read for ordinary independent-observation linear models and interactions. Decide
 
 Prespecify the adjustment set from subject knowledge and design. Check functional form instead of categorizing continuous predictors by convenience. Compare models on a common outcome/sample when comparison requires it; a different complete-case set can change the estimand. Keep the number excluded and reasons visible.
 
-The synthetic model has a group-by-baseline interaction. `groupProgram` is the Program-minus-Control difference at baseline zero; the difference changes with baseline. The model is intentionally explicit.
+Use one row per independent observation with `score`, `baseline` and `group`, with Control as the reference group here. For a runnable example, create `linear_data` with the [linear interaction setup](example-data.md#linear-interaction). In the model, `groupProgram` is the Program-minus-Control difference at baseline zero, and that difference varies with baseline.
 
 ```r
 library(dplyr)
 library(ggplot2)
-
-linear_data <- tidyr::expand_grid(
-  group = factor(c("Control", "Program"), levels = c("Control", "Program")),
-  baseline = seq(-2, 2),
-  replicate = 1:4
-) |>
-  mutate(
-    score = 40 + 3 * baseline + 4 * (group == "Program") +
-      1.5 * baseline * (group == "Program") +
-      c(-2, -1, 1, 2)[replicate] * (1 + 0.25 * baseline)
-  )
 
 linear_sample <- linear_data |>
   filter(!is.na(score), !is.na(baseline), !is.na(group))
@@ -93,8 +82,11 @@ linear_grid <- emmeans::emmeans(
   at = list(baseline = c(-1, 0, 1)),
   weights = "equal", vcov. = linear_vcov_hc3
 )
+# emmeans applies custom weights in the displayed group order.
+group_weights <- c(Control = -1, Program = 1)
+grid_groups <- unique(as.character(as.data.frame(linear_grid)$group))
 linear_contrasts <- emmeans::contrast(
-  linear_grid, method = list("Program - Control" = c(-1, 1))
+  linear_grid, method = list("Program - Control" = unname(group_weights[grid_groups]))
 )
 linear_contrast_table <- as.data.frame(summary(
   linear_contrasts, by = NULL, infer = c(TRUE, TRUE), adjust = "bonferroni"
@@ -125,8 +117,10 @@ linear_slopes <- emmeans::emtrends(
 linear_slope_table <- as.data.frame(confint(
   linear_slopes, level = 0.95, adjust = "none"
 ))
+slope_weights <- c(Control = -1, Program = 1)
+slope_groups <- as.character(linear_slope_table$group)
 linear_slope_difference <- emmeans::contrast(
-  linear_slopes, method = list("Program - Control" = c(-1, 1))
+  linear_slopes, method = list("Program - Control" = unname(slope_weights[slope_groups]))
 )
 summary(linear_slope_difference, infer = c(TRUE, TRUE), level = 0.95, adjust = "none")
 
@@ -140,6 +134,8 @@ slope_plot <- ggplot(linear_slope_table, aes(group, baseline.trend)) +
   theme_minimal()
 slope_plot
 ```
+
+When adapting a signed contrast, match the weights to the group labels in the returned grid. For Program minus Control, check that the estimated difference equals the reported Program slope minus the reported Control slope before reporting its interval.
 
 The contrast plot addresses group differences at selected baseline values. The slope plot addresses change per baseline unit within group. Use predictions with uncertainty when the question concerns fitted outcome levels. For interacting continuous predictors, evaluate the requested slope or contrast at supported moderator values with `at = list(...)`; a fitted curve over a grid needs the same support checks and a clear label for pointwise or simultaneous intervals.
 

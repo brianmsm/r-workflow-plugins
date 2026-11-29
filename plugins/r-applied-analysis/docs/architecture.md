@@ -8,7 +8,7 @@ The three entry points separate actual user tasks. Descriptives/comparisons owns
 
 ## Internal organization
 
-Each `SKILL.md` establishes scope, decision points and conditional reading. Each reference keeps native specification, estimation and interpretation together. A small developer test executes documented synthetic code and checks substantive numerical invariants. It is deliberately separate from user-facing analysis recipes.
+Each `SKILL.md` establishes scope, decision points and conditional reading. Analysis references keep native specification, estimation and interpretation together. Short tables and vectors stay inline when their values illustrate denominators or ties. Regression and survey references link to optional synthetic input preparation in their own skills. A small developer test executes documented synthetic code and checks substantive numerical invariants. It is deliberately separate from user-facing analysis recipes.
 
 No runtime script, universal result extractor, model factory, shared environment loader, empty asset directory or generic routing skill is provided. Plugin-level docs record scope, staged work and evidence. Existing Codex/Claude manifests remain thin distribution metadata.
 
