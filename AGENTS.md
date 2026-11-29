@@ -26,6 +26,6 @@ Before changing repository structure, naming conventions, or release/versioning 
 
 Check `git status` before editing; preserve unrelated uncommitted work and keep raw/local QA artifacts out of public releases.
 
-For intentional cross-plugin design choices (interactive research, classroom scripts, temporary QA and scientific slides), see [current design decisions](docs/architecture.md#current-cross-plugin-authoring-decisions) before proposing an apparent consistency fix.
+For intentional cross-plugin design choices (worked examples and their inputs, interactive research, classroom scripts, temporary QA and scientific slides), see [current design decisions](docs/architecture.md#current-cross-plugin-authoring-decisions) before proposing an apparent consistency fix.
 
 For plugin-specific growth plans, check the plugin's own `docs/architecture.md` and `docs/roadmap.md` when they exist.
