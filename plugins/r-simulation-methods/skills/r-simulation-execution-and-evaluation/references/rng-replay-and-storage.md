@@ -18,7 +18,7 @@ Methods should see the same dataset. If their fitting algorithms also use random
 
 Enable `control = list(store_Random.seeds = TRUE)` when exact replay is needed. This also stores seeds for accepted records representing a failed method. Engine error seeds alone cannot recover these status-coded failures.
 
-For the numeric starter route:
+In the session holding the [starter study](../assets/bernoulli-slope-study.R), reuse its fitted `study`, ordered `Design`, callbacks and `fixed_objects` for replay:
 
 ```r
 stored <- SimExtract(study, "random.seeds")
