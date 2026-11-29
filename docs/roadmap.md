@@ -12,13 +12,13 @@ The table below lists the current releases. Missing-data, mixed-model, invarianc
 
 | Plugin | Intended role | Examples, not a committed skill list | State |
 | --- | --- | --- | --- |
-| `r-analytic-core` | Research-first, locally editable analytical R code | One core skill; optional future specialized workflows | **Tagged v0.1.3** |
+| `r-analytic-core` | Research-first, locally editable analytical R code | One core skill; optional future specialized workflows | **Tagged v0.1.4** |
 | `r-data-wrangling` | Preserve and transform research data meanings | Import/types/labels; recoding, joins, reshaping and aggregation | **Released v0.1.0 (2 skills)** |
-| `r-applied-analysis` | Statistical analysis applied to research questions | Descriptives, ordinary regression and complex-survey inference; next: missing-data and mixed-model skills | **Released v0.1.2 (3 skills)** |
-| `r-psychometrics` | Measurement modeling and interpretation | Item/reliability, EFA including ordinal WLSMV, conventional CFA and basic SEM; next: invariance and IRT | **Released v0.2.0 (3 skills)** |
-| `r-simulation-methods` | Simulation designs and Monte Carlo evaluation | ADEMP, SimDesign, failure-aware bias/RMSE/coverage/MCSE and explicit RNG; advanced infrastructure deferred | **Released v0.1.0 (2 skills)** |
+| `r-applied-analysis` | Statistical analysis applied to research questions | Descriptives, ordinary regression and complex-survey inference; next: missing-data and mixed-model skills | **Released v0.1.3 (3 skills)** |
+| `r-psychometrics` | Measurement modeling and interpretation | Item/reliability, EFA including ordinal WLSMV, conventional CFA and basic SEM; next: invariance and IRT | **Released v0.2.1 (3 skills)** |
+| `r-simulation-methods` | Simulation designs and Monte Carlo evaluation | ADEMP, SimDesign, failure-aware bias/RMSE/coverage/MCSE and explicit RNG; advanced infrastructure deferred | **Released v0.1.1 (2 skills)** |
 | `r-package-development` | Build and maintain R packages | API design; roxygen2; testthat; pkgdown; CI | Planned |
-| `quarto-publishing` | Quarto-first, engine-aware document and publication workflows | Six skills: QMD; formats; reports; slides; computation; rendering | **Tagged v0.2.5** |
+| `quarto-publishing` | Quarto-first, engine-aware document and publication workflows | Six skills: QMD; formats; reports; slides; computation; rendering | **Tagged v0.2.6** |
 | `quarto-bento` | Independent companion for the Quarto-Bento application | One workflow skill; sync/recovery, animation migration and conditional app 0.2 composition/widget guidance | **Tagged v0.2.1** |
 | `rmarkdown-workflows` | Classic R Markdown support and interoperability | `.Rmd` reports; parameters; output maintenance | Planned |
 
