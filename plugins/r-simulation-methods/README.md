@@ -1,6 +1,6 @@
 # R Simulation Methods
 
-**Release: 0.1.1.** Independently versioned as `r-simulation-methods-v0.1.1`, with Codex, Claude Code and Antigravity CLI adapters. Native discovery and sampled behavior are documented in the [release evidence](https://github.com/brianmsm/r-workflow-plugins/blob/r-simulation-methods-v0.1.0/docs/research-methods-release-evidence.md); this is not a guarantee that arbitrary generated code is correct.
+**Release: 0.1.2.** Independently versioned as `r-simulation-methods-v0.1.2`, with Codex, Claude Code and Antigravity CLI adapters. Native discovery and sampled behavior are documented in the [release evidence](https://github.com/brianmsm/r-workflow-plugins/blob/r-simulation-methods-v0.1.0/docs/research-methods-release-evidence.md); this is not a guarantee that arbitrary generated code is correct.
 
 ## Skills
 
@@ -25,7 +25,7 @@ From this plugin directory:
 Rscript --vanilla skills/r-simulation-execution-and-evaluation/assets/bernoulli-slope-study.R
 ```
 
-The script runs a tiny serial pilot, then 500 independent attempts in each of four cells. It compares Student t and normal intervals for one OLS slope under a binary predictor. Samples without predictor variation remain as failed-to-identify records. Analytical failure probabilities, conditional RMSE and coverage provide independent benchmarks.
+The script runs 500 independent attempts in each of four cells. Run a tiny serial pilot separately before scaling a new study. It compares Student t and normal intervals for one OLS slope under a binary predictor. Samples without predictor variation remain as failed-to-identify records. Analytical failure probabilities, conditional RMSE and coverage provide independent benchmarks.
 
 The explicit `output/bernoulli-slope-study/` destination receives a full experiment RDS, per-replication and performance CSVs, and a coverage PNG. Output artifacts are ignored by Git. When adapting the file, change its scientific inputs, output destination and source-fingerprint path locally.
 
@@ -52,4 +52,4 @@ codex plugin add r-simulation-methods@r-workflow-plugins
 claude plugin install --scope user r-simulation-methods@r-workflow-plugins
 ```
 
-For Antigravity CLI, install a local directory extracted from `r-simulation-methods-v0.1.1` with `agy plugin install <directory>`. See the [agent setup guide](https://github.com/brianmsm/r-workflow-plugins/blob/r-simulation-methods-v0.1.0/docs/agent-setup.md) for registration, exact tag extraction and native invocation.
+For Antigravity CLI, install a local directory extracted from `r-simulation-methods-v0.1.2` with `agy plugin install <directory>`. See the [agent setup guide](https://github.com/brianmsm/r-workflow-plugins/blob/r-simulation-methods-v0.1.0/docs/agent-setup.md) for registration, exact tag extraction and native invocation.

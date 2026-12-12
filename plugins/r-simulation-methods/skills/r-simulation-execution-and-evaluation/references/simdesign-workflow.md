@@ -17,7 +17,6 @@ Read/adapt [bernoulli-slope-study.R](../assets/bernoulli-slope-study.R) for the 
 The script contains:
 
 - Explicit ADEMP decisions and fixed population parameters.
-- A three-replication, two-condition serial pilot.
 - A serial study retaining unavailable estimates with flags.
 - Separate estimate, SE and interval counts, bias, empirical SE, mean model SE, RMSE, coverage, all-attempt joint rates and MCSE.
 - Paired t-minus-normal coverage differences.
@@ -34,30 +33,34 @@ The output directory is explicit in the script. Adapt that destination and the s
 
 ## Fixed-Attempt Execution Policy
 
-For this use case, the meaningful controls are:
+Use the starter's previously defined design, callbacks, fixed objects and condition seeds.
 
 ```r
-runSimulation(
-  design = Design, replications = 500L,
-  generate = Generate, analyse = Analyse, summarise = Summarise,
+study <- runSimulation(
+  design = Design,
+  replications = 500L,
+  generate = Generate,
+  analyse = Analyse,
+  summarise = Summarise,
   fixed_objects = fixed_objects,
-  seed = genSeeds(Design, iseed = 87105L),
-  parallel = FALSE, save = FALSE, store_results = TRUE,
+  seed = condition_seeds,
+  save = FALSE,
   max_errors = 1L,
   control = list(
-    allow_na = TRUE, allow_nan = TRUE,
-    stop_on_fatal = TRUE, store_Random.seeds = TRUE
+    allow_na = TRUE,
+    stop_on_fatal = TRUE,
+    store_Random.seeds = TRUE
   )
 )
 ```
 
-This fragment assumes the callbacks and design were already defined. Use lowercase `design`, even when its object is named `Design`. `store_results` is a top-level argument; `allow_na`, `allow_nan` and `stop_on_fatal` belong in `control`. Check `formals(SimDesign::runSimulation)` when adapting a call rather than guessing names or nesting. The fragment does not replace scientific specification.
-
-The missing-value controls allow unavailable results to reach `Summarise()`; flags and explicit eligibility sets give those values meaning. A thrown unexpected error terminates this strict run at the first failed engine attempt. Expected method failure must instead return its status and unavailable fields. Do not catch all exceptions into the same missing-value category.
+Use lowercase `design`, even when the object is named `Design`. The verified defaults run serially and keep raw results in memory. `save = FALSE` disables the automatic temporary checkpoint. `allow_na = TRUE` retains the starter's status-coded unavailable estimates. `max_errors = 1L` and `stop_on_fatal = TRUE` stop the study at its first unexpected thrown error. `store_Random.seeds = TRUE` supports exact replay. Callbacks that deliberately emit both `NA` and `NaN` need a separate check of both controls.
 
 Read [failures and performance](failures-and-performance.md) before changing this policy. A different study can deliberately reject invalid DGP draws, but must then report those draws and its conditional target.
 
-## Inspect Before Increasing Work
+## Verify Before Increasing Work
+
+In the inspection session, define the callbacks and run two design rows with three replications each before launching the full study. Reuse the call above with `design = Design[1:2, ]`, `replications = 3L` and `seed = condition_seeds[1:2]`. SimDesign 2.28 uses different defaults below three replications. Assign this short run to `pilot`. Check `SimResults(pilot)` for the six attempted rows, valid estimates and recorded failures. Look at `SimErrors(pilot)` and `SimWarnings(pilot)` for engine issues before scaling up. Keep these trial results separate from `study`.
 
 Inspect `SimResults(study)` for raw records, not only the printed condition summary. In the validated numeric-vector/in-memory route it returns a tibble with design columns repeated for each retained replication. Add a within-condition replication ID before filtering. Do not assume every list/data-frame analysis output or disk-storage route has the same shape.
 

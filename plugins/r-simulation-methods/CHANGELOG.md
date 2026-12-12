@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased]
+
+## [0.1.2] - 2026-12-12
+
+- Review the pilot separately for engine errors and recorded scientific failures before scaling up.
+- Make eligible records, denominators and analytical benchmarks easier to follow in the synthetic slope study.
+- Run the pilot separately from the complete study and use the smallest verified SimDesign calls for the study and stored-seed replay.
+
 ## [0.1.1] - 2026-11-29
 
 - Linked the replication replay example to the study that supplies its design, callbacks and stored seeds.

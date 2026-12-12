@@ -27,17 +27,20 @@ rep_id <- 2L
 seed_state <- as.integer(stored[[row_id]][rep_id, ])
 
 replay <- runSimulation(
-  Design[row_id, , drop = FALSE], replications = 1L,
-  generate = Generate, analyse = Analyse, summarise = Summarise,
-  fixed_objects = fixed_objects, packages = c("dplyr"),
-  load_seed = seed_state, parallel = FALSE,
-  save = FALSE, store_results = TRUE, max_errors = 1L,
-  control = list(allow_na = TRUE, allow_nan = TRUE, stop_on_fatal = TRUE)
+  design = Design[row_id, ],
+  replications = 1L,
+  generate = Generate,
+  analyse = Analyse,
+  summarise = Summarise,
+  fixed_objects = fixed_objects,
+  load_seed = seed_state,
+  max_errors = 1L,
+  control = list(allow_na = TRUE)
 )
 SimResults(replay)
 ```
 
-Choose row/replication IDs from the saved mapping, not from a filtered table's new row numbers. Compare scientific outputs and missing/status fields; timestamps and elapsed times are not reproducibility targets. Replay a successful record and an expected failed record.
+Use this block to reproduce a selected record in the inspection session. With an integer RNG state in `load_seed`, SimDesign runs one replication for the selected condition, serially and without automatic checkpointing. In SimDesign 2.28, a one-replication call defaults to stopping on a fatal error even though its testing message says the flag is disabled. Choose row and replication IDs from the saved mapping. Compare the estimates, intervals and status flags of a successful record and an expected failed record.
 
 For an engine exception, inspect `SimErrors(result, seeds = TRUE)` or `SimExtract(result, "error_seeds")` and extract the one integer RNG-state column matching the condition/message. Inspect its actual shape. A fatal run can abort before a returned object exists; use a bounded debug reproduction or explicitly planned disk seed capture for that use case. Do not promise fatal recovery from an empty error table.
 
