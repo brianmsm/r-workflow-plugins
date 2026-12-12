@@ -52,7 +52,7 @@ The CLI accepts a local plugin directory. To install an exact release from an ex
 
 ```sh
 stage=$(mktemp -d)
-git archive r-data-wrangling-v0.1.0 plugins/r-data-wrangling | tar -x -C "$stage"
+git archive r-data-wrangling-v0.1.1 plugins/r-data-wrangling | tar -x -C "$stage"
 agy plugin validate "$stage/plugins/r-data-wrangling" --strict
 agy plugin install "$stage/plugins/r-data-wrangling"
 agy plugin list --json
