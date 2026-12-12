@@ -2,6 +2,12 @@
 
 All notable changes to `quarto-publishing` will be documented here.
 
+## [Unreleased]
+
+## [0.2.7] - 2026-12-12
+
+- Show a computed Quarto table with a direct summary and caption. Distinguish an in-cell model inspection from precomputation for a separate report render.
+
 ## [0.2.6] - 2026-11-29
 
 - Made the figure and cross-reference examples runnable with the monthly airline passenger series included with R, and identified the input to the table display cell.

@@ -20,7 +20,7 @@ execute:
   cache: true
 ```
 
-Or enable cache for one cell:
+Or enable cache for one expensive cell. This small, runnable model only illustrates where the option goes.
 
 ````markdown
 ```{r}
@@ -28,6 +28,7 @@ Or enable cache for one cell:
 #| cache: true
 
 model <- lm(mpg ~ wt + cyl, data = mtcars)
+summary(model)
 ```
 ````
 
@@ -74,11 +75,12 @@ Use `--use-freezer` only as an advanced targeted render flag when the workflow e
 
 Use precomputed artifacts when rerunning computation during render would be slow, fragile, expensive, or unnecessary.
 
-Common R pattern:
+Use a file when the report really runs separately from preparation. For example, assume `raw_data` contains numeric counts with positive denominators and the project already has a `data/derived` directory.
 
 ```r
 # prepare-data.R
-clean_data <- transform(raw_data, ratio = numerator / denominator)
+clean_data <- raw_data |>
+  dplyr::mutate(ratio = numerator / denominator)
 saveRDS(clean_data, "data/derived/clean-data.rds")
 ```
 

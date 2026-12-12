@@ -29,17 +29,15 @@ format:
 
 ## Executable Cells
 
-Prefer Quarto cell options as comments at the top of executable blocks. This pattern applies across engines; choose the code language that matches the document.
+Prefer Quarto cell options as comments at the top of executable blocks. This pattern applies across engines; choose the code language that matches the document. The R example uses the built-in monthly airline passenger series, `AirPassengers`.
 
 ````markdown
 ```{r}
 #| label: fig-passengers
 #| echo: false
-#| warning: false
-#| message: false
 #| fig-cap: "Monthly airline passengers (thousands)."
 
-plot(datasets::AirPassengers, ylab = "Passengers (thousands)")
+plot(AirPassengers, ylab = "Passengers (thousands)")
 ```
 ````
 
@@ -78,7 +76,7 @@ See @fig-passengers for the monthly pattern.
 ```{r}
 #| label: fig-passengers
 #| fig-cap: "Monthly airline passengers (thousands)."
-plot(datasets::AirPassengers, ylab = "Passengers (thousands)")
+plot(AirPassengers, ylab = "Passengers (thousands)")
 ```
 ````
 
@@ -99,14 +97,17 @@ For a Markdown table:
 See @tbl-summary.
 ```
 
-For a computational table, let an earlier analysis cell produce `summary_table`, a table of group summaries. The display cell then supplies the label and caption:
+For a computational table, give the cell its label and caption. Use the existing summary if one already serves the report. Otherwise, a short pipeline can create the requested display directly. This alternative uses `mtcars` and dplyr 1.1 or later. Use only one `tbl-summary` label in a document.
 
 ````markdown
 ```{r}
 #| label: tbl-summary
-#| tbl-cap: "Group summary."
+#| tbl-cap: "Mean fuel economy by cylinder count."
+#| echo: false
 
-summary_table
+mtcars |>
+  dplyr::summarise(mean_mpg = mean(mpg), .by = cyl) |>
+  knitr::kable(digits = 1, col.names = c("Cylinders", "Mean mpg"))
 ```
 ````
 

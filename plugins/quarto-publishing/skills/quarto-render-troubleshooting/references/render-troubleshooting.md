@@ -102,7 +102,7 @@ Common failure signs:
 - working directory differs between interactive work and render
 - wrong kernel, environment, or execution engine
 
-For R/knitr, useful checks include:
+For R/knitr, use these checks in a temporary diagnostic cell or an equivalent R session. Remove the diagnostic cell from the report after confirming the execution environment.
 
 ```r
 getwd()
