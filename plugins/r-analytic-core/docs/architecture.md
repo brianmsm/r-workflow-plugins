@@ -11,7 +11,7 @@ The style is a **context-sensitive default**, not a rule overriding explicit use
 ## Three Independent Dimensions
 
 1. **Working mode:** interactive/exploratory analysis; reproducible analytical handoff; deliberately automated or production-oriented execution. These are not mandatory stages.
-2. **R idiom:** tidyverse, base R, `data.table`, or an intentional combination. A stated tidyverse preference should be applied consistently to imports/transforms/ordinary iteration, with case-specific exceptions; an explicit preference for base R or `for` remains authoritative. No extra "full/balanced" mode is required, and no idiom implies a particular execution mode.
+2. **R idiom:** tidyverse, base R, `data.table`, or an intentional combination. Default to tidyverse for new tabular work when suitable. Preserve an explicit preference for base R, `for` or a project idiom. A choice of R syntax does not determine the execution mode.
 3. **Editing/execution surface:** `.R` scripts, R chunks in `.Rmd`, and R cells in `.qmd`; preserve current section/chunk conventions and the actual host's execution semantics.
 
 Precedence: **explicit user choices → project instructions → existing file conventions → research-first defaults**. Ask only when a genuine ambiguity changes scientific meaning or significant architecture; otherwise preserve conventions already observed.
@@ -21,7 +21,7 @@ Precedence: **explicit user choices → project instructions → existing file c
 ### In Scope
 
 - Keep independently editable specifications, estimations, immediate diagnostics, and tailored figures near their section's analysis.
-- Prefer native visible calls and intentional repetition where models/plots may diverge.
+- Prefer visible native calls and intentional repetition where models or plots may diverge. Keep the fit and show the smallest set of existing displays that answers the research question. Name other objects for analysis, later use or independent inspection.
 - Separate genuinely invariant extraction or recoding helpers from evolving modelling/visualization decisions.
 - Use already attached packages coherently; choose attachment/qualification from actual use. When a frequently used package masks a frequently used function, prefer a clear, minimal conflict resolution at setup over repeated qualification, provided the effective binding is verified.
 - Maintain inspectable dependency order and proportionate reproducibility without forcing a packaged workflow; do not move individual analytic decisions into a QMD setup mega-chunk.
@@ -44,7 +44,7 @@ Plugins are independently usable; do not introduce hard dependency chains or clo
 `r-analytic-coding-principles` is one general skill with meaningful conditional guidance:
 
 - `SKILL.md` states the defaults, workflow, boundaries and when to load supporting references.
-- `references/research-first-coding-style.md` holds practical contrasting examples and coding-mode rules.
+- `references/research-first-coding-style.md` holds practical worked examples and coding-mode rules.
 - `references/verification-and-guardrails.md` holds targeted inspection, diagnostic output preservation, and verification practices.
 - `references/package-conflicts.md` gives context-driven attachment/qualification decisions and tested base R options (`exclude`, `conflictRules`), with `{conflicted}` strictly optional.
 - `references/classroom-r-scripts.md` specializes the general code style for scripts and Quarto notebook chunks students actually run.
@@ -64,11 +64,11 @@ These are **candidate capabilities**, not a promised skill count. When splitting
 ## Design Trade-offs
 
 - Intentional code duplication may cause drift. Validate named shared assumptions and user-intended differences **without imposing a loop**.
-- Live checks do not guarantee future data compatibility. Use persistent guards when the actual failure risk is ongoing, and report when only current data were inspected.
+- An ordinary interactive analysis targets the current data. Verify calls and results externally. Keep automatic rejection or recovery only when required by the assignment or an established workflow.
 - Functions are acceptable for stable, obvious mechanics; avoid wrappers that obscure the original estimator or graphic choices. Keep each independently revised CFA formula/string beside its `cfa()` fit and relevant outputs.
 - A reproducible full run can coexist with local editing. Do not promise clean-session reproducibility based only on objects that happen to exist interactively.
 - Code-only changes in `.qmd`/`.Rmd` preserve frontmatter, chunk labels/options, output behavior, and prose. The document-owning plugin handles any deliberate publication changes.
-- No universal formatting standard, auto-formatter, `renv`, dependency preflight, `stopifnot()` scaffold, CI, or hook is required by this plugin. R's normal errors cover many missing inputs; an observed silent semantic risk may still justify a targeted native constraint or user-approved safeguard.
+- Prefer the configured formatter or available Air for new standalone scripts. Hand formatting is sufficient without a tool. No formatter installation, `renv`, dependency preflight, `stopifnot()` scaffold, CI, or hook is required by this plugin. Inspect silent semantic risks in R and resolve them on the supplied data. Preserve required methodological constraints.
 
 ## Growth and Verification
 

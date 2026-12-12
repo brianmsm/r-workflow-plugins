@@ -8,14 +8,27 @@ Read when checking live R objects, editing potentially consequential statistical
 | --- | --- | --- |
 | Does a column or object exist **right now**? | Inspect with R tools or available session access | One-time agent fact-finding is not necessarily research output |
 | Are joins, exclusions, or duplicates part of the research justification or **reported result**? | Retain the supplied descriptive statistic in the analysis | Supports a methodological decision or reported denominator; not merely a throwaway guard |
-| Could an input change **silently** corrupt later results? | Inspect with tools first; consider a native argument constraint or targeted check only for a demonstrated ongoing risk | A missing file/package normally fails naturally; the check must protect something R would not detect |
+| Does the workflow require rejecting future inputs? | Keep a targeted safeguard only for a stated or established rejection rule | An issue in the supplied data calls for analysis and resolution. It does not create an intake policy. |
 | Do duplicated model sections remain mutually consistent where intended? | Review affected sections and, if needed, test using external tooling | Intentional differences must not be overwritten mechanically |
 
 **Removing a temporary guard never authorizes dropping or replacing an analytical step or a report-facing statistic.** Preserve names, meanings, and values of requested tables/results unless the user authorizes a substantive change. Different quantities (number of distinct matching keys, number of matched rows, total records) are not interchangeable.
 
-**Do not use downstream usage as a deletion criterion.** A grouped source table, a joined dataset, or a calculated diagnostic may be intentionally kept for interactive inspection, later exploratory decisions, or manual reruns even if the present report prints only a small coverage table. When asked to simplify validation, change only the validations that warrant change; preserve independent aggregations, joins and named intermediate objects. If removal might be useful, propose it explicitly instead of performing it silently.
+**Preserve existing analytical work.** A joined dataset or a diagnostic can be worth reopening even when no later line uses it. Ask before removing one. In new code, decide which objects need that role. Show a one-time result directly when the display suffices.
 
-**Never conflate one-time live inspection with a permanent guarantee.** A column observed today may disappear with updated data, but this does **not** justify adding `stopifnot()` to ordinary researcher-controlled `.R`, `.Rmd` or `.qmd` by default. A missing package called by `library()` or `pkg::fun()`, a missing file read by ordinary input functions, or an undefined function already commonly produces a useful R error. Prefer debugging that actual error in the agent's inspection session to permanently adding `file.exists()`, `requireNamespace()`, `tryCatch()` or custom environment-stop wrappers. Some data changes **do not** raise errors (e.g., a missing `$column` returning `NULL`); assess those with proportionate inspection instead of assuming all failures are naturally caught.
+**Verify the supplied inputs.** Inspect even silent failures, such as a missing column returning `NULL`. Fix an actual error in the analysis or explain the unresolved issue before proceeding. A new export, a package update or a different result on another dataset is outside an ordinary interactive assignment.
+
+## Where diagnostic evidence belongs
+
+A successful call says little about whether its result is trustworthy. Choose the evidence by the decision it supports.
+
+| Situation | What to keep |
+| --- | --- |
+| The investigator needs to judge a result | Place the relevant display beside the calculation. For example, show expected cell counts when evaluating the chi-square approximation. |
+| A check reveals a material problem | Expose the affected cases or estimates, the consequence and any agreed remedy. Leave an unsupported result unresolved. |
+| A method needs a diagnostic only under particular circumstances | Explain the trigger, the targeted call and how the evidence bears on the decision. Run it when applicable. Put an optional investigation in its own block. |
+| A check only established that a command completed as expected | Keep the technical check in the inspection session. |
+
+Review existing code for unique information before shortening it. A summary can reproduce an estimate while omitting its denominator, a residual pattern or a failure count. Compare the affected results before substituting one view for another.
 
 ## Inspect Through Tools Before Writing Defensive Code
 
@@ -28,40 +41,34 @@ sum(is.na(staff$site_id))
 anyDuplicated(staff$site_id)
 ```
 
-For joins, inspect key type/format, distinct counts, expected uniqueness, match coverage, and unmatched rows as relevant. `dplyr` joins can express known cardinality constraints directly:
+Inspect key formats, uniqueness, match coverage and unmatched records in the inspection session. When the workflow explicitly requires rejecting multiple matches from an external registry, express that contract at the join.
 
 ```r
-joined <- left_join(
-  schools,
-  summarized_staff,
-  by = "site_id",
-  relationship = "many-to-one"
-)
+joined <- schools |>
+  dplyr::left_join(registry, by = "site_id", relationship = "many-to-one")
 ```
 
-This is a **substantive constraint** only when each `schools` row is expected to match at most one row of `summarized_staff`; it does not assert complete matching, correct identifiers, or the absence of missing keys. Never add it as generic boilerplate without confirming the intended relationship. Use native R errors and warnings where they already expose failures clearly.
+The constraint allows each school row to match at most one registry row. It does not ensure complete coverage, correct identifiers or nonmissing keys. If the right side is already unique by construction and the task needs no extra validation, use the ordinary join.
 
 A call via `Rscript` usually starts a different process and may not share live objects or package state with an interactive R session. First establish whether the command is checking the current in-memory object, reconstructing it from known files, or merely parsing source. If inputs are unavailable, report the gap; don't invent a passing diagnostic.
 
-### Temporary QA without a persistent R connection
+### Verify Separately, Then Run the Delivered Script
 
-- **Test outside the deliverable:** run temporary checks through terminal/stdin or a throwaway QA script outside the user's analysis file. Use actual delivered inputs and a documented working directory when available; do not add temporary guards to the student's or researcher's source.
-- **Choose a meaningful execution scope:** a clean `Rscript --vanilla` run can verify source order and reproducibility but not objects that existed only in someone's RStudio session. If an intentional exercise blank or external dependency prevents a full run, inspect/parse the file and run completed sections with their necessary upstream objects; state exactly what was tested.
-- **Communicate findings, not QA plumbing:** inspect actual estimates, warnings, convergence and admissibility when relevant; report substantive problems in the handoff or study narrative. Retain diagnostics in delivered code only when they are genuine analysis outputs, explicitly taught procedures or safeguards against documented ongoing risks.
+- **Test outside the deliverable:** use the actual supplied files in an R session, terminal/stdin or a throwaway QA file. Run the ordinary reader before applying candidate overrides. Inspect the types, identifiers, parse problems and dictionary conventions. The script can report unexpected values and duplicate keys while schema and parser checks run separately.
+- **Check the final source against the evidence:** compare candidate calls outside the script. For each optional argument or guard still in the draft, identify what the delivered analysis would lose without it. Remove options and checks that only served the inspection. Run the exact final source after edits. For overlapping tables, identify whether they compute the same quantity and reuse that result across outputs. Use native extractions on the actual fit before writing a custom calculation.
+- **Honor the intended workflow:** finish diagnostics that remain valid while a research decision is pending. A fresh-session rerun on known inputs verifies reproducibility. A recurring intake contract may also require rejecting incoming files before publishing results.
+- **Choose a meaningful execution scope:** a clean `Rscript --vanilla` run can verify the documented source order. Keep the invocation in the test session. Mention an unusual execution requirement in the handoff only if it affects the reader. If a pending decision or external dependency prevents a full run, verify the completed sections with their necessary upstream objects and state exactly what was tested.
+- **Communicate findings.** Report material warnings and limitations. Retain the diagnostics that inform interpretation or teach a requested procedure. A check used only to establish that a call succeeded belongs in the inspection session.
 
 ## When Persistent Guards Are Justified
 
-Consider a small persistent check **at the point of risk** only if native R/API behavior would not already reveal a **known consequential failure**, such as:
+Ask what the condition decides. A scoring rule decides which responses contribute to a score. A guard decides whether to run a call or accept its result. For a supplied dataset, verify the latter outside the source, including checks written as assertions, fallback values or conditional exports.
 
-- An observed changing schema that could silently change variable definitions or records.
-- A join whose unexpected cardinality would multiply rows (prefer a justified native `relationship` constraint).
-- An unattended, irreversible write or a specific previously observed silent defect.
+For example, after resolving a repeated key, inspect the retained rows and their counts in R. Show the repeated records and the agreed transformation in the script. Even when the original file contained duplicates, a stop on a future duplicate requires a separate instruction to reject incoming files.
 
-An ordinary missing package, file, path or function does **not** meet this threshold. Project-specified production/pipeline safeguards remain valid; do not remove them merely because a researcher-oriented default is lighter.
+Keep targeted validation in a requested validator, a documented intake procedure or an existing production workflow. Check the actual invariant at the point of risk. A native join constraint can express a required cardinality. A catch-all fallback can conceal errors outside that contract.
 
-When a guard is genuinely required, express the **specific known invariant** with a native operation or a small check and an actionable failure. Do not insert `stopifnot()` as a generic availability/preflight ritual. Keep a check inside the source only when the user's/project's ongoing execution needs it; prefer external inspection for one-time facts. Avoid catch-all `tryCatch()` that returns `NULL`, `NA`, or a default model and silently changes what is reported.
-
-By default, avoid injecting `*_safe()` wrappers around native modelling functions solely to suppress or recover from ordinary model errors. Failures during exploratory fitting often need direct diagnosis, not hidden fallback behavior.
+In an interactive session, skipping an assignment can leave an earlier result under the same name. When an upstream choice changes, rerun the dependent steps from their inputs and verify that the displayed result belongs to the new calculation. For a method that cannot be justified, explain the limitation and omit the dependent output. Reserve recover-and-continue behavior for a workflow that requires it and test both paths for stale results.
 
 ## Verify Analytical Equivalence After Edits
 
@@ -98,7 +105,7 @@ For recurrent projects, an **optional external audit script** could report dupli
 
 ## Hooks and CI Are Not the Default
 
-Do not install hooks, `pre-commit`, CI jobs, `lintr`, `styler`, schema contracts, or runtime wrappers merely to comply with this skill. They may be suitable for team-maintained or regularly rerun projects, but a Git hook cannot by itself establish the methodological correctness of several model specifications. If requested, design non-destructive, opt-in checks external to the working analytical script and document their limitations.
+Do not install hooks, `pre-commit`, CI jobs, `lintr`, `styler`, schema contracts, or runtime wrappers merely to comply with this skill. They may be suitable for team-maintained or regularly rerun projects, but a Git hook cannot by itself establish the methodological correctness of several model specifications. For a requested recurring check, use a scoped, opt-in review outside the analysis. Formatting checks can flag layout. A count of `if` calls or objects used once cannot tell a scoring rule from a protective guard or an audit finding from a redundant extraction. Review those decisions in context and never discard a result on that evidence alone.
 
 ## Evidence Report
 
@@ -107,4 +114,4 @@ For any consequential edit, briefly distinguish:
 - What was changed and what analytical choices were preserved.
 - What was actually inspected or run, using which available environment.
 - What remains unverified (missing data, unavailable live R session, prohibitively expensive run, or deliberate non-execution).
-- Whether a persistent check was added and the **specific** risk that justified it.
+- Which explicit requirement or established workflow calls for any retained execution safeguard.

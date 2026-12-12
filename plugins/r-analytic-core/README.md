@@ -2,7 +2,7 @@
 
 `r-analytic-core` provides **research-first coding conventions** for AI agents that create, review, or revise analytical R code. The default is code that a researcher can inspect and change **model by model, section by section, and figure by figure**—not a prematurely automated production pipeline.
 
-**Agent plugin version:** `v0.1.4`, independently tagged as `r-analytic-core-v0.1.4`. Public distribution follows the marketplace's pinned tag, not the manifest field alone. This release clarifies when to reuse study inputs and when to show a classroom data generator.
+**Agent plugin version:** `v0.1.5`, independently tagged as `r-analytic-core-v0.1.5`. Public distribution follows the marketplace's pinned tag, not the manifest field alone. This release clarifies when to reuse study inputs and when to show a classroom data generator.
 
 ## Implemented Skill
 
@@ -18,13 +18,14 @@ Applies to the **R code** in `.R`, `.Rmd`, and `.qmd` files. It does not replace
 
 - Place each model's specification, estimation, and immediate inspection in the same analysis section; keep shared data preparation earlier and final cross-model comparisons later.
 - Prefer explicit duplicated native modelling and plotting calls over bespoke wrappers when the researcher may edit cases independently.
+- Keep the fit. Show a native summary or a suitable package display directly. For common regressions, consider `parameters` for coefficients and intervals and `performance` for fit. Add a table only for a distinct need.
 - Allow small, stable helper functions when they clarify truly invariant transformations or extractions.
 - Keep `ggplot2` calls and their per-figure scales, labels, and themes directly editable.
 - Use plain calls after `library()` for frequently used, unambiguous functions; keep one-off calls qualified. For important overlapping packages, use a deliberate conflict policy (such as `library(MASS, exclude = "select")`) rather than assuming `library()` order resolves collisions.
-- Inspect live data with authorized tools before adding defensive code. Preserve existing reported diagnostics and their denominators even when removing transient guards; persist checks that protect against concrete future failures.
-- Respect the project's R idiom; when tidyverse is explicitly preferred, use it consistently for imports (`readr`), column transforms (`across`) and ordinary iteration (`purrr`) where semantics fit. Honor explicit base R or `for` preferences; do not restyle unrelated code.
-- Keep `.R` and `.qmd`/`.Rmd` setup minimal: separate literal `library()` calls for frequently used packages, `pkg::fun()` for one-offs, and analysis near its section rather than a mega-setup.
-- Use native R errors and inspect live inputs through agent tools; do not introduce package installers, `.libPaths`/`renv` detection or generic `stopifnot()`/fallback wrappers by default. Preserve real execution contracts and substantive diagnostics.
+- Start with the smallest verified native call. Explain any setting that protects a meaningful distinction. Use visible, named steps when they make the analysis easier for a researcher new to R to follow.
+- Default to tidyverse for new tabular work where it fits. Respect the project's established R idiom and keep simple native calls for analytical methods.
+- Write research scripts for sequential, interactive execution. Check inputs and model behavior in a separate inspection session. Show the audit findings and the agreed calculation directly. Reserve execution guards for explicitly requested validation or an established automation contract.
+- Keep shared setup small and place local analysis near the question or result it supports.
 - Respect the chosen style and reproducibility requirements of the project, including intentionally automated pipelines when they are the actual task.
 
 ## Natural-Language Use
@@ -65,7 +66,7 @@ For direct local Claude Code testing from the monorepo root:
 claude --plugin-dir ./plugins/r-analytic-core
 ```
 
-For **unreleased Codex development**, use a separate local marketplace entry pointing to `./plugins/r-analytic-core`, rather than overriding the tag-pinned public marketplace source. The public catalog installs its currently pinned release; verify that its `source.ref` matches `r-analytic-core-v0.1.4` after publication. See the repository [agent setup](../../docs/agent-setup.md).
+For **unreleased Codex development**, use a separate local marketplace entry pointing to `./plugins/r-analytic-core`, rather than overriding the tag-pinned public marketplace source. The public catalog installs its currently pinned release; verify that its `source.ref` matches `r-analytic-core-v0.1.5` after publication. See the repository [agent setup](../../docs/agent-setup.md).
 
 The first `0.1.0` release passed its [scoped behavioral gate](docs/pilot-findings.md), including two independent post-fix test waves. The `0.1.1` instruction changes passed structural and synthetic R/Quarto checks but have **not** undergone a new independent agent-behavior wave. See the [validation cases](docs/validation-cases.md); public distribution requires the tag and matching marketplace pin to be available remotely.
 

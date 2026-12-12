@@ -4,72 +4,65 @@ Use this reference when a researcher needs to **understand, revise, or rerun an 
 
 ## Contents
 
-- [Researcher editability](#organize-by-the-researchers-next-edit) · [Minimal setup](#keep-setup-minimal-and-native) · [Intentional repetition](#copy-and-adapt-is-often-intentional)
+- [Researcher editability](#organize-by-the-researchers-next-edit) · [Minimal setup](#keep-setup-minimal-and-native) · [Visible analytical steps](#give-each-analytical-step-room) · [Intentional repetition](#copy-and-adapt-is-often-intentional)
 - [Stable helpers](#helpers-stable-mechanism-versus-research-choice) · [Editable figures](#graphs-are-independent-analytical-displays)
-- [Tidyverse preference](#apply-a-tidyverse-preference-consistently) · [Packages](#packages-and-namespace-style) · [Working modes](#modes-and-authoring-surfaces) · [Review](#review-questions)
+- [Tidyverse defaults](#use-tidyverse-consistently-for-tabular-work) · [Packages](#packages-and-namespace-style) · [Working modes](#modes-and-authoring-surfaces) · [Review](#review-questions)
 
 ## Organize by the Researcher's Next Edit
 
-The unit of organization is a meaningful analytical step: a question, a model/specification, a diagnostic, or an independently editable figure. Each model's **formula or syntax + fit + immediate inspection** normally appear together, including an independently revised `lavaan` CFA syntax string; move both, not only the `cfa()` call. In notebooks/reports, its code should be adjacent to the relevant analysis narrative; in scripts, use the project's section/cell conventions.
-
-**Not preferred for iterative work:**
+Group each editable specification with the fitting call and the inspection it supports. Put shared preparation upstream and comparisons downstream. For example, to examine how the temperature coefficient changes when solar radiation enters a regression, fit both models to the same observations.
 
 ```r
-# All model fitting ----
-m1 <- glm(y ~ x1, data = dat, family = binomial())
-m2 <- glm(y ~ x1 + x2, data = dat, family = binomial())
-m3 <- glm(y ~ x1 + x2 + x3, data = dat, family = binomial())
+library(parameters)
 
-# Model 1 ----
-summary(m1)
+days <- airquality |>
+  tidyr::drop_na(Ozone, Temp, Solar.R)
+nrow(days)
 
-# Model 2 ----
-summary(m2)
+# Temperature ----
+temperature <- lm(Ozone ~ Temp, data = days)
+model_parameters(temperature)
+
+# Adjust for solar radiation ----
+adjusted <- lm(Ozone ~ Temp + Solar.R, data = days)
+model_parameters(adjusted)
+
+performance::compare_performance(
+  temperature,
+  adjusted,
+  metrics = c("R2", "RMSE")
+)
 ```
 
-**Prefer when models are examined independently:**
+The count gives the common sample size. Each `model_parameters()` call shows the coefficients and intervals for that fit. The final call compares fit indices once. Check the sample and uncertainty method before interpreting results. The example illustrates layout and makes no claim that daily observations are independent.
 
-```r
-# Model 1: initial specification ----
-m1 <- glm(
-  y ~ x1,
-  data = dat,
-  family = binomial()
-)
-summary(m1)
+A request for a descriptive table can coexist with a simple model display. Assemble a custom comparison when the available displays omit a required contrast or would obscure which observations contributed. For a single estimate, one fit and its output may suffice.
 
-# Model 2: additional covariate ----
-m2 <- glm(
-  y ~ x1 + x2,
-  data = dat,
-  family = binomial()
-)
-summary(m2)
-
-# Model comparison ----
-AIC(m1, m2)
-```
-
-For example, if `modelo_2 <- "F1 =~ ..."` is the CFA specification to be revised with `fit_2 <- cfa(modelo_2, ...)`, keep both in **Model 2**, not all `modelo_*` strings in a distant setup chunk. Shared measurement syntax used identically by several models can remain centralized when that reuse is intentional.
-
-A shared import, cleaning step, or input data object still belongs upstream when the same definition applies to several analyses. A final combined model table should ordinarily use existing model objects rather than refit them. Keep definitions and diagnostics together without forcing a single large chunk; use several adjacent chunks when better for interactive execution.
-
-**Avoid accidental dependencies on interactive history:** write objects in source order so the document/script can be run from the beginning when required. A local, re-runnable section may use shared, clearly defined upstream objects. Do not promise each section runs from an empty session unless it truly does.
+Apply the same organization to a `lavaan` model. Keep the syntax string, `cfa()` and immediate summary together. A shared definition belongs upstream when several fits deliberately depend on it. In documents, keep related chunks next to the relevant narrative. A section can depend on clearly defined upstream objects. Check that the entire source runs in order.
 
 ## Keep Setup Minimal and Native
 
-For `.R` scripts and `.Rmd`/`.qmd` notebooks, **setup is shared context, not a warehouse for analysis**. A small opening section may attach repeatedly used packages, read common inputs and define a genuinely reusable constant or helper. Put per-section recodings, model definitions/fits, tables, plots and interpretation-adjacent calculations where they are first needed. Split meaningful activities into named chunks; do not create extra chunks solely for formatting or for one trivial line. Keep source order executable without relying on forgotten interactive objects.
+Start with a short purpose if useful, then attach frequently used packages and read shared inputs. Keep recoding, fit-specific preparation and outputs near the question they serve. Reserve new chunks for meaningful activities.
 
-Use ordinary, separately written R calls rather than an invented environment/bootstrap framework:
+Omit package checks, automatic installation, `renv::restore()`, library-path discovery, OS or locale probes, `setwd()`, file searches and generic preflight wrappers in an ordinary script. Investigate actual errors in the inspection session. Preserve setup the project relies on. For first-time students, a commented installation hint may help.
+
+## Give Each Analytical Step Room
+
+Use a familiar call with the fewest explicit arguments that preserve the required behavior. Inspect effective defaults on the actual inputs. For example, when a CSV reader preserves the needed identifiers and codes, import first and put the classification beside the result it supports.
 
 ```r
 library(dplyr)
 
-# One-time readr use: no library(readr) needed.
-datos <- readr::read_csv("datos.csv", show_col_types = FALSE)
+visits <- readr::read_csv("visits.csv")
+
+visits |>
+  mutate(status = coalesce(status, "Not recorded")) |>
+  count(status)
 ```
 
-In ordinary researcher-controlled work, **do not add** package-presence loops, automatic package installers, `renv::restore()`, `.libPaths()` guessing, OS/locale probing, `setwd()`, file-location search helpers, or generic `file.exists()`/`stopifnot()` preflights. `library()`, qualified calls and file reads already supply informative errors for common missing dependencies. Investigate them through the agent's tools rather than embedding a second error framework. A brief commented `# install.packages("pkg")` can help first-time students when appropriate; it must never execute on source/run. Honor an *existing, required* project environment configuration or a deliberately automated handoff instead of deleting it for stylistic reasons.
+This example assumes that every visit has an identifier alongside `status` and that all imported missing statuses mean the same thing. A completely empty line is different from a missing field on a recorded visit. Check row counts against the source. If the file contains distinct missing reasons or identifiers with meaningful leading zeros, protect the distinction at import before any information is lost. For a fit, retain settings that determine the requested estimator, variable treatment or sample. Describe relevant defaults in prose when readers need that information.
+
+A few short stages can be easier to read than a single call with nested options. Give consequential transformations their own visible step. Keep temporary experiments with readers, arguments and checks in the inspection session.
 
 ## Copy-and-Adapt Is Often Intentional
 
@@ -93,15 +86,21 @@ A helper is usually a good trade when all of the following hold:
 3. The researcher is unlikely to need different behavior at each call site.
 4. It does not conceal consequential model settings, selections, recodings, or display choices.
 
-**Check package output before writing an extractor or display helper.** If the model's native summary or a supported reporting package already presents the needed estimates, intervals and fit statistics, use that output. For an `lm` model, when the two packages are available and their metrics suit the task:
+**Keep a result the reader will reopen.** Suppose an audit asks which participant records to review and how many submissions came from each site. With `submissions` containing `participant` and `site`, use a named object for the rows the reader will investigate and a direct count for the one-time view.
 
 ```r
-fit <- lm(mpg ~ wt + hp, data = mtcars)
-parameters::model_parameters(fit)
-performance::model_performance(fit)
+library(dplyr)
+
+repeated_records <- submissions |>
+  filter(n() > 1, .by = participant)
+
+repeated_records
+
+submissions |>
+  count(site)
 ```
 
-These calls are preferable to rebuilding the same coefficient and fit tables with a custom function. Do not attach optional packages or repeat outputs when `summary(fit)` already answers the question. Check the model class, coefficient scale and uncertainty method.
+This example assumes dplyr 1.1 or later and a complete participant key. A count of repeated rows and a count of people answer different questions. Preserve the relevant unit. If another step uses the site counts, give them a name too. Conversely, an object that merely collects the fields already visible in a model summary can usually be omitted from a new script.
 
 A small custom helper remains useful for a **stable operation not provided by established tools**, such as a project-specific recoding or a genuinely new reporting quantity. Preserve the researcher's control over model settings and meaningful differences between analyses.
 
@@ -113,53 +112,59 @@ By contrast, avoid a convenience wrapper that hides `cfa(..., estimator = ..., o
 
 If each plot serves a distinct communication task, leave its `ggplot()`, geometries, scales, `labs()`, `theme()`, faceting, and annotation near the plot. A shared theme is compatible with per-plot edits; a wrapper hiding all aesthetics is not the default.
 
+For two independent inspections of the built-in `iris` data, draw each plot in place. Name a plot when it will be revised, combined or exported as an object.
+
 ```r
-# Figure: raw association ----
-fig_raw <- ggplot(dat, aes(x = age, y = score)) +
+library(ggplot2)
+
+# Raw association ----
+ggplot(iris, aes(x = Petal.Length, y = Sepal.Length)) +
   geom_point(alpha = 0.5) +
-  labs(x = "Age", y = "Score") +
+  labs(x = "Petal length (cm)", y = "Sepal length (cm)") +
   theme_minimal()
 
-fig_raw
-
-# Figure: group comparison ----
-fig_group <- ggplot(dat, aes(x = group, y = score)) +
+# Group comparison ----
+ggplot(iris, aes(x = Species, y = Sepal.Length)) +
   geom_boxplot() +
-  labs(x = "Group", y = "Score") +
-  theme_minimal() +
-  theme(axis.text.x = element_text(angle = 30, hjust = 1))
-
-fig_group
+  labs(x = "Species", y = "Sepal length (cm)") +
+  theme_minimal()
 ```
 
 Do not replace such displays with `make_plot(kind = ..., ...)` unless the researcher actually wants a consistent, automated family of figures. Distinguish shared constants from independent design decisions.
 
-## Apply a Tidyverse Preference Consistently
+## Use Tidyverse Consistently for Tabular Work
 
-When the user or project says **"prefer tidyverse"**, apply that idiom coherently to **new or modified** imports, column operations, joins, reshaping and routine iteration. Do not use `dplyr` only for a few verbs while silently reverting to `read.csv()` or repeated `for` loops elsewhere. This is a preference, not permission to rewrite unrelated established code or alter results.
+For new tabular work, default to the available tidyverse readers and direct verbs when they fit the operation. Apply the default coherently across import, transformation and any requested export. Honor the requested or established project idiom and preserve the behavior of existing code when editing.
 
 | Analytical intent | Tidyverse-preferred starting point |
 | --- | --- |
 | Read a CSV | `readr::read_csv()` if used occasionally; `library(readr)` and `read_csv()` if frequent |
+| Export a requested CSV | `readr::write_csv()` or `write_csv()` when readr is attached |
 | Transform the same set of columns | `mutate(across(...))` when semantics are genuinely uniform |
 | Uniform repeated work over a collection | `purrr::map()` / `map2()` / `imap()` as fits the inputs; `walk()` for side effects |
-| Ordinary data selection, joins and reshaping | Existing project conventions using `dplyr` / `tidyr` |
+| Ordinary data selection, joins and reshaping | Direct verbs from `dplyr` / `tidyr` in the project’s idiom |
 
 Do not replace independently designed models or editable plots with `map()` solely to reduce repeated calls; uniform batch iteration and distinct analytical decisions are different tasks. Prefer clear, native base R where it is simpler or its behavior is specifically required (e.g., `rowSums()`, `weighted.mean()`, stateful/early-exit loops), and **honor an explicit `for`-loop preference**. If a user expressly asks for consistent/strict tidyverse style, use the applicable tidyverse functions throughout without creating custom adapters for APIs that do not exist. No global "full" or "balanced" toggle is needed: read the actual project preference and explain any material exceptions.
+
+For new tidyverse transformations, start with the input table. Put each verb on its own line, indented two spaces, including the first one. Break up dense nested operations and give multiline arguments another indentation level. Keep ordinary short function calls together when the inputs are easy to scan.
+
+For a new standalone script, use the configured formatter or run `air format analysis.R` with the actual filename when Air is available. Otherwise format by hand. Check the result visually. Air can leave short chains on one line, so put a break after the first pipe yourself. Review the diff and compare parsed expressions for layout-only edits. Scope edits to the relevant sections of existing files. For Markdown, Quarto and R Markdown, format temporary copies of the R bodies as needed and preserve fences, labels, options and surrounding text.
 
 `read.csv()` and `readr::read_csv()` can produce different classes, inferred types, column names and missing-value behavior; a style request does **not** establish that an existing import is equivalent after replacement. Verify affected inputs/results or preserve the existing call when equivalence is uncertain.
 
 ## Packages and Namespace Style
 
-Choose `library()` versus `pkg::fun()` from **actual package use**: attach packages used widely with **one explicit `library(package)` call per line**; keep one-off functions qualified instead of loading an entire package. Do not generate package lists plus loops over `library()`/`require()` or insert `requireNamespace()` checks before every attachment. For already attached packages, prefer unqualified calls **only after confirming no package masks the intended function**. This is a heuristic, not a fixed threshold of exactly two calls.
+Use direct calls for functions available in a standard R session when there is no conflict. Choose `library()` versus `pkg::fun()` for add-on packages from **actual package use**: attach packages used widely with **one explicit `library(package)` call per line**; keep one-off functions qualified instead of loading an entire package. Do not generate package lists plus loops over `library()`/`require()` or insert `requireNamespace()` checks before every attachment. For already attached packages, prefer unqualified calls **only after confirming no package masks the intended function**. This is a heuristic, not a fixed threshold of exactly two calls.
 
 ```r
 library(dplyr)
-library(ggplot2)
 
-summaries <- dat |> group_by(group) |> summarise(n = n(), .groups = "drop")
-dat <- readxl::read_excel("input.xlsx")  # One-off, no library(readxl)
+dat <- readxl::read_excel("input.xlsx")
+dat |>
+  summarise(mean_score = mean(score), n = n(), .by = group)
 ```
+
+The example assumes complete scores and a dplyr version supporting `.by`.
 
 A project may use `MASS` and `dplyr` extensively and want `select()` to mean **dplyr** without repeated `dplyr::` prefixes. In that case, **select a deliberate conflict-resolution policy**, not merely a different package load order. Base R's `library(MASS, exclude = "select")` and `conflictRules("MASS", exclude = "select")` are available without a new dependency. `MASS::select()` remains available; other non-conflicting `MASS` functions stay usable after attachment. Do not use `conflictRules()` after attachment and expect it to repair the already attached environment.
 
@@ -172,10 +177,14 @@ The choice between base R, tidyverse, `data.table`, and a mix is a **separate ax
 | Situation | Sensible default |
 | --- | --- |
 | Iterative research/exploration | Local models, editable arguments, transparent objects, short feedback loops |
-| Reproducible research handoff | Same local editability plus a dependable source order, identifiable inputs, controlled stochastic execution where material |
+| Reproducible research handoff | Identify inputs and non-obvious dependencies, preserve local editability and set a seed for stochastic work |
 | Scheduled/production workflow | Favor tested interfaces, repeatability, and guarded automation where justified by the task |
 
 For `.R`, use existing editor-compatible section markers (`# Model 1 ----`, for example). Use `# %%` only if the workspace already adopts it or the editor requires it. For `.Rmd`/`.qmd`, keep R calculations adjacent to their narrative **without changing frontmatter, prose, labels, chunk options, visibility, or cross-references incidentally**. Preserve existing named result chunks and add or move fit code within/near them in source order. If moving code from a hidden setup chunk would alter output visibility, choose an approach that keeps output behavior or explain the trade-off; formatting/rendering decisions belong to the relevant publishing skill.
+
+A numbered sequence usually explains itself. Omit run instructions and descriptions of session mechanics. Explain a dependency only when the reader could reasonably miss it, such as a choice awaiting review. Explain the decision and point to the result object a researcher should inspect after an edit. Show that object or its native summary. Keep changing estimates, sample counts and conclusions in the response or a report generated from current objects. Fixed design values and prespecified thresholds belong beside the calculation.
+
+Use narrative banners, custom output formatting and exports when requested. Preserve meaningful diagnostics. While approval is pending, leave independent analysis active and mark the affected step for review. Run clean-session QA separately with the documented inputs and order.
 
 ## Review Questions
 
@@ -184,6 +193,7 @@ For `.R`, use existing editor-compatible section markers (`# Model 1 ----`, for 
 - Can each important figure be customized where it is defined?
 - Are repeated blocks genuinely independent, and are intentional differences preserved?
 - Is any proposed abstraction stable enough to offset the cost of obscuring original function arguments?
-- Does manual output extraction duplicate a clear, supported native or package-formatted result?
+- What question does each displayed result answer? Would another display repeat it?
+- Which new objects have a reuse or inspection purpose? Which exist only to print a value?
 - Does the analysis still run in the necessary order, not only in an already-populated interactive session?
 - Have original output fields, statistical meanings, Quarto/Rmd identifiers, and package function resolution remained intact?

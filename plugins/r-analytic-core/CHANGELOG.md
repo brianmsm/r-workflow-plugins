@@ -2,6 +2,14 @@
 
 All notable changes to `r-analytic-core` will be documented here. Versions and tags are independent of other plugins.
 
+## [Unreleased]
+
+## [0.1.5] - 2026-12-12
+
+- Organize interactive scripts around editable research decisions. Use familiar R calls, tidyverse transformations and direct model displays, adding steps when they improve readability.
+- Keep sample definitions, exclusions, diagnostics and substantive conditional procedures visible. Verify technical details separately and preserve required safeguards and approval boundaries.
+- Apply consistent layouts and namespace conventions to worked examples. Review newly formatted scripts in execution order and keep classroom guidance distinct.
+
 ## [0.1.4] - 2026-11-29
 
 - Clarified how to use existing research or classroom data in worked examples and when learners need to see the generator. Distinguished requested population parameters from deliberately selected sample patterns.

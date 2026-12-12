@@ -6,6 +6,7 @@ Read this reference **before changing `library()`, `pkg::fun()`, or function qua
 
 | Situation | Preferred starting point | Why |
 | --- | --- | --- |
+| Function from a package already attached in standard R, with no conflict | Call it directly, for example `glm()` from stats | Uses the same call researchers type at the R console |
 | One or two occasional calls from an otherwise unused package | `pkg::fun()`; no `library(pkg)` | Keeps the source explicit without a new attachment |
 | A package supplies functions throughout the analysis | `library(pkg)` at setup; plain calls where resolution is known | Avoids repetitive namespace syntax |
 | `MASS` is heavily used but only `dplyr::select()` is needed once | Attach `MASS`; use `dplyr::select()` at that call | Do not attach `dplyr` solely for one call |
@@ -13,7 +14,7 @@ Read this reference **before changing `library()`, `pkg::fun()`, or function qua
 | **Both** `dplyr` and `MASS` are used throughout | Attach `dplyr`, then `library(MASS, exclude = "select")`; use `select()` for `dplyr` and `MASS::select()` when the latter is specifically required | One local base-R conflict resolution; no new dependency |
 | Multiple recurrent collisions or strict team requirements | Consider base R `conflictRules()` or the opt-in `{conflicted}` package | A project-level policy may be clearer than repeated qualification |
 
-These are **contextual defaults**, not permission to delete an existing package or refactor other files. In an established project, honor deliberate conflict rules and qualify names whose resolution remains uncertain.
+For example, with dplyr attached, qualify `stats::filter()` when applying the time-series filter. Also qualify functions when the execution contract explicitly excludes their package from the search path. These are **contextual defaults**, not permission to delete an existing package or refactor other files. In an established project, honor deliberate conflict rules and qualify names whose resolution remains uncertain.
 
 ## Preferred One-Time Resolution for `dplyr` and `MASS`
 
@@ -22,7 +23,8 @@ library(dplyr)
 library(MASS, exclude = "select")
 
 # Uses dplyr::select without repeated namespace qualification.
-vars <- select(data_frame, outcome, predictor)
+mtcars |>
+  select(mpg, wt)
 
 # If the MASS generic is intentionally required, it remains available.
 # method <- MASS::select(ridge_fit)
@@ -41,7 +43,8 @@ conflictRules("MASS", exclude = "select")
 library(dplyr)
 library(MASS)
 
-vars <- select(data_frame, outcome, predictor)
+mtcars |>
+  select(mpg, wt)
 ```
 
 `conflictRules()` sets package-specific default attachment rules in the **current R session**. It does not rewrite the package itself or automatically repair previously attached packages. Do not insert it into the user's global `.Rprofile` unless explicitly authorized.
@@ -57,21 +60,17 @@ library(dplyr)
 library(MASS)
 library(conflicted)
 
-conflicted::conflicts_prefer(dplyr::select)
+conflicts_prefer(dplyr::select)
 
-vars <- select(data_frame, outcome, predictor)
+mtcars |>
+  select(mpg, wt)
 ```
 
 `{conflicted}` introduces an **additional package dependency** and treats other unresolved conflicts as errors. Declare further preferences only if needed and approved; avoid adding it to a simple research script just for one `select` collision. The current API also supports preferring several functions in one `conflicts_prefer(...)` call.
 
 ## Avoid Relying Only on Attachment Order
 
-```r
-library(MASS)
-library(dplyr)
-```
-
-This makes `dplyr::select()` the unqualified winner *at that moment*, but later attaching `MASS` may reverse it. Load order alone is fragile in long interactive sessions. Prefer a deliberate exclusion or retained `pkg::fun()` when collision matters.
+Attaching `dplyr` after `MASS` gives `dplyr::select()` precedence at that moment. A later attachment can change the binding. Prefer a deliberate exclusion or a qualified call for a real collision.
 
 ## Verification When Editing Existing Code
 

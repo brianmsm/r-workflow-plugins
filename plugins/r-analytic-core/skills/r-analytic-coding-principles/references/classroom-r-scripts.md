@@ -18,8 +18,8 @@ When earlier course scripts exist, **inspect representative predecessors before 
 
 - Use a short sequence: **load data → specify → fit → inspect → interpret**. Name each section after the learning action (e.g., `# Comparación ML y MLR ----`).
 - Keep the model or formula and its native fit call (`cfa()`, `lm()`, etc.) in view. Adjacent repeated calls are useful when the lesson is **what changes between models**, even if the code could be looped.
-- **Choose output for communication, not familiarity alone.** Prefer the model's native summary when its arguments already show the relevant estimates, fit and uncertainty clearly (e.g., `summary(fit, fit.measures = TRUE, standardized = TRUE)` for a `lavaan` fit).
-- **Use a formatter when native output is insufficient or hard to read.** Prefer established class-compatible tools such as `parameters::model_parameters()` for regression estimates or `performance::model_performance()` for fit metrics, when they add value. Do not write a custom formatter for an equivalent built-in result. Follow existing course conventions and verify that the package supports the fitted model and requested statistics.
+- **Choose the view that makes the lesson clearest.** For regression coefficients with intervals or compact fit metrics, consider `parameters::model_parameters()` and `performance::model_performance()`. A single native summary often works for a model walkthrough. Verify class support, scale and inference. Avoid showing students the same result twice or asking them to reconstruct a table a supported method already provides.
+
 - Keep each inspection beside the step it supports. Give each printout a distinct role in a learner's decision, comparison, or interpretation. Repeat a result only when learners need it again, for example in a later comparison. Teach manual extraction when it is itself the learning objective. Verify that a formatter preserves the reported estimator, scale, and uncertainty.
 - Use brief comments to orient learners, explain a choice, or guide interpretation. On the final read-through, remove repeated explanations, revision history and commentary that merely translates the next line of code. Keep headings, prompts and comments accurate and restore context where a standalone activity needs it. Put extensive reasoning, theory, and full solutions in the teaching notes or handout.
 - Keep taught and reproduction-critical nondefault settings visible. Limit a reproduction-specific setting to the example that calls for it. Omit redundant arguments only after verifying the effective defaults. At first use, explain consequential settings in the script or accompanying learner material by naming the quantity, scale, or uncertainty they affect and why they suit that analysis. Verify both that projected calls match the canonical script and that its consequential settings receive this explanation. Incidental options need only enough explanation to run the example.
@@ -28,11 +28,16 @@ When earlier course scripts exist, **inspect representative predecessors before 
 - **Learner-led practice:** state the question in the handout or near a purposeful blank. A walkthrough may also contain a labeled blank when learners complete it live. Keep other sections executable.
 - **Standalone/asynchronous script:** include enough context to work without a lecturer. Use descriptive object names unless mathematical notation is being taught.
 
-For example, when the estimator is the learning choice, keep both calls together rather than hiding the difference:
+For a lesson comparing ML inference with robust ML inference on continuous indicators, keep both estimator names visible. The explicit ML label serves the comparison even when ML is the default. Use the lesson’s model `modelo` and data `datos`. Ask learners to compare the standard errors and test statistics.
 
 ```r
-fit_ml  <- lavaan::cfa(modelo, data = datos, estimator = "ML")
-fit_mlr <- lavaan::cfa(modelo, data = datos, estimator = "MLR")
+library(lavaan)
+
+fit_ml <- cfa(modelo, data = datos, estimator = "ML")
+summary(fit_ml, standardized = TRUE, fit.measures = TRUE)
+
+fit_mlr <- cfa(modelo, data = datos, estimator = "MLR")
+summary(fit_mlr, standardized = TRUE, fit.measures = TRUE)
 ```
 
 Do not turn every script into a tutorial about loops, defensive programming, or a particular output package. If those are the **learning objectives**, the corresponding operations belong in the script.
