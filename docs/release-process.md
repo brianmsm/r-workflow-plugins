@@ -97,4 +97,12 @@ After creating a plugin release tag:
 
 Do not move or reuse release tags to point to a newer development commit. The catalog commit that advances `source.ref` can follow the plugin-tagged commit, as already done for `quarto-publishing-v0.2.2`. Consumers must refresh their catalog/installation according to their agent runtime to receive an updated pin; modifying `main` alone does not publish a new plugin version.
 
-Future release automation should be added only when repeated manual steps make it worthwhile.
+## GitHub Releases
+
+Publish one GitHub Release per plugin version after the tag and both marketplace pins are available. Record user-facing changes and any relevant validation results in that plugin's versioned changelog before tagging. Use a heading such as `## [0.2.1] - 2026-12-12`. Keep historical notes intact.
+
+The [release workflow](../.github/workflows/plugin-releases.yml) runs when either catalog changes on `main`. This covers atomic batches because [GitHub omits individual tag events for pushes of more than three tags](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#push). A standalone tag waits for its catalog update.
+
+The [publisher](../.github/scripts/plugin_releases.py) checks that the catalogs agree and validates all missing releases before creating any. It reads each plugin's manifests and version section from its tagged commit. It verifies each new public release against the expected tag, title and notes. Its verification note covers metadata only. Record numerical or behavioral claims only for checks actually run.
+
+For a local preview, fetch tags and run `python3 .github/scripts/plugin_releases.py` from the repository root with GitHub CLI authenticated. To recover after a partial publication, dispatch **Publish plugin releases** on `main` or run the same command with `--publish` from updated `main`. Existing releases, including drafts, are skipped. Inspect any draft or mismatch manually. Confirm each current tag has a public release in [GitHub Releases](https://github.com/brianmsm/r-workflow-plugins/releases) and that both catalogs still point to the verified tags. The repository-wide Latest badge represents just one plugin.
