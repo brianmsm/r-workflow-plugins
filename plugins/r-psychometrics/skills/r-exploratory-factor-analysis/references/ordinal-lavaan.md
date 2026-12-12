@@ -6,73 +6,62 @@ Use for a measurement-only exploratory factor model of ordered responses. This i
 
 An ordinal model treats categories as thresholds on underlying responses. Polychoric correlations rely on a latent response distribution; check category frequencies, empty bivariate cells and sample coverage. Avoid choosing Pearson versus ordinal treatment solely from the number of categories.
 
-With `ordered = TRUE, estimator = "WLSMV"`, lavaan estimates parameters by DWLS and uses adjusted SEs and a mean/variance-adjusted test. This is more than fitting a polychoric matrix with ordinary ML or MINRES. The input below contains only the intended item columns. An ID or continuous covariate must not be included in that shortcut.
+With `ordered = TRUE`, the default WLSMV route estimates parameters by DWLS and uses adjusted SEs and a mean/variance-adjusted test. This is more than fitting a polychoric matrix with ordinary ML or MINRES. The input below contains only the intended item columns. An ID or continuous covariate must not be included in that shortcut.
 
 Oblimin is justified here because the domains may correlate. The version-tested rotation-list syntax exposes the oblique assumption and starts. A fixed seed supports replay of stochastic starts; plausible alternative solutions still require inspection. The default nonnegative-variance bounds can hold an estimate at the boundary, so convergence with a zero uniqueness is not automatically reassuring.
 
 ## Category counts, retention and extraction
 
-Use `ordinal_items`, one row per independent respondent and one column per ordered item, with categories in instrument order. For a standalone run, prepare the [ordinal indicator data](example-data.md#ordinal-indicators). The example is complete and uses scores 1–4.
+Use `ordinal_items`, one row per independent respondent and one column per ordered item, with categories in instrument order. For a standalone run, prepare the [ordinal indicator data](example-data.md#ordinal-indicators). The example is complete and uses scores 1–4. Parallel analysis uses the psych defaults for MINRES and the 95th percentile. Retain the polychoric and resampling options for the ordinal reference distribution.
 
 ```r
 library(lavaan)
 library(dplyr)
 library(tidyr)
 
-ordinal_counts <- ordinal_items |>
+ordinal_items |>
   pivot_longer(everything(), names_to = "item", values_to = "category") |>
   count(item, category)
-ordinal_counts
 
 # Ordinal retention evidence; resampling preserves marginal categories ----
 set.seed(20322)
 parallel_ordinal <- psych::fa.parallel(
-  ordinal_items, cor = "poly", fa = "fa", fm = "minres",
-  n.iter = 50, quant = 0.95, sim = FALSE, plot = FALSE
+  ordinal_items,
+  cor = "poly",
+  fa = "fa",
+  n.iter = 50,
+  sim = FALSE,
+  plot = FALSE
 )
 parallel_ordinal$nfact
 
-# Compare plausible counts descriptively with the native EFA summary ----
+# Compare plausible counts on the scaled fit family ----
 set.seed(20323)
-efa_ordinal_overview <- lavaan::efa(
-  data = ordinal_items, nfactors = 1:2,
-  ordered = TRUE, estimator = "WLSMV",
-  rotation = list("oblimin", orthogonal = FALSE, rstarts = 30),
-  bounds = "pos.var", missing = "listwise"
+efa_ordinal_overview <- efa(
+  data = ordinal_items,
+  nfactors = 1:2,
+  ordered = TRUE,
+  rotation = list("oblimin", rstarts = 30)
 )
-summary(efa_ordinal_overview)
+fitMeasures(
+  efa_ordinal_overview,
+  c("cfi.scaled", "tli.scaled", "rmsea.scaled", "srmr")
+)
 
-# One selected count as a native lavaan object for explicit inspection ----
-set.seed(20323)
-efa_ordinal <- lavaan::efa(
-  data = ordinal_items, nfactors = 2,
-  ordered = TRUE, estimator = "WLSMV",
-  rotation = list("oblimin", orthogonal = FALSE, rstarts = 30),
-  bounds = "pos.var", missing = "listwise", output = "lavaan"
-)
-summary(efa_ordinal, fit.measures = TRUE, standardized = TRUE, ci = TRUE)
-lavaan::lavInspect(efa_ordinal, "converged")
-lavaan::lavInspect(efa_ordinal, "post.check")
-lavaan::lavInspect(efa_ordinal, "theta")
-lavaan::lavInspect(efa_ordinal, "cor.lv")
-efa_ordinal_parameters <- lavaan::standardizedSolution(efa_ordinal)
-efa_ordinal_parameters
-efa_ordinal_scaled <- lavaan::fitMeasures(
-  efa_ordinal,
-  c("chisq.scaled", "df.scaled", "pvalue.scaled",
-    "cfi.scaled", "tli.scaled", "rmsea.scaled",
-    "rmsea.ci.lower.scaled", "rmsea.ci.upper.scaled", "srmr")
-)
-efa_ordinal_scaled
+# Inspect the selected solution without refitting ----
+efa_ordinal <- efa_ordinal_overview$nf2
+standardizedSolution(efa_ordinal)
 ```
 
-The example is complete data; `missing = "listwise"` makes the choice explicit rather than endorsing deletion for incomplete studies. With missing data, inspect the pattern and used N and choose a supported strategy; ordinal FIML is not supported in this route. Pairwise ordinal handling is a separate choice, not MAR full-information estimation. Do not choose it automatically because FIML is unavailable; incomplete-data EFA estimation/comparison is outside this recipe's executed validation.
+The example uses complete data and relies on default listwise handling. With missing data, inspect the pattern and used N and choose a supported strategy. Ordinal FIML is unavailable for this route. Pairwise handling requires an explicit choice and does not establish MAR inference. Incomplete-data EFA estimation and comparison are outside this recipe's executed validation.
 
-The EFA-list overview can show a different fit-index family than the intended report. The explicit native vector above selects **scaled** indices. WLSMV's adjusted inference is distinct from selecting `cfi.robust`, `tli.robust` or `rmsea.robust`; those are separate optional alternatives. SRMR has no parallel `.scaled` variant in this recipe. Do not calculate ordinary likelihood AIC/BIC or subtract adjusted chi-square values for factor-count tests.
+The example compares **scaled** fit across factor counts and reports standardized parameters for the selected solution. The two-factor member is already fitted. For a single count requested directly as a lavaan object, use `output = "lavaan"`. WLSMV's adjusted inference is distinct from selecting `cfi.robust`, `tli.robust` or `rmsea.robust`; those are separate optional alternatives. SRMR has no parallel `.scaled` variant in this recipe. Do not calculate ordinary likelihood AIC/BIC or subtract adjusted chi-square values for factor-count tests.
+
+For a full fit comparison, extend the same `fitMeasures()` request with `"chisq.scaled"`, `"df.scaled"`, `"pvalue.scaled"`, `"rmsea.ci.lower.scaled"` and `"rmsea.ci.upper.scaled"`. Label the RMSEA confidence level. For local fit, inspect `head(lavResiduals(efa_ordinal, output = "table"))` on the selected solution and verify the residual ordering. For a complete check, inspect `lavResiduals(efa_ordinal)$cov` because a compact table can omit pairs.
 
 ## Interpretation and support
 
-Check native convergence/admissibility and residual structure. Compare rotated solutions after acknowledging factor permutations and sign changes; compare implied correlations when testing equivalent representations. Report pattern coefficients, factor correlations and threshold/uniqueness behavior. Investigate substantive reasons for weak factors or cross-loadings before deleting items. Combine category-appropriate parallel analysis, residuals, factor definition and replication; do not import a delta-CFI threshold from invariance testing as a factor-count acceptance rule.
+Inspect native warnings, admissibility and residual structure in your R session. Report local residuals when they inform factor retention or interpretation. Compare rotated solutions after acknowledging factor permutations and sign changes; compare implied correlations when testing equivalent representations. Report pattern coefficients, factor correlations and threshold/uniqueness behavior. Investigate substantive reasons for weak factors or cross-loadings before deleting items. Combine category-appropriate parallel analysis, residuals, factor definition and replication; do not import a delta-CFI threshold from invariance testing as a factor-count acceptance rule.
 
 The default return class is `efaList`; `output = "lavaan"` is available for one count. This recipe uses native EFA/lavaan reporting. It does not claim psymetrics support for `efaList` or a broadly validated EFA extractor, even if a converted object has class `lavaan`.
 

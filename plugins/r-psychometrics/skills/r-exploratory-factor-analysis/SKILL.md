@@ -12,11 +12,11 @@ Match the analysis to a measurement question. EFA models common variance; PCA de
 1. Establish the item universe, sampling unit, response categories, keying, missingness and whether there is an independent confirmation sample. Inspect sparse categories, near-constant items, pairwise counts and the correlation matrix before extraction.
 2. Use Pearson-based common-factor analysis for a justified approximately continuous target. Polychoric/tetrachoric approaches assume latent response distributions and thresholds; integer storage alone does not make an item continuous.
 3. Read [retention-and-psych.md](references/retention-and-psych.md) for `psych::fa.parallel()`, `psych::fa()` and interpretation. Combine parallel analysis, scree, residual structure, factor definition, content and replication. Do not select solely by eigenvalues greater than one, a fit cutoff, KMO, Bartlett significance or a cases-per-item rule. A measurement-invariance delta-CFI heuristic is not a validated EFA factor-retention rule.
-4. If categories are ordered and an ordinal WLSMV analysis is appropriate, read [ordinal-lavaan.md](references/ordinal-lavaan.md). Use the actual item columns with `lavaan::efa(..., ordered = TRUE, estimator = "WLSMV")`; exclude identifiers and covariates from that shorthand.
+4. If categories are ordered and an ordinal WLSMV analysis is appropriate, read [ordinal-lavaan.md](references/ordinal-lavaan.md). Use only the intended item columns with `lavaan::efa(..., ordered = TRUE)`, which selects WLSMV by default.
 
 ## Extract, Rotate and Inspect
 
-- Keep factor count, correlation choice, estimator, missing-data rule and rotation visible in each native call. Use distinct fit objects for independently considered solutions and explicit adjacent native model blocks for a small candidate set.
+- Keep factor count and consequential correlation, estimation, missing-data and rotation choices visible in native calls or accompanying analysis notes. Use distinct fit objects for independently considered solutions and explicit adjacent native model blocks for a small candidate set.
 - Justify rotation: correlated constructs usually warrant an oblique criterion such as oblimin. An orthogonal rotation asserts uncorrelated factors; interpretability alone is not a reason to force that assumption.
 - Inspect convergence, uniquenesses/Heywood cases, factor correlations, residuals and the full loading pattern. Oblique pattern coefficients and structure correlations are different quantities. Factor sign and order are arbitrary.
 - Check stability across meaningful starts or plausible rotations when local solutions are a concern. Record stochastic seeds and settings. Do not call loadings from the same exploratory sample an independent confirmation.

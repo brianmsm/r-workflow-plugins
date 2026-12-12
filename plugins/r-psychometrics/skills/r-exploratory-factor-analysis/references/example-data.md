@@ -24,7 +24,8 @@ population_efa <- '
   b4 ~~ 0.64*b4
 '
 efa_items <- lavaan::simulateData(
-  population_efa, sample.nobs = 600, meanstructure = TRUE
+  population_efa,
+  sample.nobs = 600
 )
 ```
 
@@ -48,7 +49,12 @@ ordinal_items <- tibble(
   b3 = 0.8 * latent_b + 0.6 * rnorm(800),
   b4 = 0.6 * latent_b + 0.8 * rnorm(800)
 ) |>
-  mutate(across(everything(), ~ as.integer(cut(
-    .x, breaks = c(-Inf, -0.9, -0.1, 0.6, Inf), labels = FALSE
-  ))))
+  mutate(across(
+    everything(),
+    ~ as.integer(cut(
+      .x,
+      breaks = c(-Inf, -0.9, -0.1, 0.6, Inf),
+      labels = FALSE
+    ))
+  ))
 ```

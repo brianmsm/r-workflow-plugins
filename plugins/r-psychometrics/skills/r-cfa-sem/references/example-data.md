@@ -32,8 +32,10 @@ After the [population block](#two-domain-cfa-population), draw 700 cases and ind
 ```r
 set.seed(20331)
 continuous_complete <- lavaan::simulateData(
-  population_cfa, sample.nobs = 700, meanstructure = TRUE
-) |> tibble::as_tibble()
+  population_cfa,
+  sample.nobs = 700
+) |>
+  tibble::as_tibble()
 continuous_items <- continuous_complete
 continuous_items$a1[sample.int(700, 60)] <- NA_real_
 continuous_items$b4[sample.int(700, 45)] <- NA_real_
@@ -46,12 +48,18 @@ After the [population block](#two-domain-cfa-population), draw 1,000 cases and d
 ```r
 set.seed(20341)
 ordinal_cfa_items <- lavaan::simulateData(
-  population_cfa, sample.nobs = 1000, meanstructure = TRUE
+  population_cfa,
+  sample.nobs = 1000
 ) |>
   tibble::as_tibble() |>
-  dplyr::mutate(dplyr::across(dplyr::everything(), ~ cut(
-    .x, breaks = c(-Inf, -0.9, -0.1, 0.6, Inf), labels = FALSE
-  )))
+  dplyr::mutate(dplyr::across(
+    dplyr::everything(),
+    ~ cut(
+      .x,
+      breaks = c(-Inf, -0.9, -0.1, 0.6, Inf),
+      labels = FALSE
+    )
+  ))
 ```
 
 ## Observed-path data
@@ -99,7 +107,8 @@ x <- rnorm(n)
 middle <- 0.40 * x + 0.7 * (rchisq(n, df = 3) - 3) / sqrt(6)
 y <- 0.35 * middle + 0.15 * x + rnorm(n)
 mediation_data <- data.frame(
-  x, y,
+  x,
+  y,
   m1 = middle + 0.65 * rnorm(n),
   m2 = 0.8 * middle + 0.60 * rnorm(n),
   m3 = 1.1 * middle + 0.65 * rnorm(n)
@@ -113,9 +122,12 @@ First prepare the [continuous mediation data](#continuous-mediation-data). This 
 ```r
 ordinal_mediation_data <- mediation_data
 ordered_names <- c("m1", "m2", "m3", "y")
-ordinal_mediation_data[ordered_names] <- lapply(ordinal_mediation_data[ordered_names], function(z) {
-  ordered(cut(z, breaks = c(-Inf, -0.7, 0, 0.8, Inf), labels = FALSE))
-})
+ordinal_mediation_data[ordered_names] <- lapply(
+  ordinal_mediation_data[ordered_names],
+  function(z) {
+    ordered(cut(z, breaks = c(-Inf, -0.7, 0, 0.8, Inf), labels = FALSE))
+  }
+)
 ```
 
 ## Observed moderation data

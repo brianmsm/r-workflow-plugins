@@ -1,14 +1,26 @@
 # Model-Based Reliability
 
-Use after a conventional single-group CFA has been substantively justified and found admissible. The supported examples concern a unit-weighted sum of one factor's indicators. Reliability of factor scores, an arbitrary total across distinct domains, hierarchical omega and test-retest stability are different targets.
+Use for a conventional single-group CFA and a unit-weighted sum of one factor's indicators. Reliability of factor scores, an arbitrary total across distinct domains, hierarchical omega and test-retest stability are different targets.
+
+## Decide whether the model supports the score
+
+Assess the factor definition, estimation warnings, admissibility and relevant global and local fit in your inspection session. A converged, admissible solution can still misrepresent the score. A runtime `if` over fit flags cannot make that judgment and may leave an older coefficient in memory when skipped.
+
+When given an existing fit, reuse the relevant model evidence. If it has not been reviewed, start with `summary(fit, standardized = TRUE, fit.measures = TRUE)`. Use `lavResiduals(fit, output = "table")` to screen for local discrepancies. If the table omits a pair relevant to the score or rounds away a difference you need to interpret, inspect that entry in `lavResiduals(fit)$cov`. Check the loadings, residual associations and score definition together. Show a discrepancy that changes the interpretation.
+
+For a supported score, briefly state the basis for using the model beside the direct `compRelSEM()` call. If the evidence rules it out, explain the specific limitation and leave any useful future call commented. If evidence is pending, defer the coefficient. Never fill a table with placeholder estimates.
+
+For a simple factor structure, `simplify = -1` in semTools 0.5.10 gives a compact estimate for one factor or named coefficients for multiple factors. Check the installed version and use its native display if this option is unavailable. The display choice is independent of the variance denominator and score scale. If the common model sample size is missing from the preceding output, show `nobs(fit)` once alongside the named coefficients. If different scores use different samples, identify the contributing cases for each.
 
 ## Declare the metric and assumptions
 
 For a unidimensional congeneric measurement model, the common variance of the sum is the sum of all elements of Lambda Phi Lambda-transpose. A model-implied denominator also includes residual variances and any modeled residual covariances. Correlated residuals are not automatically reliable trait variance.
 
-`semTools::compRelSEM(..., tau.eq = FALSE)` computes a model-based coefficient. With `obs.var = TRUE`, the denominator uses observed covariance information; `FALSE` uses model-implied covariance information. The choice matters under misspecification. Do not mix standardized loadings with raw residual variances or silently compute a coefficient from a nonadmissible model.
+By default, `semTools::compRelSEM()` computes a congeneric coefficient with an observed covariance denominator (`tau.eq = FALSE`, `obs.var = TRUE`). Set `obs.var = FALSE` for the model-implied denominator. The choice matters under misspecification. Do not mix standardized loadings with raw residual variances or silently compute a coefficient from a nonadmissible model.
 
 For ordinal indicators, `ord.scale = TRUE` targets the observed category-score composite using the Green-Yang correction. `ord.scale = FALSE` concerns the underlying continuous responses. Those values need not match. The observed ordinal route does not validate arbitrary unequal category weights; the example uses consecutive category scores and equal item weights. The current function does not support a composite mixing continuous and ordinal indicators.
+
+An observed category-score sum specifies the score metric. It leaves the variance denominator open. Explain whether total variance comes from the observed data or the restricted measurement model. Use one justified combination unless comparing definitions is itself the question. The examples contrast choices using lavaan's default first-loading marker. For ordered indicators, `ordered = TRUE` selects WLSMV automatically.
 
 ## Continuous indicators
 
@@ -20,22 +32,23 @@ library(lavaan)
 # Congeneric CFA for the continuous unit-weighted sum ----
 model_reliability <- 'trait =~ q1 + q2 + q3 + q4 + q5 + q6'
 fit_reliability_continuous <- cfa(
-  model_reliability, data = reliability_continuous,
-  estimator = "MLR", std.lv = TRUE, missing = "listwise"
+  model_reliability,
+  data = reliability_continuous
 )
-summary(fit_reliability_continuous, fit.measures = TRUE,
-        standardized = TRUE, ci = TRUE)
-lavInspect(fit_reliability_continuous, "converged")
-lavInspect(fit_reliability_continuous, "post.check")
+summary(fit_reliability_continuous, standardized = TRUE, fit.measures = TRUE)
 
-reliability_observed_denominator <- semTools::compRelSEM(
-  fit_reliability_continuous, tau.eq = FALSE, obs.var = TRUE
+# The loadings align with the key and the residuals support the one-factor sum.
+semTools::compRelSEM(fit_reliability_continuous, simplify = -1)
+```
+
+Sensitivity to the model-implied denominator, only when relevant.
+
+```r
+semTools::compRelSEM(
+  fit_reliability_continuous,
+  obs.var = FALSE,
+  simplify = -1
 )
-reliability_model_denominator <- semTools::compRelSEM(
-  fit_reliability_continuous, tau.eq = FALSE, obs.var = FALSE
-)
-reliability_observed_denominator
-reliability_model_denominator
 ```
 
 ## Ordered indicators
@@ -47,28 +60,24 @@ library(lavaan)
 
 model_reliability_ordinal <- 'trait =~ q1 + q2 + q3 + q4 + q5 + q6'
 fit_reliability_ordinal <- cfa(
-  model_reliability_ordinal, data = reliability_ordinal,
-  ordered = names(reliability_ordinal),
-  estimator = "WLSMV", parameterization = "delta",
-  std.lv = TRUE, missing = "listwise"
+  model_reliability_ordinal,
+  data = reliability_ordinal,
+  ordered = TRUE
 )
-summary(fit_reliability_ordinal, fit.measures = TRUE,
-        standardized = TRUE, ci = TRUE)
-lavInspect(fit_reliability_ordinal, "converged")
-lavInspect(fit_reliability_ordinal, "post.check")
+summary(fit_reliability_ordinal, standardized = TRUE, fit.measures = TRUE)
 
-reliability_ordinal_score <- semTools::compRelSEM(
-  fit_reliability_ordinal, tau.eq = FALSE, obs.var = TRUE, ord.scale = TRUE
-)
-reliability_latent_response <- semTools::compRelSEM(
-  fit_reliability_ordinal, tau.eq = FALSE, obs.var = TRUE, ord.scale = FALSE
-)
-reliability_ordinal_score
-reliability_latent_response
+# Ordered thresholds and coherent loadings support the observed-score sum here.
+semTools::compRelSEM(fit_reliability_ordinal, simplify = -1)
+```
 
-# Explicit scaled fit selection for the ordinal measurement model ----
-fitMeasures(fit_reliability_ordinal,
-            c("cfi.scaled", "tli.scaled", "rmsea.scaled", "srmr"))
+Different target on the latent-response scale, only when relevant.
+
+```r
+semTools::compRelSEM(
+  fit_reliability_ordinal,
+  ord.scale = FALSE,
+  simplify = -1
+)
 ```
 
 The example reports point estimates. `compRelSEM()` does not automatically provide confidence intervals. A bootstrap or other validated interval procedure must refit the measurement model, respect the sampling unit and account for failed/nonadmissible resamples; it is not supplied by treating alpha's interval as an omega interval. Point estimates should be labeled as such.

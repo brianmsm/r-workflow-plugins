@@ -16,15 +16,17 @@ Establish what score is being interpreted, for which population and use. Reliabi
 
 ## Choose the Reliability Target
 
-- Use `psych::alpha()` for a justified classical coefficient. Distinguish raw alpha for a sum on the original item metric from standardized alpha for standardized items. Set `check.keys = FALSE` and `delete = FALSE` after deliberate keying, and inspect constant items on the actual analysis rows before estimation. Inspect `r.drop`, item variances, coefficient uncertainty and substantive content; alpha-if-deleted is a diagnostic, not a selection algorithm.
+- Use `psych::alpha()` for a justified classical coefficient. Distinguish raw alpha for an original-metric sum from standardized alpha. After applying the declared key, use the installed version's verified no-reversal setting. Use `delete = FALSE` to keep the specified item set. Inspect constant items on the analysis rows, and interpret item-rest correlations and alpha-if-deleted in light of item content.
 - Explain the assumptions connecting alpha to score reliability, including essential tau equivalence and uncorrelated errors. A large alpha can reflect redundancy or test length. A universal reliability cutoff cannot decide adequacy for an intended use.
-- For an admissible congeneric CFA, read [model-based-reliability.md](references/model-based-reliability.md) and use `semTools::compRelSEM()` with the score metric and denominator choice explicit. Ordered-category scores and their underlying continuous responses have different reliability targets.
+- For CFA-based reliability, read [model-based-reliability.md](references/model-based-reliability.md) before deciding whether the model supports the score. Justify the score metric and variance denominator separately. Pass only options that change the required estimate or returned structure.
 - Do not treat exploratory `psych::omega()`, CFA-based composite reliability, alpha, temporal stability and rater agreement as interchangeable. Exploratory hierarchical omega requires a justified structure and is outside this initial recipe.
 - If the measurement model is unknown, combine with `r-exploratory-factor-analysis`; if specified, use `r-cfa-sem` before interpreting model-based reliability. Do not turn an unreliable or inadmissible model into a polished coefficient table.
 
 ## Keep the Analysis Inspectable
 
-Keep keying, score construction and each coefficient beside their diagnostics. Use ordinary dplyr/tidyr operations and editable ggplot2 displays when appropriate; preserve a user's established idiom. The optional `r-analytic-coding-principles` capability can help organize code but is not an installation dependency.
+Keep keying, score construction and coefficients editable. Retain diagnostics that interpret a score or coefficient. Resolve fit-dependent decisions in the inspection session and show the justified calculation directly. Explain any unavailable coefficient at that step.
+
+For a quick view of coefficients by factor, show `semTools::compRelSEM(fit, simplify = -1)` directly when supported. Keep the chosen scale and denominator. When the only next line would print the result, leave the call unassigned. Keep an object for actual reuse, such as extracting intervals from an alpha fit. Use the procedure's own uncertainty output when it supplies the target interval.
 
 Report the population/sample, item set, score metric, missing-data handling, usable N, coefficient and uncertainty method, model assumptions and relevant limitations. A point estimate alone does not describe score precision for each individual. Do not present a factor score or prorated total as error-free.
 

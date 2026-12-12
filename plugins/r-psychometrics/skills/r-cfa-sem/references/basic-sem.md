@@ -8,6 +8,8 @@ For a conceptual, specification or results figure, see [path-diagrams.md](path-d
 
 Suppose access to a resource predicts preparation and a later score. Use a data frame named `practice_data` with one row per independent unit and numeric columns `access`, `preparation` and `score`. The [observed-path example data](example-data.md#observed-path-data) supply these inputs and the additional mediator used below. This model is saturated, with zero degrees of freedom. Interpret its coefficients as a statistical decomposition on the specified linear scale.
 
+The examples use MLR to demonstrate robust coefficient uncertainty; this is a method choice, not a universal estimator recommendation. Their synthetic data are complete, so the fits leave missing-data handling at lavaan's default.
+
 ```r
 library(lavaan)
 
@@ -18,24 +20,14 @@ model_path <- '
   total := direct + a*b
 '
 fit_path <- sem(
-  model_path, data = practice_data, estimator = "MLR",
-  fixed.x = TRUE, meanstructure = TRUE, missing = "fiml"
+  model_path,
+  data = practice_data,
+  estimator = "MLR"
 )
-summary(fit_path, fit.measures = TRUE, standardized = TRUE,
-        ci = TRUE, rsquare = TRUE)
-lavInspect(fit_path, "converged")
-lavInspect(fit_path, "post.check")
-path_native <- parameterEstimates(fit_path, ci = TRUE, level = 0.95)
-path_estimates <- psymetrics::model_estimates(
-  fit_path, standardized = FALSE, ci = 0.95
-)
-path_fit_table <- psymetrics::model_fit(fit_path)
-path_native
-path_estimates
-path_fit_table
+summary(fit_path, ci = TRUE)
 ```
 
-The default interval for these defined parameters uses first-order delta uncertainty. See [inference for derived effects](indirect-effects-inference.md) to choose and verify an interval for a product, difference or conditional slope. In the model above, the mean structure allows intercepts to be inspected. With complete data and freely estimated intercepts, the definition of the product does not require a mean structure. Keep likelihood or scaling options used to reproduce a source local to that comparison unless they also serve the next analysis.
+The default interval for these defined parameters uses first-order delta uncertainty. See [inference for derived effects](indirect-effects-inference.md) to choose and verify an interval for a product, difference or conditional slope. If actual responses are incomplete, choose and justify a supported missing-data strategy; do not add FIML to this complete-data example. Keep likelihood or scaling options used to reproduce a source local to that comparison unless they also serve the next analysis.
 
 ## Several routes from the same exposure to the same outcome
 
@@ -80,32 +72,19 @@ model_latent_path <- '
   total := direct + a*b
 '
 fit_latent_path <- sem(
-  model_latent_path, data = latent_data,
-  estimator = "MLR", missing = "fiml",
-  std.lv = FALSE, fixed.x = TRUE, meanstructure = TRUE
+  model_latent_path,
+  data = latent_data,
+  estimator = "MLR"
 )
-summary(fit_latent_path, fit.measures = TRUE, standardized = TRUE,
-        ci = TRUE, rsquare = TRUE)
-lavInspect(fit_latent_path, "converged")
-lavInspect(fit_latent_path, "post.check")
-lavInspect(fit_latent_path, "theta")
-lavInspect(fit_latent_path, "cov.lv")
-lavResiduals(fit_latent_path, type = "cor.bentler")
-latent_path_fit <- psymetrics::model_fit(fit_latent_path)
-latent_path_raw <- psymetrics::model_estimates(
-  fit_latent_path, standardized = FALSE, ci = 0.95
-)
-latent_path_standardized <- psymetrics::model_estimates(
-  fit_latent_path, standardized = "std.all", ci = 0.95
-)
-latent_path_fit
-latent_path_raw
-latent_path_standardized
+psymetrics::model_fit(fit_latent_path)
+psymetrics::model_estimates(fit_latent_path, standardized = "std.all")
 ```
 
-In a real study, defend the measurement specification before interpreting structural relations. Distinguish measurement misspecification from structural misspecification. `fixed.x = TRUE` conditions on the fully observed predictor here; inspect deletion and reconsider modeling assumptions if exogenous values are missing. A cluster ID is not just another covariate that repairs dependent observations.
+In a real study, defend the measurement specification before interpreting structural relations. Distinguish measurement misspecification from structural misspecification. The default `fixed.x = TRUE` treats the fully observed predictor as fixed. Inspect case deletion and reconsider the model assumptions if exogenous values are missing. A cluster ID is not just another covariate that repairs dependent observations.
 
-Raw and standardized structural effects answer different metric questions. Keep each CI on its own metric. Treat `std.nox` separately when observed exogenous variables should retain their units. The latent and observed examples use different samples and variables. Nested difference tests and likelihood criteria require compatible fits to the same observed data.
+The latent example reports standardized structural effects with their uncertainty. If the analysis needs effects in the original metric, use `psymetrics::model_estimates(fit_latent_path)` for that table. Use `std.nox` when standardizing effects while keeping observed exogenous variables in their original units. The latent and observed examples use different samples and variables. Nested difference tests and likelihood criteria require compatible fits to the same observed data.
+
+For explained variation in the two latent outcomes, inspect `lavInspect(fit_latent_path, "rsquare")[c("middle", "result")]`. When a measurement block is suspect, use the [local diagnostics](reporting-and-comparisons.md#choose-a-diagnostic-for-the-decision) before interpreting a structural relation.
 
 ## Interpretation limits
 

@@ -19,9 +19,14 @@ items_positive <- tibble(
   q5 = 0.8 * trait + rnorm(480),
   q6 = 0.7 * trait + rnorm(480)
 ) |>
-  mutate(across(everything(), ~ as.integer(cut(
-    .x, breaks = c(-Inf, -1, -0.3, 0.4, 1.2, Inf), labels = FALSE
-  ))))
+  mutate(across(
+    everything(),
+    ~ as.integer(cut(
+      .x,
+      breaks = c(-Inf, -1, -0.3, 0.4, 1.2, Inf),
+      labels = FALSE
+    ))
+  ))
 
 items_raw <- items_positive |>
   mutate(q3 = 6L - q3, q6 = 6L - q6)
@@ -47,11 +52,17 @@ population_reliability <- '
   q6 ~~ 0.4375*q6
 '
 reliability_continuous <- lavaan::simulateData(
-  population_reliability, sample.nobs = 650, meanstructure = TRUE
+  population_reliability,
+  sample.nobs = 650
 )
 
 reliability_ordinal <- reliability_continuous |>
-  dplyr::mutate(dplyr::across(dplyr::everything(), ~ as.integer(cut(
-    .x, breaks = c(-Inf, -1, -0.2, 0.7, Inf), labels = FALSE
-  ))))
+  dplyr::mutate(dplyr::across(
+    dplyr::everything(),
+    ~ as.integer(cut(
+      .x,
+      breaks = c(-Inf, -1, -0.2, 0.7, Inf),
+      labels = FALSE
+    ))
+  ))
 ```

@@ -25,52 +25,54 @@ item_names <- names(items_scored)
 
 item_counts <- items_scored |>
   pivot_longer(everything(), names_to = "item", values_to = "response") |>
-  count(item, response, name = "n") |>
+  count(item, response) |>
   complete(item, response = 1:5, fill = list(n = 0L)) |>
-  group_by(item) |>
   mutate(
     n_total = sum(n),
     n_valid = sum(n[!is.na(response)]),
     proportion_all = n / n_total,
-    proportion_valid = if_else(is.na(response), NA_real_, n / n_valid)
-  ) |>
-  ungroup()
+    proportion_valid = if_else(is.na(response), NA_real_, n / n_valid),
+    .by = item
+  )
 item_counts
 
 # Complete-score rule and its denominator ----
 scores <- items_scored |>
   mutate(
     n_answered = rowSums(!is.na(pick(all_of(item_names)))),
-    total = if_else(
-      n_answered == length(item_names),
-      rowSums(pick(all_of(item_names))),
-      NA_real_
-    )
+    # Missing responses propagate, so only complete sets receive a sum.
+    total = rowSums(pick(all_of(item_names)))
   )
 score_counts <- scores |>
   summarise(n_respondents = n(), n_scored = sum(!is.na(total)))
 score_counts
 
-items_complete <- items_scored |> drop_na()
+items_complete <- items_scored |>
+  drop_na()
 
 # Alpha for the original metric, not a dimensionality test ----
+# Use one process for repeatable bootstrap draws with psych.
+previous <- options(mc.cores = 1)
 set.seed(20302)
-alpha_fit <- psych::alpha(
-  items_complete,
-  check.keys = FALSE, delete = FALSE, use = "complete.obs",
-  n.iter = 200
-)
-alpha_fit$total
+alpha_fit <- psych::alpha(items_complete, delete = FALSE, n.iter = 200)
+options(previous)
+
+alpha_fit$total$raw_alpha
 alpha_fit$item.stats[, c("n", "mean", "sd", "r.drop")]
-alpha_fit$alpha.drop
 alpha_fit$boot.ci
 ```
 
-The 200 bootstrap resamples make this a bounded executable example, not evidence of sufficiently stable interval endpoints for a substantive report. State the resampling unit, interval method and successful resamples; choose enough resamples for the precision needed. Here the native `boot.ci` is the percentile summary of respondent resamples. Analytical intervals printed by `alpha()` are different calculations.
+The 200 bootstrap resamples keep the example runnable. In psych 2.6.9 on Linux, parallel resampling can vary across runs with the same seed. The example restores the previous option after resampling. Omit this setup for a point estimate. Choose the resample count for the precision needed and report the unit, method and usable resamples. The native `boot.ci` contains the percentile summary of raw alpha. Use its endpoints for the 95% interval and inspect `boot` for usable draws. Analytical intervals printed by `alpha()` use different calculations.
 
 All-missing respondents remain missing scores. Counts are reported before complete-case selection, so item and score denominators can be reconstructed. Complete-case analysis can be biased under realistic missingness; do not present this convenient synthetic choice as a solution to missing-data inference. Pairwise covariance estimates may use different respondents and need not form a positive-definite matrix.
 
-Constant items and impossible values should be investigated before running alpha. `delete = FALSE` prevents silent item removal; it does not make a constant item informative. A coefficient for arbitrary ordinal numeric scores is a coefficient for that observed scoring rule. Alpha computed from polychoric correlations concerns underlying responses and is not automatically the reliability of the observed ordinal sum.
+Investigate constant items and impossible values before estimating alpha. In the checked version, `check.keys` defaults to `FALSE`, so the analysis keeps the key already applied. The model input is already complete, so its covariance uses the same rows under the default calculation. `delete = FALSE` preserves the item set. Use `alpha.drop` separately when item deletion is a specific diagnostic question. Alpha computed from polychoric correlations concerns underlying responses, while alpha for the numeric category scores concerns that observed scoring rule.
+
+## Follow up an item or interval concern
+
+- For standardized items, `alpha_fit$total$std.alpha` uses the correlation matrix. Label that target separately from the coefficient for the raw sum.
+- For sensitivity to a particular item, inspect `alpha_fit$alpha.drop` together with its content, key and item–rest association. A larger coefficient after deletion cannot establish that the revised score measures the intended construct.
+- For a bootstrap interval, check `sum(is.finite(alpha_fit$boot[, "raw_alpha"]))` against the requested number of draws. Investigate unavailable draws and report the usable denominator. The displayed `boot.ci` concerns raw alpha.
 
 ## Sources and checked API
 

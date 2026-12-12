@@ -17,8 +17,8 @@ The owner was the sole filesystem writer. No root document, catalog, other plugi
 | Skill | Functional slice |
 | --- | --- |
 | `r-item-and-reliability-analysis` | Declared reverse keys, score/missingness denominators, raw/standardized alpha, item-rest checks and conventional CFA-based reliability with explicit observed-score versus latent-response targets |
-| `r-exploratory-factor-analysis` | Common-factor retention and `psych::fa()`; ordinal `lavaan::efa(ordered = TRUE, estimator = "WLSMV")`, justified oblimin, native diagnostics and explicit scaled fit extraction |
-| `r-cfa-sem` | Continuous ML/MLR CFA, ordinal WLSMV CFA, basic observed/latent SEM, adjacent syntax/fit/native summary, four psymetrics reporting APIs and valid native nested comparisons |
+| `r-exploratory-factor-analysis` | Common-factor retention and `psych::fa()`, ordinal `lavaan::efa(ordered = TRUE)` with oblimin, scaled fit comparison and selected-model estimates |
+| `r-cfa-sem` | Continuous ML/MLR CFA, ordinal WLSMV CFA, basic observed/latent SEM, adjacent syntax and fit, focused reporting through four validated psymetrics APIs and corrected native nested comparisons |
 
 The plugin is standalone. Core coding principles informed locally editable examples without becoming a sibling-path dependency. Native model objects remain primary; no generic model factory or statistical wrapper API was introduced.
 
@@ -27,7 +27,7 @@ The plugin is standalone. Core coding principles informed locally editable examp
 Executed versions: R 4.6.1; psych 2.6.9; lavaan 0.7.3; semTools 0.5.10; psymetrics 0.5.0; dplyr 1.2.1; tidyr 1.3.2. mirt 1.48 was inventoried only.
 
 - WLSMV retains **scaled** fit indices by default. Separately named `.robust` indices are explicit alternatives; their difference is demonstrated by two synthetic fixtures.
-- Native `summary(..., fit.measures = TRUE, standardized = TRUE)` is retained. lavaan is attached for the intended summary dispatch. Raw-summary intervals are distinguished from standardized-solution intervals.
+- A native `summary()` serves as a single-model overview when that output fits the question. The CFA examples show comparison tables directly, and validation exercises the native summary dispatch. Original-metric intervals in the summary are distinct from standardized-solution intervals.
 - `model_fit`, `compare_model_fit`, `model_estimates` and `compare_model_estimates` are tested on the supported conventional lavaan objects. psych, mirt, EFA-list and advanced combined-class reporting are not inferred from generic API names.
 - Corrected native nested tests are distinct from descriptive comparison tables. The raw-covariance labeling problem remains documented under existing [psymetrics issue #55](https://github.com/brianmsm/psymetrics/issues/55).
 - Unsupported ordinal FIML does not trigger an automatic missing-data fallback. Incomplete ordinal estimation/comparison and MI/latent combinations have explicit validation boundaries.

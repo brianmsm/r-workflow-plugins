@@ -14,35 +14,30 @@ Consider adjacent plausible counts using scree, residual correlations, content c
 
 Use `efa_items`, one row per independent respondent and only the continuous item columns. This example compares one and two common factors on complete records. For a standalone run, start with the [continuous indicator data](example-data.md#continuous-indicators). Its two generating domains provide a check on this illustration. Decide how many factors to retain from the evidence available in the actual study.
 
+The example uses the psych defaults for Pearson correlations, MINRES and the 95th percentile of the parallel-analysis reference. The small iteration count is for illustration. Use enough draws to check stability. The explicit rotation labels distinguish the two candidates.
+
 ```r
-# Retention evidence; use a larger justified run for a final analysis ----
+library(psych)
+
+# Retention evidence ----
 set.seed(20312)
-parallel_fit <- psych::fa.parallel(
-  efa_items,
-  fa = "fa", fm = "minres", cor = "cor",
-  n.iter = 50, quant = 0.95, use = "complete.obs", plot = FALSE
-)
+parallel_fit <- fa.parallel(efa_items, fa = "fa", n.iter = 50, plot = FALSE)
 parallel_fit$nfact
 parallel_fit$fa.values
 
-# Candidate with one common factor ----
-efa_one <- psych::fa(
-  efa_items, nfactors = 1, fm = "minres",
-  rotate = "none", cor = "cor", use = "complete.obs",
-  residuals = TRUE
-)
-print(efa_one, cut = 0, sort = FALSE)
+# One factor ----
+efa_one <- fa(efa_items, nfactors = 1, rotate = "none")
+efa_one
 
-# Candidate with two correlated common factors ----
-efa_two <- psych::fa(
-  efa_items, nfactors = 2, fm = "minres",
-  rotate = "oblimin", cor = "cor", use = "complete.obs",
-  residuals = TRUE
-)
-print(efa_two, cut = 0, sort = FALSE)
-efa_two$Phi
+# Two correlated factors ----
+efa_two <- fa(efa_items, nfactors = 2, rotate = "oblimin")
+efa_two
+```
+
+The native display includes the pattern, uniquenesses and, for correlated factors, their correlations. Inspect the structure separately for item–factor correlations. Examine residuals in the inspection session and show them when they inform retention or local fit.
+
+```r
 efa_two$Structure
-efa_two$uniquenesses
 efa_two$residual
 ```
 

@@ -1,5 +1,14 @@
 # Changelog
 
+## [Unreleased]
+
+## [0.2.2] - 2026-12-12
+
+- Keep each CFA specification, fit and summary together. Use supported psymetrics comparisons and document when to inspect individual residuals or other model diagnostics.
+- Present defined effects with their fits and separate optional inference comparisons and bootstrap checks. Use the verified lavaan correction for nested comparisons.
+- Simplify EFA and item summaries while preserving retention decisions, identification choices and interpretable diagnostics.
+- Assess model support before presenting reliability directly. Distinguish score scale from variance denominator and reproduce the example alpha interval with a serial bootstrap.
+
 ## [0.2.1] - 2026-11-29
 
 ### Changed

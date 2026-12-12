@@ -1,12 +1,12 @@
 # Reporting, Fit Families and Model Comparisons
 
-Read when extracting fit/parameters with psymetrics or comparing fitted CFA/SEM models. The executable continuous and ordinal references retain native model calls, summaries and all four reporting functions.
+Read when extracting fit or parameters with psymetrics or comparing fitted CFA/SEM models. The continuous and ordinal examples fit with lavaan and report side-by-side comparisons. The validation suite cross-checks single-model extraction and comparisons against lavaan.
 
 ## Supported surface
 
 This delivery validates psymetrics 0.5.0 on conventional single-group lavaan CFA and basic SEM. Its website marks psych/mirt support as development work. Neither a generic function name nor a shared class establishes support for EFA lists, IRT, multilevel, mixtures, invariance or multiply imputed analyses.
 
-A valid extraction can still describe an inadmissible model. Inspect convergence and native post-checks first. Do not interpret the table's `converged` field as proof of positive variances, identification or substantive adequacy.
+A valid extraction can still describe an inadmissible model. Inspect convergence and native post-checks in your verification session. The table's `converged` field alone cannot establish positive variances, identification or substantive adequacy. If an issue matters, explain the affected estimate and the limitation. A routine comparison needs no second status table.
 
 | Function | Role | Consequential arguments |
 | --- | --- | --- |
@@ -15,9 +15,24 @@ A valid extraction can still describe an inadmissible model. Inspect convergence
 | `model_estimates(fit)` | Extract coefficients and their uncertainty | `standardized = FALSE`, `ci = 0.95`, `component = "all"` |
 | `compare_model_estimates(first = fit1, second = fit2)` | Align corresponding parameters side by side | Same metric/CI controls; `select = "ci"` or `"se_p"` affects display |
 
-**Choose the shortest supported output path.** For one model, a native `lavaan` summary may be enough; use `model_fit()` or `model_estimates()` when focused tables help. For comparing two or more fitted models, prefer `compare_model_fit()` or `compare_model_estimates()` instead of manual `fitMeasures()`/`parameterEstimates()` extraction, joins and table formatting. Keep native extraction for diagnostics, unsupported quantities or deliberate instruction in the lower-level API. Do not print several equivalent representations by default.
+**Start beside each CFA.** Show `summary(fit, standardized = TRUE, fit.measures = TRUE)` for interactive inspection. Its standardized columns do not supply standardized SEs or intervals. For those, use `standardizedSolution(fit, output = "text")` where supported or a focused `model_estimates(fit, standardized = "std.all")` table. For side-by-side fit use `compare_model_fit()` directly. Add `compare_model_estimates()` only to compare corresponding parameters. Reuse package displays and extract only missing quantities. Retain substantive local-fit findings and keep routine diagnostic checks in the inspection session. See the [ordered-item example](ordinal-cfa.md#inspect-and-compare-two-ordered-item-models).
 
 The comparison function aligns structural identities, not just row positions. Missing parameters in one model remain absent. A table of two estimates is not a test of their difference; estimates from the same respondents are generally dependent.
+
+## Choose a diagnostic for the decision
+
+Use these checks on the actual fit with lavaan attached. Start with warnings and the solution. A short script can still require careful inspection. Choose the relevant rows below and keep findings that explain a decision beside the affected analysis.
+
+| Decision or concern | What to inspect | How to use the evidence |
+| --- | --- | --- |
+| Different analytic samples or incomplete data | `lavInspect(fit, "nobs")` and `lavInspect(fit, "case.idx")` for cases used, `lavInspect(fit, "coverage")` for the proportions observed jointly | Reconcile row indices with the input to each fit. Equal counts can mask different rows or weak pairwise support. |
+| Sparse ordinal categories | Source frequencies, `lavInspect(fit, "zero.cell.tables")` for empty bivariate cells and `lavInspect(fit, "th")` for thresholds | Check the codebook, category ordering and support. A warning calls for investigation before any recoding. |
+| A questionable solution | `lavInspect(fit, "converged")`, `lavInspect(fit, "post.check")` and `parTable(fit)` | For free parameters (`free > 0`), investigate nonfinite SEs when SEs were requested. Check identification and information before using intervals. |
+| Negative variance, near-collinear factors or an implausible scale | `lavInspect(fit, "theta")`, `lavInspect(fit, "cov.lv")` and `lavInspect(fit, "cor.lv")` | Separate indicator residual variances and covariances from latent variances and correlations. Interpret constraints on the fitted scale. |
+| Local discrepancies despite plausible global indices | `head(lavResiduals(fit, output = "table"))` for a screen when sorted by absolute residual, or the relevant named pair in `lavResiduals(fit)$cov` | Check the metric and order. The table in lavaan 0.7.3 rounds values and can omit pairs. Use the matrix for a complete check or a precise comparison. A discrepancy alone cannot justify freeing a path. |
+| Explained variation | `lavInspect(fit, "rsquare")` or `rsquare = TRUE` in the summary | Select the intended outcomes and identify the response scale, especially for ordered indicators. |
+
+`theta` describes parameters of the measurement model. `lavResiduals()` compares observed and model-implied statistics. The two serve different questions. For method details see [lavaan inspection](https://rdrr.io/cran/lavaan/man/lavInspect.html) and [residuals](https://rdrr.io/cran/lavaan/man/lavResiduals.html).
 
 ## Preserve the intended fit family
 
@@ -31,7 +46,7 @@ WLSMV parameter estimation uses DWLS while its standard errors and test statisti
 
 Scaled indices substitute adjusted test quantities into their definitions; separately named robust indices use additional corrections. Their numerical difference depends on estimator, baseline model and data. The latter can be unavailable under problematic ordinal correlation information; an unavailable index is not evidence of good fit. Do not silently substitute another family. SRMR does not acquire a `.scaled` or `.robust` suffix in these examples.
 
-The tested package's essential output uses generic display names such as `CFI` and `RMSEA`, so preserve the family in prose or table metadata. The native summary may display several families at once. RMSEA intervals and parameter intervals also have separate levels: native RMSEA defaults to 90%, while `model_estimates(ci = 0.95)` requests 95% parameter intervals.
+The tested package's essential output uses generic display names such as `CFI` and `RMSEA`, so preserve the family in prose or table metadata. The native summary may display several families at once. Native RMSEA intervals default to 90%, while psymetrics parameter intervals default to 95%.
 
 `test` selects an existing fitted-object test; it does not perform a new test between models. Multiple requested tests can create multiple rows per model. Inspect `test_details = TRUE` when test provenance is ambiguous. `standard_test = TRUE` can add an ordinary row, which must not be confused with the primary adjusted row. Explicit ordinary extraction from a WLSMV fit is a sensitivity/reporting choice, not the recommended default.
 
@@ -93,8 +108,8 @@ Use the native extractor when requesting nondefault bootstrap intervals or covar
 Before a nested test, establish that both models are admissible, use the same observed variables/categories and respondents, and have compatible estimators, mean/threshold treatment and identification. Show how the restricted model follows from constraints in the less restricted model. A different item set changes the model's data and is not a routine nested comparison.
 
 - Ordinary ML: an appropriate unadjusted likelihood-ratio test is available for eligible nested models.
-- MLR: use the appropriate scaled difference procedure; the continuous example explicitly uses `lavTestLRT(..., method = "satorra.bentler.2001")`. If its approximation is problematic (including a negative statistic), investigate nesting/identification and an appropriate alternative, not manual truncation.
-- WLSMV: the validated same-sample covariance-restriction example uses `lavTestLRT(..., method = "satorra.2000")`. Preserve the native correction and note; do not subtract the separately scaled model chi-squares.
+- For ordinary nested comparisons with MLR or WLSMV, call `lavTestLRT(fit1, fit2)` and check its correction note against the tests stored in the fits. In the worked examples lavaan chooses Satorra–Bentler 2001 for MLR and Satorra 2000 for WLSMV. Specify `method` or `test` when reproducing a stated procedure or when an explicitly justified alternative is needed.
+- If the scaled comparison is problematic (for example, a negative MLR statistic), investigate nesting and identification before selecting an alternative. Use the adjusted difference-test result directly. Subtracting separately scaled model chi-squares does not reproduce it.
 - Unrelated or nonnested models: fit tables remain descriptive. Likelihood criteria require compatible likelihoods/data; ordinary AIC/BIC are unavailable for WLSMV.
 - Invariance: a series of fit tables or delta-CFI values is not by itself evidence of comparable measurement. Threshold/scale/mean constraints need the separately planned invariance workflow.
 

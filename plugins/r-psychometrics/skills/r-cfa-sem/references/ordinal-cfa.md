@@ -6,9 +6,11 @@ Use for conventional single-group CFA in which the endogenous indicators are ord
 
 WLSMV estimates using DWLS, with robust SEs and a mean/variance-adjusted test. It is not ordinary ML on integer codes. Check each category, sparse bivariate tables and the stability of the polychoric information. Declaring `ordered` does not fix an inappropriate latent-response assumption.
 
-A single-group ordinal model fixes latent-response origins/scales for identification. Under delta parameterization, residual variances are derived; theta uses another scale convention. Do not freely estimate thresholds, intercepts, residual variances and latent means together without an identified model. The example explicitly chooses delta and unit factor variances. Equality constraints across groups require a distinct invariance procedure.
+A single-group ordinal model fixes latent-response origins and scales for identification. The ordinary categorical fit uses delta, where residual variances are derived. Theta uses another scale convention; set `parameterization` when the analysis requires a particular choice, such as a workflow specifying theta for residual constraints. The examples set `std.lv = TRUE` to identify the factors by fixing their variances to one. Equality constraints across groups require a distinct invariance procedure.
 
-Ordinal FIML is not available for this WLSMV route. The complete-data example explicitly uses listwise handling; in incomplete data, justify the chosen strategy and report affected cases. Pairwise handling is available for some ordinal workflows, but is not FIML and does not establish MAR inference. Do not silently impute, collapse categories or switch estimators to make the fit succeed.
+When every observed endogenous variable is binary or ordinal and should be modeled as ordered, prefer `ordered = TRUE`. This includes an all-ordinal CFA even when the data frame also holds unused columns or the model has a continuous exogenous covariate. Code exogenous predictors separately according to their role and scale. For a model mixing continuous and ordinal endogenous variables, name the ordered subset or declare only those columns as ordered factors. If the intended columns are already correctly declared as ordered factors, use those classes directly. The standard ordinal call selects WLSMV automatically. State WLSMV in a comment or methods text when the default supplies the required estimator. Verify the effective options with `lavInspect(fit, "options")` in the inspection session when adapting the example to a different design.
+
+Ordinal FIML is unavailable for this WLSMV route. The complete-data example relies on default listwise handling. With incomplete data, justify the strategy and report affected cases. Pairwise handling requires an explicit `missing = "pairwise"` and does not establish MAR inference. Do not silently impute, collapse categories or switch estimators to make the fit succeed.
 
 ## Resolve incomplete ordinal data explicitly
 
@@ -24,22 +26,12 @@ Keep any proposed incomplete-data fit conditional until that choice is justified
 
 ## Inspect and compare two ordered-item models
 
-Use a data frame named `ordinal_cfa_items` with one row per respondent and columns `a1` through `a4` and `b1` through `b4`. Their codes or factor levels must follow the intended category order. The [ordered CFA indicators](example-data.md#ordered-cfa-indicators) supply complete responses in four categories. The models differ by one prespecified residual covariance.
+Use a data frame named `ordinal_cfa_items` with one row per respondent and only the eight indicators `a1` through `a4` and `b1` through `b4`. Their codes or factor levels must follow the intended category order. The [ordered CFA indicators](example-data.md#ordered-cfa-indicators) supply complete responses in four categories. The models differ by one prespecified residual covariance.
+
+Before fitting, compare observed frequencies to the intended categories. For a quick inspection use `lapply(ordinal_cfa_items, table, useNA = "ifany")`. A category absent from a numeric column can be absent from the table too. For a frequency audit, show all intended levels and keep the affected counts. Use the [diagnostic guide](reporting-and-comparisons.md#choose-a-diagnostic-for-the-decision) for sparse pairs or unexpected thresholds.
 
 ```r
 library(lavaan)
-library(dplyr)
-library(tidyr)
-
-ordered_items <- c("a1", "a2", "a3", "a4", "b1", "b2", "b3", "b4")
-ordinal_cfa_counts <- ordinal_cfa_items |>
-  select(all_of(ordered_items)) |>
-  pivot_longer(
-    everything(), names_to = "item", values_to = "category",
-    values_transform = list(category = as.character)
-  ) |>
-  count(item, category)
-ordinal_cfa_counts
 
 # Model 1: threshold model with two correlated domains ----
 model_ordinal <- '
@@ -47,43 +39,12 @@ model_ordinal <- '
   domain_b =~ b1 + b2 + b3 + b4
 '
 fit_ordinal <- cfa(
-  model_ordinal, data = ordinal_cfa_items,
-  ordered = ordered_items,
-  estimator = "WLSMV", parameterization = "delta",
-  std.lv = TRUE, missing = "listwise"
+  model_ordinal,
+  data = ordinal_cfa_items,
+  ordered = TRUE,
+  std.lv = TRUE
 )
-summary(fit_ordinal, fit.measures = TRUE, standardized = TRUE,
-        ci = TRUE, rsquare = TRUE)
-lavInspect(fit_ordinal, "converged")
-lavInspect(fit_ordinal, "post.check")
-ordinal_parameter_table <- tibble::as_tibble(parTable(fit_ordinal))
-ordinal_se_problems <- ordinal_parameter_table |>
-  filter(free > 0, !is.finite(se))
-ordinal_se_problems
-lavInspect(fit_ordinal, "nobs")
-lavInspect(fit_ordinal, "theta")
-lavInspect(fit_ordinal, "cor.lv")
-lavInspect(fit_ordinal, "th")
-lavResiduals(fit_ordinal, type = "cor.bentler")
-
-# Scaled fit is the intentional reporting default ----
-ordinal_scaled_native <- fitMeasures(
-  fit_ordinal,
-  c("chisq.scaled", "df.scaled", "pvalue.scaled",
-    "cfi.scaled", "tli.scaled", "rmsea.scaled",
-    "rmsea.ci.lower.scaled", "rmsea.ci.upper.scaled", "srmr")
-)
-ordinal_fit_table <- psymetrics::model_fit(fit_ordinal)
-ordinal_raw <- psymetrics::model_estimates(
-  fit_ordinal, standardized = FALSE, ci = 0.95
-)
-ordinal_standardized <- psymetrics::model_estimates(
-  fit_ordinal, standardized = "std.all", ci = 0.95
-)
-ordinal_scaled_native
-ordinal_fit_table
-ordinal_raw
-ordinal_standardized
+summary(fit_ordinal, standardized = TRUE, fit.measures = TRUE)
 
 # Model 2: the declared residual association ----
 model_ordinal_residual <- '
@@ -92,46 +53,59 @@ model_ordinal_residual <- '
   a2 ~~ a4
 '
 fit_ordinal_residual <- cfa(
-  model_ordinal_residual, data = ordinal_cfa_items,
-  ordered = ordered_items,
-  estimator = "WLSMV", parameterization = "delta",
-  std.lv = TRUE, missing = "listwise"
+  model_ordinal_residual,
+  data = ordinal_cfa_items,
+  ordered = TRUE,
+  std.lv = TRUE
 )
-summary(fit_ordinal_residual, fit.measures = TRUE, standardized = TRUE,
-        ci = TRUE, rsquare = TRUE)
-lavInspect(fit_ordinal_residual, "converged")
-lavInspect(fit_ordinal_residual, "post.check")
+summary(fit_ordinal_residual, standardized = TRUE, fit.measures = TRUE)
 
 # Descriptive comparisons, with the same scaled family ----
-compare_ordinal_fit <- psymetrics::compare_model_fit(
-  independent = fit_ordinal, residual = fit_ordinal_residual,
-  type = "scaled"
+psymetrics::compare_model_fit(
+  independent = fit_ordinal,
+  residual = fit_ordinal_residual
 )
-compare_ordinal_estimates <- psymetrics::compare_model_estimates(
-  independent = fit_ordinal, residual = fit_ordinal_residual,
-  standardized = "std.all", ci = 0.95
-)
-compare_ordinal_fit
-compare_ordinal_estimates
-
-# Inferential comparison uses the adjusted native procedure ----
-ordinal_difference <- lavTestLRT(
-  fit_ordinal_residual, fit_ordinal, method = "satorra.2000"
-)
-ordinal_difference
 ```
 
-Read the comparison only after both fits are admissible. Here the variables, categories, sample, identification, estimator and parameterization coincide, and one residual covariance is restricted to zero. This example does not validate multigroup invariance or arbitrary comparisons of ordinal models. A difference-test table can display unscaled constituent chi-square values while calculating an adjusted difference; the native method note explains that distinction.
+Only when comparing standardized parameters and their intervals, add this view.
+
+```r
+psymetrics::compare_model_estimates(
+  independent = fit_ordinal,
+  residual = fit_ordinal_residual,
+  standardized = "std.all"
+)
+```
+
+The prespecified nested restriction here also permits a separate difference test.
+
+```r
+# Inferential comparison uses the adjusted native procedure ----
+lavTestLRT(fit_ordinal_residual, fit_ordinal)
+```
+
+Before interpretation, verify both solutions and inspect warnings. When assessing the declared pair, compare the same correlation residual on the underlying response scale.
+
+```r
+lavResiduals(fit_ordinal)$cov["a2", "a4"]
+lavResiduals(fit_ordinal_residual)$cov["a2", "a4"]
+```
+
+In lavaan 0.7.3 the compact residual table omits this pair in the second example fit. Check the named matrix entry even when a row disappears from that display. A smaller residual for this pair cannot establish the substantive explanation. Inspect the remaining pairs for local misfit. Include the relevant evidence when it informs the comparison.
+
+Here the variables, categories, sample, identification, estimator and parameterization coincide, and one residual covariance is restricted to zero. This example does not validate multigroup invariance or arbitrary comparisons of ordinal models. A difference-test table can display unscaled constituent chi-square values while calculating an adjusted difference.
 
 ## Scaled versus separately named robust indices
 
-The default report above uses `cfi.scaled`, `tli.scaled`, `rmsea.scaled` and corresponding scaled RMSEA interval endpoints. SRMR is reported on its native definition. These choices coexist with WLSMV's robust SEs and adjusted test.
+The side-by-side fit comparison uses `cfi.scaled`, `tli.scaled`, `rmsea.scaled` and corresponding scaled RMSEA interval endpoints. SRMR is reported on its native definition. These choices coexist with WLSMV's robust SEs and adjusted test.
 
-The optional `cfi.robust`, `tli.robust` and `rmsea.robust` use separate corrections; they need not equal the scaled indices or even be available. Do not relabel one family as the other or replace a failed/NA index with a different family without explanation. Report RMSEA interval level separately from parameter CI level. The tested native RMSEA default is 90%; the parameter examples request 95%.
+The parameter comparison uses standardized coefficients and their intervals. For a question about thresholds, original-metric coefficients or indicator R², extract those quantities from the fitted model as needed.
+
+The optional `cfi.robust`, `tli.robust` and `rmsea.robust` use separate corrections and may differ from the scaled indices or be unavailable. Report the family used and explain any substitution. The example uses 90% RMSEA intervals and 95% parameter intervals.
 
 Neither family supplies a universal model-acceptance threshold. Evaluate category behavior, residual dependence, factor definition, sample information and plausible alternative explanations. WLSMV does not produce ordinary likelihood AIC/BIC for ranking these models.
 
-For SE diagnostics, `parTable()` supplies the free-parameter indicator; `parameterEstimates()` does not. Select from actual fields rather than a missing `$free` that silently produces no rows.
+To locate free parameters with missing SEs during diagnosis, use the `free` and `se` fields of `parTable()`. The `free` field is absent from `parameterEstimates()`.
 
 Fewer observed categories do not automatically change model degrees of freedom: with freely estimated thresholds, observed statistics and free parameters can decrease together. Inspect native df and the model constraints rather than deriving df or a model comparison from category counts alone.
 

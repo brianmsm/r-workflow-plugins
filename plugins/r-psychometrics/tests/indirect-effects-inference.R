@@ -24,6 +24,19 @@ near <- function(actual, expected, tolerance = 1e-8) {
   isTRUE(all.equal(as.numeric(actual), as.numeric(expected), tolerance = tolerance))
 }
 
+# Only observed endogenous responses are ordered, even with a random x.
+ordered_names <- c("m1", "m2", "m3", "y")
+named_ordinal <- sem(
+  mediation_model, data = ordinal_mediation_data, ordered = ordered_names,
+  fixed.x = FALSE, conditional.x = FALSE
+)
+stopifnot(
+  setequal(lavNames(fit_ordinal, "ov.ord"), ordered_names),
+  setequal(lavNames(fit_ordinal_boot, "ov.ord"), ordered_names),
+  near(coef(fit_ordinal), coef(named_ordinal)),
+  near(vcov(fit_ordinal), vcov(named_ordinal))
+)
+
 indirect_row <- function(fit) {
   subset(parameterEstimates(fit), op == ":=" & lhs == "indirect")
 }
@@ -111,6 +124,18 @@ stopifnot(
   near(bootstrap_mean, mean(boot_effect)),
   abs(bootstrap_mean - point_indirect) > 1e-5,
   abs(bootstrap_mean - prod(colMeans(boot_coef[used, c("a", "b")]))) > 1e-5
+)
+# Replay the same resample audit against the ordinal fit alone.
+audit_code <- reference_code(file.path(references, "indirect-effects-inference.md"))
+audit_code <- audit_code[match("audited_fit <- fit_boot", audit_code):match("audit", audit_code)]
+audit_code[1] <- "audited_fit <- fit_ordinal_boot"
+ordinal_audit <- new.env()
+invisible(eval(parse(text = audit_code), ordinal_audit))
+stopifnot(
+  ordinal_audit$audit[["requested"]] == 99L,
+  ordinal_audit$audit[["stored"]] == 99L,
+  near(ordinal_audit$point_indirect, indirect_row(fit_ordinal_boot)$est),
+  near(ordinal_audit$boot_coef, lavInspect(fit_ordinal_boot, "boot"))
 )
 cat("PASS: bootstrap interval definitions, full BCa availability and original point estimate\n")
 
