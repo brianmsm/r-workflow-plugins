@@ -261,7 +261,7 @@ $$
 
 Use these **literal options on the original executable chunk**, not on a
 non-executing `{#id .r}` display fence. A displayed example does not run R;
-turning it into `{r}` changes its provenance and execution permission.
+turning it into `{r}` changes its provenance and execution permission. The example deliberately emits 120 rows to exercise scrolling and continuation pages.
 
 ````qmd
 ```{r}

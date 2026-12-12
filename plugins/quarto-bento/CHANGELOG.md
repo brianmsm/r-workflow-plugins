@@ -4,6 +4,10 @@ Versions belong to this **agent plugin**, independently of the Quarto-Bento appl
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-12
+
+- Explain why the table example generates 120 rows to test scrolling and page continuation.
+
 ## [0.2.1] - 2026-11-28
 
 ### Added
