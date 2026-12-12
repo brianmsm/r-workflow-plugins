@@ -10,25 +10,24 @@ Produce an inspectable imported table and a deliberate analysis representation w
 ## Establish the Input Meaning
 
 - Identify the format, relevant worksheet/range or delimiter, expected row unit and identifiers. Use the available dictionary or supplied rules to distinguish identifiers, measurements, nominal/ordinal categories, dates and missing reasons. Numeric storage and value labels do not establish measurement level.
-- Preserve original files and an unmodified imported object. Derive new columns or a named analysis table; retain a mapping when renaming columns. A path or schema that the user has not supplied is an unresolved input, not something to invent.
+- Preserve the original files. Keep the imported object when the analysis needs to compare source and derived values. Preserve the mapping when changing column names. A path or schema that the user has not supplied is an unresolved input, not something to invent.
 - Ask only for ambiguities that would change meaning and cannot be resolved from authorized inputs. Continue the unambiguous work.
 
-## Import and Convert Deliberately
+## Inspect the First Read Before Drafting
 
-1. Choose `readr` for delimited text, `readxl` for Excel and `haven` for statistical formats. Specify consequential types, locale/date interpretation and missing tokens at the read call. Inspect parsing problems and unexpected repaired names; a completed import is not proof of correct values.
-2. Read identifiers as character **before** numeric inference can remove zeros or precision. Do not reconstruct a fixed width, trim meaningful characters, or normalize case without a documented rule. Text import cannot recover digits already lost in a spreadsheet.
-3. For labelled inputs, inspect variable labels, value-label coverage, SPSS missing values/ranges and tagged missings before conversion. Preserve missing reasons before collapsing them to ordinary `NA`. Do not factorize every labelled column or strip attributes indiscriminately.
-4. Choose numeric, character, nominal factor or ordered factor from the variable's meaning and downstream API. Declare substantive level/reference order; `as.numeric(factor)` returns internal level positions, not original codes. Review unseen categories rather than silently losing them.
-5. Keep raw and derived metadata consistent. A recoded value, changed unit or new factor can make an old label misleading.
+1. Choose the reader for the format. For a supplied ordinary CSV, first execute `read_csv(path)` in the inspection session with the path as its only argument.
+2. Check that the inferred types and imported values preserve the identifiers, categories and missing reasons needed for the audit. Reuse the call if it preserves those distinctions. If a distinction is lost, verify the smallest parser change that preserves it. Use parser diagnostics to investigate a warning or a discrepancy with the source.
+3. When the reader preserves the needed distinctions, put analytical recodes in a visible step after import. Convert fields using their meaning and the downstream API. Preserve missing reasons before collapsing them to `NA`, declare substantive level order and keep metadata consistent with any recodes. `as.numeric(factor)` returns level positions.
 
 ## Read Only the Relevant Reference
 
-- [Import, identifiers and export](references/import-and-export.md): delimited/Excel parsing, zeros, locale, dates, names or an output format decision.
-- [Labels and missing values](references/labels-and-missing-values.md): labelled data, incomplete labels, SPSS user missings, tagged `NA` or analysis-type conversion.
+- [Ordinary CSV audit](references/import-and-export.md#ordinary-csv-audit) for known files with documented missing or unexpected codes.
+- [Delimited formats with documented exceptions](references/import-and-export.md#delimited-formats-with-documented-exceptions) for distinctions the ordinary read loses. The same reference covers [Excel, names and dates](references/import-and-export.md#excel-names-and-dates) and [export](references/import-and-export.md#export-meaning).
+- [Labels and missing values](references/labels-and-missing-values.md) for labelled inputs, incomplete labels, SPSS user missings or tagged `NA`.
 
 ## Inspect and Hand Off
 
-Check the affected values, classes, identifiers, label coverage and missingness using a small targeted execution when authorized. Keep meaningful missingness counts and dictionaries; do not add package installers, environment scaffolds, automatic complete-case filtering or a generic validation framework.
+For a supplied file, show the audit findings (such as repeated records and missingness counts) and the agreed treatment. Verify types, parsing and transformed values in an inspection session. If a parsing issue affects interpretation, explain the affected fields and values. Keep a dictionary read when it drives a recode, label mapping or requested output. Only a required intake policy calls for rejecting future files.
 
 For an export, use a declared derived destination and verify a small read-back of consequential fields. RDS retains ordinary R classes/attributes; CSV alone does not retain the dictionary. Report the row unit, key, consequential conversions, missing-value policy, retained metadata and unresolved semantics.
 

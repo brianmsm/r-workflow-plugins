@@ -15,36 +15,51 @@ wide <- tibble::tibble(
   reading_w1 = c(10, NA, NA),
   reading_w2 = c(12, 8, NA)
 )
+
 long <- wide |>
   pivot_longer(
     cols = starts_with("reading_w"),
     names_to = "occasion",
     names_prefix = "reading_w",
-    names_transform = list(occasion = as.integer),
-    values_to = "reading",
-    values_drop_na = FALSE
-  )
+    values_to = "reading"
+  ) |>
+  mutate(occasion = as.integer(occasion))
+
+long
+```
+
+The long table has six rows and three missing readings. It retains the participant with two missing outcomes because `pivot_longer()` keeps missing readings by default. In the inspection session, check whether participant and occasion identify each cell before widening.
+
+```r
 cell_duplicates <- long |>
   count(record_id, occasion) |>
   filter(n > 1)
+
+cell_duplicates
+```
+
+For these data there are no repeated cells. Use the same long table to reconstruct the wide readings.
+
+```r
 reconstructed <- long |>
   pivot_wider(
-    id_cols = record_id,
     names_from = occasion,
     names_prefix = "reading_w",
     values_from = reading
   )
+
+reconstructed
 ```
 
-The long table has six rows and three missing readings; it retains the participant with two missing outcomes. The reconstructed table recovers the input values. Compare rows by keys and columns by names when checking a round-trip, rather than trusting incidental order.
+The reconstructed table recovers the input values. When checking a round-trip, compare rows by keys and columns by names.
 
-Specify `id_cols` deliberately: otherwise unused columns can become identifiers and split the intended output unit. Duplicate cells can produce list columns and a warning, not necessarily an error; inspect the key and output column types. `values_fn = mean` is an aggregation rule requiring a rationale.
+When other columns are present, specify `id_cols` deliberately: otherwise they can become identifiers and split the intended output unit. Duplicate cells can produce list columns and a warning, not necessarily an error; inspect the key and output column types. `values_fn = mean` is an aggregation rule requiring a rationale.
 
 For names such as `reading_w1, reading_w2, elapsed_w1, elapsed_w2`, use `names_to = c(".value", "occasion")` with `names_pattern = "^(reading|elapsed)_w([0-9]+)$"` and an explicit occasion conversion. Check that every selected name follows the scheme and that each measure retains its own type. `names_ptypes` / `values_ptypes` validate types; `names_transform` / `values_transform` convert them.
 
 ## Distinguish Recorded Missingness From Absence
 
-`values_drop_na = TRUE` drops rows whose generated value columns are all missing; with a single value column, this removes its explicit missing observations. `values_fill = 0` in widening supplies absent cells; it is not evidence those outcomes were zero. Preserve a presence indicator before completing a known schedule when absence matters.
+`values_drop_na = TRUE` drops rows whose generated value columns are all missing; with a single value column, this removes its explicit missing observations. `values_fill = 0` in widening supplies absent cells; it is not evidence those outcomes were zero. Preserve a presence indicator before completing a known schedule when absence matters. This block uses the same `dplyr` and `tidyr` setup.
 
 ```r
 recorded <- tibble::tibble(
@@ -52,20 +67,22 @@ recorded <- tibble::tibble(
   occasion = c(1L, 2L, 1L),
   reading = c(10, NA_real_, 8)
 )
+
 # Supplied schedule: both listed participants were eligible at both occasions.
 scheduled <- recorded |>
   mutate(record_present = TRUE) |>
   complete(
     record_id,
     occasion = 1:2,
-    fill = list(record_present = FALSE),
-    explicit = FALSE
+    fill = list(record_present = FALSE)
   )
+
+scheduled
 ```
 
 The recorded missing reading at `0007/2` keeps `record_present = TRUE`; the absent `0042/2` becomes a row with `FALSE`. Both outcomes remain missing.
 
-`complete()` defaults to `explicit = TRUE`, which can also replace pre-existing missings when `fill` is supplied. Use an eligibility roster or legitimate nested combinations when schedules differ; a Cartesian product can invent impossible records. A participant absent from every input record cannot be recovered from those records alone. Check factor levels used by expansion and the status of any ungrouped/grouped data.
+Because `fill` supplies only `record_present`, the existing missing `reading` stays missing. `complete()` defaults to `explicit = TRUE`; when a fill value is supplied for an outcome, that default also replaces its pre-existing missings. Use `explicit = FALSE` when only newly completed rows should receive a fill value. Use an eligibility roster or legitimate nested combinations when schedules differ; a Cartesian product can invent impossible records. A participant absent from every input record cannot be recovered from those records alone. Check factor levels used by expansion and the status of any ungrouped/grouped data.
 
 Carry participant, occasion and design variables into the analysis handoff. A long-format table does not justify an independent-observation model, and a participant mean changes the target compared with a visit-level outcome.
 

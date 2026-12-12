@@ -4,9 +4,41 @@ Read for flat files, spreadsheets, date/locale decisions or derived exports. The
 
 ## Delimited Text
 
-Make types explicit for keys and ambiguous columns; other columns can use inspected inference. If whitespace is meaningful in identifiers, set `trim_ws` deliberately; a character collector alone does not guarantee exact text preservation. Set missing tokens from the dictionary, not a universal list. If a token is valid in one column but missing in another, preserve it on import and recode the affected column. Inspect `readr::problems()` even when the reader returned a table.
+### Ordinary CSV Audit
+
+First read the supplied file with `readr::read_csv(path)` in the inspection session. Compare the imported values with the source where a distinction matters. For the [example CSV](../assets/example-responses.csv), the dictionary defines 1–4 as valid responses and 99 as nonresponse. The ordinary read keeps the text IDs and `99`, and the only imported `NA` comes from an empty cell. Run the block beside the example file or use its path.
 
 ```r
+library(dplyr)
+
+responses <- readr::read_csv("example-responses.csv")
+
+responses_by_status <- responses |>
+  mutate(
+    status = case_when(
+      is.na(response) ~ "Empty cell",
+      response == 99 ~ "No response",
+      response %in% 1:4 ~ "Valid",
+      .default = "Unexpected code"
+    )
+  ) |>
+  count(status)
+
+responses_by_status
+```
+
+The summary counts one valid response, one coded nonresponse and one empty cell. The default branch reports unexpected numeric codes when present. The source values remain in `responses`.
+
+### Delimited Formats with Documented Exceptions
+
+A clean `readr::problems()` result only covers reported parsing failures. A numeric conversion can merge distinct long identifiers without a warning. Compare sensitive keys and missing tokens with the source. When digits would be lost, reread the affected column from the original file with `col_types = cols(id = col_character())` after attaching readr. Converting the rounded numbers back to text cannot recover them. Preserve literal missing-value strings separately when the dictionary requires it.
+
+If a modified read raises warnings, check the ordinary read before adding another override. For example, `na = character()` passes empty fields to numeric collectors and can create parse problems. The ordinary reader already recognizes empty fields while preserving a numeric code such as `99`.
+
+The synthetic file below uses semicolons and decimal commas, which `read_csv2()` handles directly. Its default inference keeps the leading zeros in these IDs. Set `na = ""` to preserve the literal `"NA"` status and treat empty fields as missing. Convert day-first dates after import with `parse_date()` so extra text in the field triggers a parsing warning. Here `I(text_input)` tells readr that the string contains literal CSV data. When importing a file, give `read_csv2()` the path directly.
+
+```r
+library(dplyr)
 library(readr)
 
 text_input <- "record_id;visit_date;reading;status
@@ -14,24 +46,17 @@ text_input <- "record_id;visit_date;reading;status
 0042;01/02/2024;;active
 0100;02/02/2024;0;active"
 
-imported <- read_delim(
-  I(text_input),
-  delim = ";",
-  col_types = cols(
-    record_id = col_character(),
-    visit_date = col_date(format = "%d/%m/%Y"),
-    reading = col_double(),
-    status = col_character()
-  ),
-  locale = locale(decimal_mark = ","),
-  na = "",
-  show_col_types = FALSE
-)
-problems(imported)
+raw_visits <- read_csv2(I(text_input), na = "")
+
+imported <- raw_visits |>
+  mutate(visit_date = parse_date(visit_date, format = "%d/%m/%Y"))
+
 imported
 ```
 
 Here `"NA"` is a valid status string, the blank reading is missing, and zero is observed. IDs stay `0007, 0042, 0100`; readings are `1.5, NA, 0`. This policy is specific to this fixture. Encoding, grouping marks and date formats also require an explicit choice when ambiguous. `parse_number()` deliberately ignores surrounding text; do not use it to repair identifiers or conceal invalid measurements.
+
+Use `trim_ws = FALSE` when the source or dictionary establishes that surrounding whitespace carries meaning. Inspect parsing issues on the object produced by the relevant step. Here `problems(raw_visits)` covers the initial read and `problems(imported$visit_date)` covers the subsequent date conversion. For a required rejection policy, apply `stop_for_problems()` to each relevant result or parse dates at import with `col_date()` and check the imported table.
 
 ## Excel, Names and Dates
 

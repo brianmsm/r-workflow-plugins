@@ -15,8 +15,11 @@ Preserve original tables. Distinguish exact duplicate rows, repeated keys, repea
 
 ## Apply the Relevant Operation
 
-- **Recode:** implement the declared mapping, cut points, units and level order in visible `mutate()` / `case_when()` calls. Handle missing and unexpected values explicitly. Check before/after counts; use `across()` only for columns that genuinely share a rule.
-- **Join:** specify keys and the intended relationship. Inspect duplicates on both sides, unmatched rows and missing keys using the same matching policy as the join. A native `relationship` constraint checks multiplicity of matches, not coverage or universal key uniqueness. In a left join, `unmatched = "error"` checks right-side rows that would be dropped; use `anti_join(left, right)` to find unmatched left records.
+Prefer the verb that expresses the row or column operation directly. For ordinary tabular steps, start with the table and pipe into the verb, even for one filter or count. Give each stage its own indented line. Prefer a grouped summary or a reshape to looping over columns and binding results by hand when the semantics match.
+
+- **Filter:** use `filter()` for an inclusion rule and `filter_out()` for an exclusion rule when available. Choose deliberately how to treat rows where the condition is missing.
+- **Recode:** implement the declared mapping, cut points, units and level order in visible `mutate()` / `case_when()` calls. Apply the agreed treatment for missing or unexpected values found in the data. Show counts when they explain a recode or exclusion. Use `across()` only for columns that share a rule.
+- **Join:** Specify the keys and identify the intended cardinality. Inspect duplicates on both sides, unmatched rows and missing keys using the join’s matching policy. Set `relationship` when enforcement protects the intended row unit. It checks match multiplicity; inspect coverage and key uniqueness separately. In a left join, `unmatched = "error"` checks right-side rows that would be dropped; use `anti_join(left, right)` to find unmatched left records.
 - **Stack:** harmonize schemas, units, code/label maps and occasion identifiers before `bind_rows()`. Retain a source indicator where it matters. `bind_cols()` uses position, not participant identity.
 - **Reshape:** state the participant/occasion/item key and the columns encoding it. Preserve substantive missing observations; diagnose duplicate cells before widening. Do not add an average or zero fill merely to remove warnings.
 - **Aggregate:** declare the new unit, inclusion rule, denominator, weighting if supplied, and all-missing behavior. Keep usable counts beside results. Aggregation changes the research question; a group summary is not an independent individual observation.
@@ -31,6 +34,6 @@ Read only references relevant to the requested operations.
 
 ## Verify and Hand Off
 
-Check targeted row/key counts, match coverage, values, missingness and the resulting unit with small authorized executions. Retain substantive diagnostics and derived intermediate tables. Prefer meaningful native argument constraints over generic wrappers or persistent environment checks.
+Verify row counts, keys, coverage and transformed values in a separate R run or inspection session. Show the relevant counts and transformations directly. An approved decision about the current records does not require an assertion that future records match. If an unresolved finding affects a transformation, defer it and report the diagnostics that remain valid.
 
 Report how rows were retained/expanded/collapsed, consequential recodes and denominators, and unresolved conflicts. Do not globally remove incomplete rows, modify default NA behavior or invent a missing-item threshold. Inferential missing-data methods and sampling variances belong to applied analysis; score validity belongs to psychometrics. The researcher can supply a deterministic rule without requiring those companion plugins.

@@ -27,25 +27,36 @@ text_input <- "record_id;visit_date;reading;status
 0007;31/01/2024;1,5;NA
 0042;01/02/2024;;active
 0100;02/02/2024;0;active"
-imported <- read_delim(
-  I(text_input),
-  delim = ";",
-  col_types = cols(
-    record_id = col_character(),
-    visit_date = col_date(format = "%d/%m/%Y"),
-    reading = col_double(),
-    status = col_character()
-  ),
-  locale = locale(decimal_mark = ","),
-  na = "",
-  show_col_types = FALSE
+raw_visits <- read_csv2(I(text_input), na = "")
+imported <- raw_visits |>
+  mutate(visit_date = parse_date(visit_date, format = "%d/%m/%Y"))
+# A clean CSV read does not certify a later date conversion.
+bad_visits <- read_csv2(I(sub("31/01/2024", "31/01/2024 junk", text_input)), na = "")
+bad_dates <- suppressWarnings(
+  bad_visits |>
+    mutate(visit_date = parse_date(visit_date, format = "%d/%m/%Y"))
+)
+stopifnot(
+  nrow(problems(bad_visits)) == 0L,
+  is.na(bad_dates$visit_date[1]),
+  identical(problems(bad_dates$visit_date)$row, 1L),
+  inherits(try(stop_for_problems(bad_dates$visit_date), silent = TRUE), "try-error")
 )
 stopifnot(
   identical(imported$record_id, c("0007", "0042", "0100")),
   identical(imported$reading, c(1.5, NA_real_, 0)),
   identical(imported$status, c("NA", "active", "active")),
   identical(imported$visit_date, as.Date(c("2024-01-31", "2024-02-01", "2024-02-02"))),
-  nrow(problems(imported)) == 0L
+  nrow(problems(raw_visits)) == 0L
+)
+# Distinct source identifiers beyond exact double precision must remain distinct.
+long_ids <- c("9007199254740992", "9007199254740993")
+id_file <- I(paste(c("id", long_ids), collapse = "\n"))
+safe_ids <- read_csv(id_file, col_types = cols(id = col_character()))
+stopifnot(
+  identical(safe_ids$id, long_ids),
+  n_distinct(safe_ids$id) == 2L,
+  n_distinct(as.numeric(long_ids)) == 1L
 )
 whitespace_ids <- read_csv(
   I("record_id\n 0007 \n0042\n"),
@@ -54,6 +65,35 @@ whitespace_ids <- read_csv(
 )
 stopifnot(identical(whitespace_ids$record_id, c(" 0007 ", "0042")))
 cat("PASS 01: CSV IDs, locale, dates, missing tokens and deliberate whitespace\n")
+
+# Read the bundled example through the same file-based route as the reference.
+script_path <- sub("^--file=", "", grep("^--file=", commandArgs(), value = TRUE))
+example_csv <- file.path(
+  dirname(script_path), "..", "skills", "r-data-import-and-types", "assets",
+  "example-responses.csv"
+)
+ordinary <- read_csv(example_csv)
+stopifnot(
+  identical(ordinary$id, c("A01", "A02", "A03")),
+  identical(ordinary$response, c(4, 99, NA_real_)),
+  nrow(problems(ordinary)) == 0L
+)
+
+status_csv <- I("id,status\n0007,NA\n0011,\n0023, ")
+status_default <- read_csv(status_csv)
+status_literal <- read_csv(status_csv, na = "", trim_ws = FALSE)
+stopifnot(
+  identical(status_default$id, status_literal$id),
+  identical(status_default$status, rep(NA, 3)),
+  identical(status_literal$status, c("NA", NA_character_, " "))
+)
+
+malformed <- suppressWarnings(read_csv(I("id,status\n0007,ok\n0011,ok,extra")))
+stopifnot(
+  nrow(problems(malformed)) == 1L,
+  inherits(try(stop_for_problems(malformed), silent = TRUE), "try-error")
+)
+cat("PASS: verified CSV defaults, required token preservation and rejection of malformed intake\n")
 
 # 2. Excel: text identity differs from numeric storage ----
 excel_path <- tempfile(fileext = ".xlsx")
@@ -169,15 +209,13 @@ stopifnot(
 cat("PASS 04: tagged reasons captured; RDS exact; CSV values survive with explicit schema\n")
 
 # 5. Declared reversal, unexpected values and auxiliary types ----
+ordinary <- tibble::tibble(response = c(1, 3, 5, NA_real_)) |>
+  mutate(reversed = 6 - response)
 responses <- tibble::tibble(response = c(1, 3, 5, NA_real_, 8))
 recoded <- responses |>
   mutate(
     unexpected = !is.na(response) & !(response %in% 1:5),
-    reversed = case_when(
-      is.na(response) ~ NA_real_,
-      response %in% 1:5 ~ 6 - response,
-      .default = NA_real_
-    )
+    reversed = if_else(unexpected, NA_real_, 6 - response)
   )
 reference_factor <- forcats::fct_relevel(
   factor(c("routine", "priority", NA_character_), levels = c("routine", "priority")),
@@ -185,7 +223,8 @@ reference_factor <- forcats::fct_relevel(
 )
 stopifnot(
   identical(recoded$reversed, c(5, 3, 1, NA, NA)),
-  sum(recoded$unexpected) == 1L,
+  identical(ordinary$reversed, c(5, 3, 1, NA)),
+  identical(recoded$unexpected, c(FALSE, FALSE, FALSE, FALSE, TRUE)),
   identical(responses$response, c(1, 3, 5, NA, 8)),
   identical(levels(reference_factor), c("priority", "routine")),
   identical(lubridate::dmy(c("13/02/2024", "01/03/2024")), as.Date(c("2024-02-13", "2024-03-01")))
@@ -312,8 +351,13 @@ reconstructed <- long |>
               names_prefix = "reading_w", values_from = reading)
 summary_by_person <- long |>
   summarise(
-    records = n(), observed = sum(!is.na(reading)),
-    reading_mean = if (all(is.na(reading))) NA_real_ else mean(reading, na.rm = TRUE),
+    records = n(),
+    observed = sum(!is.na(reading)),
+    reading_mean = if (observed > 0) {
+      mean(reading, na.rm = TRUE)
+    } else {
+      NA_real_
+    },
     .by = record_id
   )
 stopifnot(

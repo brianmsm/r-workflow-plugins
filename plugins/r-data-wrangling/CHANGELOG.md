@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-12
+
+- Show when to protect long identifiers and how to inspect date conversion separately from initial parsing.
+- Prefer readable table-first pipelines for ordinary transformations and grouped summaries.
+- Separate audit findings and agreed transformations from checks for possible future input failures.
+- Clarified when default imports preserve required distinctions and how to choose row-filtering verbs with missing conditions.
+- Demonstrate an ordinary CSV audit with a bundled input. Keep parser inspection separate from the audit output, with other examples for documented token distinctions and unattended rejection policies.
+- Make join coverage, reshaping and usable denominators visible in the worked examples.
+
 ## [0.1.0] - 2026-10-29
 
 ### Added

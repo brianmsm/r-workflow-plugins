@@ -4,13 +4,11 @@ Read before converting labelled research inputs. Distinguish the stored value, v
 
 ## Preserve Before Converting
 
-For SPSS, use `haven::read_sav(..., user_na = TRUE)` when missing codes/ranges must survive import; the default `FALSE` converts them to ordinary `NA`. Use `labelled::look_for()`, `var_label()` and `val_labels()` to inspect a dictionary, together with `attr(x, "na_values")` and `attr(x, "na_range")`. Keep the imported object.
+For SPSS, use `haven::read_sav(..., user_na = TRUE)` when missing codes/ranges must survive import; the default `FALSE` converts them to ordinary `NA`. Use `labelled::look_for()`, `labelled::var_label()` and `labelled::val_labels()` to inspect a dictionary, together with `attr(x, "na_values")` and `attr(x, "na_range")`. Keep the imported object.
 
-SPSS user missings retain numeric codes but `is.na()` on `haven_labelled_spss` includes those codes and ranges. Count missing reasons from the preserved representation before numeric conversion. Conversely, `as.double()` alone can expose missing codes as ordinary numbers. Use `zap_missing()` deliberately when collapsing them for analysis.
+SPSS user missings retain numeric codes but `is.na()` on `haven_labelled_spss` includes those codes and ranges. Count missing reasons from the preserved representation before numeric conversion. Conversely, `as.double()` alone can expose missing codes as ordinary numbers. Use `haven::zap_missing()` deliberately when collapsing them for analysis.
 
 ```r
-library(dplyr)
-
 original <- tibble::tibble(
   record_id = c("0007", "0042", "0100", "0210", "0350", "0480"),
   response = haven::labelled_spss(
@@ -20,7 +18,20 @@ original <- tibble::tibble(
     label = "Recorded category"
   )
 )
-dictionary <- labelled::look_for(original)
+```
+
+Inspect the retained representation in the inspection session to establish the codes and ranges that the analysis should classify. Keep a dictionary display when it is a requested output.
+
+```r
+labelled::look_for(original)
+attr(original$response, "na_values")
+attr(original$response, "na_range")
+```
+
+Apply the declared conversion in the analysis script. `response_code` makes the original special codes available for classification before they are collapsed for numeric analysis.
+
+```r
+library(dplyr)
 
 prepared <- original |>
   mutate(
@@ -33,7 +44,8 @@ prepared <- original |>
     ),
     response_numeric = as.double(haven::zap_missing(response))
   )
-prepared |> count(missing_reason, name = "records")
+prepared |>
+  count(missing_reason, name = "records")
 ```
 
 The six codes remain inspectable; the derived numeric values are `1, 2, 7, NA, NA, NA`. Each missing reason occurs once. The unlabelled code `2` is observed, not a missing value.
@@ -42,9 +54,9 @@ The six codes remain inspectable; the derived numeric values are `1, 2, 7, NA, N
 
 - A labelled measurement can remain numeric after declared missing conversion. A nominal category needs an explicit factor/reference level; an ordinal category needs a justified order. Factor order also affects model contrasts, which the model-owning workflow must confirm.
 - `haven::as_factor(x, levels = "default")` uses labels where available and retains unlabelled values. `levels = "labels"` turns unlabelled values into `NA`; check coverage before choosing it.
-- `as_factor()` alone can preserve SPSS user-missing codes as factor categories. Normalize missingness first when that is the intended analysis policy.
+- `haven::as_factor()` alone can preserve SPSS user-missing codes as factor categories. Normalize missingness first when that is the intended analysis policy.
 - After conversion, inspect both observed values and factor levels. Unused labels for missing codes can remain among the levels. Remove or reorder levels only under the declared category scheme.
-- Preserve missing reasons separately when meaningful. For tagged missings, use `haven::is_tagged_na()` and `na_tag()` before `zap_missing()`; ordinary comparisons to a tagged `NA` do not identify its tag.
+- Preserve missing reasons separately when meaningful. For tagged missings, use `haven::is_tagged_na()` and `haven::na_tag()` before `haven::zap_missing()`; ordinary comparisons to a tagged `NA` do not identify its tag.
 - Do not assume all label-removal functions have identical missingness semantics: haven's SPSS `zap_labels()` also converts user missings by default. Keep the original dictionary and use an explicit conversion sequence.
 
 A transformed variable needs a reviewed label/unit and possibly a new value map. Do not carry an old label map onto different codes. Check metadata conflicts when stacking waves; sharing numeric codes does not establish equivalent categories.

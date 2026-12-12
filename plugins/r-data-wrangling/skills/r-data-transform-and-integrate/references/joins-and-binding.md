@@ -16,39 +16,62 @@ visits <- tibble::tibble(
   occasion = c(1L, 2L, 1L, 1L, 1L)
 )
 registry <- tibble::tibble(
-  record_id = c("0007", "0042", "0999"),
-  group = c("A", "B", "C")
+  record_id = c("0007", "0042", "0999", NA_character_),
+  group = c("A", "B", "C", "D")
 )
+```
+
+In the inspection session, look for repeated visit keys and repeated registry IDs. The two visits for `0007` have different occasions, so they represent distinct records. Include the duplicate tables when the researcher needs those findings.
+
+```r
 visit_key_duplicates <- visits |>
   count(record_id, occasion) |>
   filter(n > 1)
 registry_key_duplicates <- registry |>
   count(record_id) |>
   filter(n > 1)
-unmatched_visits <- anti_join(
-  visits, registry, by = join_by(record_id), na_matches = "never"
-)
-unused_registry <- anti_join(
-  registry, visits, by = join_by(record_id), na_matches = "never"
-)
-integrated <- left_join(
-  visits,
-  registry |> mutate(registry_match = TRUE),
-  by = join_by(record_id),
-  relationship = "many-to-one",
-  na_matches = "never"
-)
+
+visit_key_duplicates
+registry_key_duplicates
+```
+
+After checking the keys and confirming that the study requires at most one registry match per visit, retain the coverage results in the analysis script. The unmatched row tables identify which records need attention; the summary gives their counts.
+
+```r
+unmatched_visits <- visits |>
+  anti_join(registry, by = join_by(record_id), na_matches = "never")
+
+unused_registry <- registry |>
+  anti_join(visits, by = join_by(record_id), na_matches = "never")
+
+registry_with_match <- registry |>
+  mutate(registry_match = TRUE)
+
+integrated <- visits |>
+  left_join(
+    registry_with_match,
+    by = join_by(record_id),
+    relationship = "many-to-one",
+    na_matches = "never"
+  )
+
 match_counts <- integrated |>
   summarise(
     records = n(),
     matched_records = sum(!is.na(registry_match)),
     unmatched_records = sum(is.na(registry_match))
   )
+
+unmatched_visits
+unused_registry
+match_counts
 ```
 
-There are five retained visit records, three matched records, two unmatched records (`0100` and a missing ID), and one unused registry record (`0999`). This is record coverage, not the number of distinct matched people. The added marker detects a match even when a matched descriptive field is itself missing.
+There are five retained visit records, three matched records, two unmatched visits (`0100` and a missing ID), and two unused registry rows (`0999` and a missing ID). Missing IDs do not match one another under the stated policy. These are row counts, not counts of distinct people. The added marker detects a match even when a matched descriptive field is itself missing.
 
 ## Native Constraints Have Specific Meanings
+
+Use a native constraint when the study requires the join to enforce a specific property. In the example, `relationship = "many-to-one"` protects the visit-level analysis from row multiplication if a visit matches multiple registry rows. The coverage counts still describe unmatched visits.
 
 | Control | What it checks or changes | What it does not establish |
 | --- | --- | --- |

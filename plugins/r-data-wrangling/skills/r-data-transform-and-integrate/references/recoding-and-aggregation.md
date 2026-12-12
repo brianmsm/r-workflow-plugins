@@ -2,9 +2,15 @@
 
 Read when applying a known recode or changing the analysis unit. The rule comes from the user, dictionary or domain method; package convenience does not establish scientific validity.
 
+## Keep or Exclude Rows
+
+Use `filter(eligible)` to retain records explicitly marked eligible. With dplyr 1.2.0 or later, use `filter_out(withdrawn)` to exclude confirmed withdrawals while keeping unknown status. `filter(!withdrawn)` would also drop unknown status. On older dplyr versions, `filter(is.na(withdrawn) | !withdrawn)` expresses the same exclusion policy. Use the project’s actual rule when missing status requires separate review or exclusion.
+
 ## Visible Recodes
 
-Retain the original column and inspect unfamiliar values before mapping them. `case_when()` uses the first matching branch; missing conditions fall through. Catch missingness before a substantive residual category. An invalid observed value is not automatically another kind of nonresponse.
+Inspect the observed codes and retain the original responses. When a verified 1–5 item contains only valid values and `NA`, use `mutate(reversed = 6 - response)`. Arithmetic already preserves missingness. No range check is needed around that calculation.
+
+Here the file actually contains an out-of-range value. The specified treatment leaves it unscored and flags it for review. The flag distinguishes a coding issue from nonresponse.
 
 ```r
 library(dplyr)
@@ -13,21 +19,20 @@ responses <- tibble::tibble(
   record_id = c("0007", "0042", "0100", "0210", "0350"),
   response = c(1, 3, 5, NA_real_, 8)
 )
+
 # Supplied rule: valid responses 1:5, reverse as 6 - response.
 # Code 8 is retained in the raw column and flagged for review.
 recoded <- responses |>
   mutate(
     unexpected = !is.na(response) & !(response %in% 1:5),
-    reversed = case_when(
-      is.na(response) ~ NA_real_,
-      response %in% 1:5 ~ 6 - response,
-      .default = NA_real_
-    )
+    reversed = if_else(unexpected, NA_real_, 6 - response)
   )
-recoded |> count(response, reversed, unexpected)
+
+recoded |>
+  count(response, reversed, unexpected)
 ```
 
-Expected reversed values: `5, 3, 1, NA, NA`; exactly one observed response is flagged. The example implements a given key; it does not infer which items should be reversed.
+The reversed values are `5, 3, 1, NA, NA`. Only the observed code `8` is flagged. With multiple categories, `case_when()` uses the first matching branch. Handle missingness before a substantive residual category.
 
 For categorical recoding, declare factor levels and reference category. Use `forcats::fct_relevel()` for a stated reference; do not infer ordinal order from alphabetical labels or convert factors to numbers by internal positions. For bins, declare boundaries and closure so boundary values are unambiguous.
 
@@ -35,7 +40,7 @@ Use `stringr` to normalize text only under an explicit matching rule, and inspec
 
 ## Aggregation Changes the Unit
 
-Declare the input and target keys, eligibility rule, repetition handling, usable denominator and all-missing result. Distinguish row counts, distinct people, observed measurements and weighted totals. For proportions, state whether the denominator is all eligible cases or only observed responses.
+Declare the input and target keys, eligibility rule, repetition handling, usable denominator and all-missing result. Distinguish row counts, distinct people, observed measurements and weighted totals. For proportions, state whether the denominator is all eligible cases or only observed responses. The next block uses the same `library(dplyr)` setup.
 
 ```r
 # Supplied rule: one row per participant, mean of observed visits;
@@ -45,13 +50,19 @@ visits <- tibble::tibble(
   occasion = rep(1:2, times = 3),
   reading = c(10, 12, NA, 8, NA, NA)
 )
+
 by_participant <- visits |>
   summarise(
     records = n(),
     observed = sum(!is.na(reading)),
-    reading_mean = if (all(is.na(reading))) NA_real_ else mean(reading, na.rm = TRUE),
+    reading_mean = if (observed > 0) {
+      mean(reading, na.rm = TRUE)
+    } else {
+      NA_real_
+    },
     .by = record_id
   )
+
 by_participant
 ```
 
