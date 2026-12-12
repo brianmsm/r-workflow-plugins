@@ -8,7 +8,7 @@ Read with [the EPIC design](research-methods-epic-01.md) and [evidence review](r
 
 - Prefer the original estimator and model object, with consequential arguments visible.
 - Use tidyverse for new data work and ggplot2 for researcher-authored graphics. Keep an appropriate native diagnostic rather than rebuilding it purely for stylistic uniformity.
-- Treat `parameters` and `performance` as usual reporting/diagnostic tools for supported models. Their generic names do not establish identical behavior across classes.
+- For supported regressions, start with `parameters::model_parameters()` for estimates and intervals and `performance::model_performance()` for fit when those are the questions. A native summary can be sufficient. Verify scale, covariance, reference distribution and metric definitions for the class before substituting a display.
 - Retain lavaan's native summary and add psymetrics reporting according to the verified API. Do not replace meaningful diagnostics with a polished extraction table.
 - Choose a marginal-effects or contrast package according to the estimand. Do not treat differently weighted marginal summaries as interchangeable.
 - Attach packages used throughout an analysis; qualify occasional functions. Do not generate a loader for the entire matrix.
@@ -39,12 +39,12 @@ Do not establish a global `na.rm = TRUE` replacement policy. A missing-value rem
 | Analysis | Native/default estimation | Preferred inspection and communication | Conditional extension / boundary |
 | --- | --- | --- | --- |
 | Continuous/categorical descriptives | `dplyr` summaries/counts with explicit denominators | ggplot2; `parameters::describe_distribution()` when a compact supported summary is useful | `describe_distribution()` is re-exported from datawizard; `gtsummary` for a requested table |
-| Mean comparisons and ordinary ANOVA/contrasts | `stats::t.test()`, `oneway.test()`, `lm()` or the justified native test | `parameters`; `effectsize`; `emmeans` for model-based contrasts | Independent, paired and repeated designs need different procedures; do not choose a test through a normality p-value switch |
+| Mean comparisons and ordinary ANOVA/contrasts | `t.test()`, `oneway.test()`, `lm()` or the justified native test | `parameters`; `effectsize`; `emmeans` for model-based contrasts | Independent, paired and repeated designs need different procedures; do not choose a test through a normality p-value switch |
 | Rank or categorical comparisons | Appropriate `stats` test | Native output plus justified effect estimate/interval | Rank tests change the question; expected-cell structure and pairing matter |
-| Ordinary correlations | `stats::cor.test()` or `correlation` for a supported compact workflow | Effect estimate, interval, usable N and ggplot2 display | Pearson/Spearman answer different questions; no causal interpretation from correlation |
-| Linear regression | `stats::lm()` | `parameters::model_parameters()`, `performance::model_performance()` and targeted checks | `sandwich`/`lmtest` or `clubSandwich` for a justified variance estimator |
-| Binary regression | `stats::glm(..., family = binomial())` | `parameters` on a declared scale; `marginaleffects` for probabilities/contrasts; appropriate diagnostics | Odds ratios, risk contrasts and marginal probabilities are different quantities |
-| Count regression | `stats::glm(..., family = poisson())` | `parameters`, `performance`, predicted rates/contrasts | `MASS::glm.nb()` for a justified negative-binomial model; offsets remain visible; zero-inflated/hurdle systems are deferred |
+| Ordinary correlations | `cor.test()` or `correlation` for a supported compact workflow | Effect estimate, interval, usable N and ggplot2 display | Pearson/Spearman answer different questions; no causal interpretation from correlation |
+| Linear regression | `lm()` | `parameters::model_parameters()`, `performance::model_performance()` and targeted checks | `sandwich`/`lmtest` or `clubSandwich` for a justified variance estimator |
+| Binary regression | `glm(..., family = binomial())` | `parameters` on a declared scale; `marginaleffects` for probabilities/contrasts; appropriate diagnostics | Odds ratios, risk contrasts and marginal probabilities are different quantities |
+| Count regression | `glm(..., family = poisson())` | `parameters`, `performance`, predicted rates/contrasts | `MASS::glm.nb()` for a justified negative-binomial model; offsets remain visible; zero-inflated/hurdle systems are deferred |
 | Ordinal / multinomial outcomes | `ordinal::clm()` / `nnet::multinom()` when their bounded reference is validated | Class-specific `parameters` and predictions/contrasts | Conditional extensions, not implied by ordinary GLM support; check proportional-odds and category semantics |
 | Interactions and adjusted comparisons | Visible model interaction terms | `emmeans` or `marginaleffects`, then editable ggplot2 | Declare the reference grid, averaging weights and outcome/link scale |
 | Basic linear mixed models | `lme4::lmer()` | Native summary; `parameters`; `performance` for supported R-squared, ICC and diagnostics | `lmerTest` for justified df-based inference; `nlme` for residual covariance structures that require it |
@@ -109,7 +109,7 @@ summary(efa_ord)
 
 The native summary is a primary researcher inspection surface. Include fit information, standardized results and R-squared where relevant; request intervals deliberately when needed. Use argument spelling supported by the validated version. Current online tutorials may use newer names than an installed release.
 
-Keep a model's syntax, fitting call and summary adjacent. Show the estimator, ordered-item set, identification and missing-data choice at the fitting call. Inspect convergence, warnings, improper solutions and parameter plausibility before interpreting fit indices. Model fit alone does not settle substantive model adequacy.
+Keep a model's syntax, fitting call and relevant results adjacent. Retain the arguments that establish the estimator, variable treatment, identification or case selection. Explain a consequential verified default in nearby prose. Before interpreting fit indices, inspect warnings and check convergence, admissibility and parameter plausibility as needed in the inspection session. Model fit alone does not settle substantive model adequacy.
 
 ### psymetrics integration: inspected 0.5.0 source
 

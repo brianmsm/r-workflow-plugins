@@ -150,3 +150,30 @@ Each model ran at high reasoning in six fresh sessions with a separate working d
 | DeepSeek V4 Pro | New lab | C | 148.6 | 287,984 | Yes |
 
 B used fewer tokens than A in three of four comparisons (both Flash tasks and the Pro lab). C used fewer tokens than B only for the Flash worker study, where neither session opened the preparation. For the Pro worker study C skipped the file that B opened but still used more tokens and time. Both models opened it in both versions when creating new labs. These four comparisons support using the task and its inputs to guide navigation, with limited evidence for adding a separate instruction to every skill and no basis here for maintaining different skills by model.
+
+## Small CSV import example, 2026-12-05
+
+A focused comparison tested the ordinary import example in Data Wrangling. A marked a three-row inline CSV with `I()`. B linked the same three rows as a CSV asset and used an ordinary file path in the analysis block. The classification and surrounding skills were the same. A separate R comparison verified equal IDs, inferred column types, missing values, nonresponse codes and status counts. Constructing a tibble produced the same analysis values but skipped the CSV parsing behavior being demonstrated.
+
+Four fresh Codex agents received separate temporary snapshots, two per condition. They were asked to audit a different CSV with eight supplied records. Variation was limited to the example's input representation and instructions for reproducing it. They were unaware of the comparison. Workspaces were separate, with an instruction to stay within the assigned copy. Filesystem isolation and token telemetry were unavailable for these native launches.
+
+| Reference | Correct scripts on supplied CSV | File-only read in final script | Additional reader arguments by run |
+| --- | ---: | ---: | --- |
+| A · Inline CSV with `I()` | 2/2 | 1/2 | 3, 0 |
+| B · Linked CSV asset | 2/2 | 1/2 | 0, 2 |
+
+In a clean R session, every script read the supplied file, reported five valid responses and one of each other status, and left the source CSV intact. The linked asset was adopted because its reusable call matches the everyday file-import operation. The trial did not distinguish the two layouts on correctness or adherence to the ordinary reader. The B agent that added overrides reported after delivery that its initial ordinary read preserved every distinction in the supplied CSV. It added text parsing to anticipate a literal `NA` or another nonnumeric code in a future export. An inline literal remains appropriate where seeing the raw tokens helps explain a specific parser exception.
+
+### Follow-up across three tasks
+
+Six fresh Codex agents ran three matched tasks, one per layout for each task. They received neutral directory labels, identical local instructions and inputs within each pair, and the same two skills. Only the ordinary example's input representation and reproduction instructions differed. The documented parser-exception example stayed inline in both layouts. The snapshots were separate and agents were instructed to stay within their assigned directory. Native launches did not provide filesystem isolation or comparable token telemetry.
+
+| Task | A · Inline CSV | B · Linked CSV |
+| --- | --- | --- |
+| Audit a supplied CSV with two items, a nonresponse code, blank cells and an unexpected observed code | Correct counts for both items. Ordinary reader with only the path. | Correct counts for both items. Ordinary reader with only the path. |
+| Prepare a supplied CSV with significant leading zeros, a literal `NA` status and a genuinely empty status | Correct source values and labels after export and readback. Explicit column types and `na = ""` at import. | Correct source values and labels after export and readback. Verified type inference with `na = ""` at import. |
+| Reproduce the ordinary worked example | Three correct counts. The script embeds the input and runs by itself. | Three correct counts. The script uses a relative path to the bundled CSV under the skill directory. |
+
+Independent reruns in fresh folders generated the expected outputs for all six scripts and preserved all supplied input hashes. The ordinary task recovered five valid, one nonresponse, one blank and one unexpected observation per item. The exception task preserved both leading zeros and the literal-versus-missing distinction in the CSV round trip, with the measurement column numeric. In a separate copy test, the unmodified inline block ran by itself from an empty directory. The linked block ran after placing its companion file in that directory.
+
+Including the earlier single-item trials, both layouts produced correct results in all three ordinary audits per layout. Both used the path-only reader in two of those three audits. Keep the linked CSV for the ordinary import reference because the call models direct file use. Keep the inline fixture where literal tokens are part of the explanation or where the example must be distributed as one executable block. The test compares these local tasks and does not establish a general model, time or token advantage.
