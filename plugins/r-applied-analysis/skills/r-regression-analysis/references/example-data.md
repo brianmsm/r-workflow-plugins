@@ -13,7 +13,9 @@ linear_data <- tidyr::expand_grid(
   replicate = 1:4
 ) |>
   dplyr::mutate(
-    score = 40 + 3 * baseline + 4 * (group == "Program") +
+    score = 40 +
+      3 * baseline +
+      4 * (group == "Program") +
       1.5 * baseline * (group == "Program") +
       c(-2, -1, 1, 2)[replicate] * (1 + 0.25 * baseline)
   )
@@ -26,9 +28,12 @@ There are 50 observations per group and covariate value. Event proportions are 0
 ```r
 binary_data <- tidyr::expand_grid(
   group = factor(c("Control", "Program"), levels = c("Control", "Program")),
-  x = c(-1, 1), row = 1:50
+  x = c(-1, 1),
+  row = 1:50
 ) |>
-  dplyr::mutate(event = as.integer(row <= dplyr::if_else(group == "Control", 10, 20)))
+  dplyr::mutate(
+    event = as.integer(row <= dplyr::if_else(group == "Control", 10, 20))
+  )
 ```
 
 ## Poisson counts
@@ -39,9 +44,13 @@ Each observation has positive exposure. The generating rates are 2 and 3 events 
 set.seed(6301)
 count_data <- tidyr::expand_grid(
   group = factor(c("Control", "Program"), levels = c("Control", "Program")),
-  exposure = c(1, 2, 3), replicate = 1:12
+  exposure = c(1, 2, 3),
+  replicate = 1:12
 ) |>
   dplyr::mutate(
-    events = rpois(dplyr::n(), lambda = exposure * dplyr::if_else(group == "Control", 2, 3))
+    events = rpois(
+      dplyr::n(),
+      lambda = exposure * dplyr::if_else(group == "Control", 2, 3)
+    )
   )
 ```

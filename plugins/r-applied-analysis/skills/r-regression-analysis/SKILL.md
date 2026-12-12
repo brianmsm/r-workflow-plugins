@@ -16,19 +16,18 @@ Keep the estimand, fitted model and reported quantity distinct and inspectable.
 
 ## Fit model by model
 
-Use `stats::lm()` or `stats::glm()` with the formula, family, sample, estimation, inspection and outputs adjacent. Use tidyverse preparation (`dplyr`/`tidyr`) and ggplot2 displays; compose with `r-analytic-coding-principles` when available. Keep independently revised models as explicit blocks. Load the packages actually used; avoid package inventories, installation/environment scaffolding, model factories and opaque statistical wrappers unless the task specifically requires them.
+Keep each model's sample, formula, consequential settings and useful console output beside the `lm()` or `glm()` call. Use tidyverse for tabular preparation and ggplot2 for editable displays. Use `r-analytic-coding-principles` for script style when available.
 
 - Read [linear-models-and-contrasts.md](references/linear-models-and-contrasts.md) for ordinary linear models, HC3 covariance, interactions and specified adjusted contrasts.
 - Read [binary-and-count-models.md](references/binary-and-count-models.md) for binary logit, Poisson/exposure models, a quasi-Poisson alternative and response-scale predictions.
 
-Prefer **model-aware package output** over recreating coefficient and fit tables:
+For an interactive fit, show the available model output directly. Choose the views that answer the question.
 
-- **Coefficients and intervals:** use `parameters::model_parameters()` when clearer than the native summary. Keep CI method, standardization, exponentiation and covariance settings explicit.
-- **Fit and diagnostics:** use `performance::model_performance()` or class-supported checks such as `performance::check_model()` when they add information. Native `summary()` and `plot()` may already suffice.
+- **Coefficients and intervals:** start with `parameters::model_parameters()` for supported classes. Preserve the requested scale, covariance and interval method. Explain consequential defaults in prose.
+- **Fit and diagnostics:** start with `performance::model_performance()` for the requested fit metrics. A native `summary()` can cover the question on its own. Use a class-appropriate plot or `performance::check_model()` to investigate the assumptions.
 - **Adjusted contrasts:** prefer supported `emmeans` or `marginaleffects` calls to long hand-written equivalents. Specify the estimand, reference grid, weights and link/response scale.
 
-Use both a native summary and a formatted table when they serve distinct roles (model inspection versus focused reporting); neither is automatically redundant. Verify estimates, SEs, df and intervals against the native object when settings change. Do not shorten code by silently changing inference or refitting merely to standardize.
-
+Check estimates, SEs, df and intervals in the inspection session when changing how they are displayed. Investigate fit issues there first. Include an additional model, plot or diagnostic in the script when it informs interpretation or the requested comparison.
 
 ## Diagnose and communicate
 

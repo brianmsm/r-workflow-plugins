@@ -21,11 +21,11 @@ Use available documentation and existing design objects. If crucial design metad
 - Use `svymean()`, `svytotal()`, `svyciprop()`, `svyby()` and `svyglm()` as appropriate. State the Taylor/replicate variance method, df and interval procedure. A weight sum is not an effective sample size.
 - Inspect PSUs per stratum, valid design variables, missing outcomes and domain support. A lonely-PSU policy is a substantive variance choice, not a warning-suppression switch.
 
-Keep each model, design/subpopulation choice, native summary, diagnostic and result together. Use tidyverse (`dplyr`/`tidyr`) for preparation and ggplot2 for displays of already design-correct estimates. Prefer concise native `survey` output or verified `parameters`/`gtsummary` tables over equivalent custom extraction; optional `srvyr` is another interface, not a replacement for design-based inference. Any formatter must preserve the estimated quantity, variance method, degrees of freedom and confidence intervals. Compose with `r-analytic-coding-principles` when available; this workflow remains usable independently. Load only packages used, without unnecessary setup scaffolding or opaque wrappers.
+Keep the design or domain choice beside each estimate and its useful output. Use tidyverse for tabular preparation and ggplot2 for displaying design-based estimates. Show the native `survey` result or a class-appropriate formatted output that preserves the variance method, degrees of freedom and confidence intervals. Check agreement in the inspection session. Use `r-analytic-coding-principles` for script style when available.
 
 ## Report and hand off
 
-Separate unweighted records, weighted population estimates, observed-outcome denominators and model sample size. Report weight meaning, stages/strata/clusters, domain definition, variance/df/CI method and missing-data treatment. Inspect native `coef()`, `SE()`, `vcov()`, `confint()` and `summary()` before trusting a formatted table.
+Separate unweighted records, weighted population estimates, observed-outcome denominators and model sample size. Report weight meaning, stages/strata/clusters, domain definition, variance/df/CI method and missing-data treatment.
 
 Do not replace design inference with `lm(weights = ...)`, ordinary chi-square/t-tests, generic iid diagnostics or an unverified prediction wrapper. Sampling inference does not remove nonresponse, measurement error, confounding or ecological-interpretation problems.
 

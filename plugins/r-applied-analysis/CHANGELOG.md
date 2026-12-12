@@ -1,5 +1,16 @@
 # Changelog
 
+## [Unreleased]
+
+## [0.1.4] - 2026-12-12
+
+### Changed
+
+- Show estimates and fit directly in descriptive, regression and survey examples. Retain the expected cell counts, sample support and model diagnostics behind analytical choices.
+- Use named reference levels for adjusted contrasts and use the fitted models' supported intervals for displayed probabilities, odds and rates.
+- Compare Taylor and jackknife estimation of the same observed-score domain mean and use the degrees of freedom of the corresponding outcome-specific designs. Report unweighted counts and weighted totals distinctly.
+- Explain sparse-table warnings and distinguish evidence of association from its magnitude.
+
 ## [0.1.3] - 2026-11-29
 
 ### Changed

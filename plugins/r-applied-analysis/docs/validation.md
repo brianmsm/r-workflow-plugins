@@ -1,5 +1,13 @@
 # Validation record
 
+## Interactive example revision
+
+The 2026-12-12 replay passed 85 numerical and plot-construction checks in R 4.6.2, including display values from the actual R fences. The categorical example also checks the displayed expected counts against the marginal totals. The logistic example checks AIC against the fitted likelihood and Tjur’s R² against the difference in mean fitted probabilities for events and non-events. The replay used broom 1.0.13 for the Welch table and grouped residual plot, emmeans 2.0.4 for labeled contrasts and link-to-response intervals, parameters 0.30.0 and performance 0.18.2 for model output, and survey 4.5 for design-based inference.
+
+Each stratum has four sampled PSUs, three with eligible records and all three still represented after score nonresponse. The revised Taylor and JKn examples target the same observed-score domain mean of 13.7, with SEs of 1.0357657 and 1.1121282. The same test keeps a separate control for the fully observed synthetic score. Its mean is 14.8 over 12 eligible records (weight sum 30), compared with 10 observed scores (weight sum 25). It also checks the two full-score SEs recorded below. This contrast isolates the change in denominator from the choice of variance estimator. Only the synthetic fixture provides the otherwise missing scores. The replay also checked the change in design df when PSUs lose all observed scores, named contrast directions under reordered levels, and coefficient and interval agreement with native calculations. All seven example routes ran in separate clean sessions, with additional linear and binary replays after introducing missing model values. The checks use synthetic data.
+
+## Initial implementation
+
 Date: 2026-10-29. Scope: the first unreleased `r-applied-analysis` implementation.
 
 Base commit: `8068a4740976d77561fbd2750ebb48b309e0221b`.

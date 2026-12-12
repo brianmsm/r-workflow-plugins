@@ -23,104 +23,102 @@ To reproduce the example, create `survey_data` with the [synthetic input setup](
 
 ```r
 library(dplyr)
+library(survey)
 
-psu_counts <- survey_data |>
-  distinct(stratum, psu) |>
-  count(stratum, name = "n_psu")
-psu_counts
-
-survey_design <- survey::svydesign(
-  ids = ~psu, strata = ~stratum, weights = ~weight,
-  data = survey_data, nest = TRUE
+survey_design <- svydesign(
+  ids = ~psu,
+  strata = ~stratum,
+  weights = ~weight,
+  data = survey_data,
+  nest = TRUE
 )
 summary(survey_design)
-survey::degf(survey_design)
-getOption("survey.lonely.psu")
 ```
 
-For actual multistage designs, use the documented stage-specific IDs/FPCs and PPS rules; a working single-stage call does not validate a complicated design. This slice does not construct/calibrate weights.
+For actual multistage designs, use the documented stage-specific IDs/FPCs and PPS rules. This example uses a single stage and supplied weights.
 
 ## Domains preserve the parent design
 
-Read degrees of freedom from the actual domain object. A domain can have fewer contributing PSUs or strata, so `degf(domain)` need not equal `degf(full_design)` even though its variance uses the parent sampling design.
-
-`survey::SE()` can return a matrix, not a named vector. Inspect its shape rather than assuming `SE(statistic)[["term"]]` works. For a native single-statistic object, pair `names(coef(statistic))` and `as.numeric(coef(statistic))` with `sqrt(diag(vcov(statistic)))` in coefficient order; establish correspondence before combining different objects.
-
-Build the design on the full sampled records covered by the sampling documentation, with valid design metadata, then subset the design. Here `domain` identifies eligible respondents, `event` is a 0/1 outcome, and `score_observed` contains the recorded scores including missing responses. Express analytic eligibility as a domain when appropriate. PSUs with no domain members still contribute zeros to the parent design's domain variance calculation. Rebuilding from filtered rows can discard that information.
+Build the design on the full sampled records covered by the sampling documentation, then subset the design. Here `domain` identifies eligible respondents, `event` is a recorded 0/1 outcome for each respondent, and `score_observed` contains recorded scores with some missing responses. PSUs with no domain members contribute zeros to the parent design's domain variance calculation. Rebuilding from filtered rows can discard that information.
 
 ```r
 domain_design <- subset(survey_design, domain) |>
   update(eligible = 1L, observed_score = as.integer(!is.na(score_observed)))
-domain_counts <- model.frame(domain_design) |>
+
+model.frame(domain_design) |>
   summarise(
     n_eligible = n(),
     n_observed = sum(observed_score),
-    n_missing = sum(is.na(score_observed)),
-    weight_sum = sum(weight),
-    observed_weight_sum = sum(weight * observed_score)
+    n_missing = n_eligible - n_observed
   )
-domain_counts
 
-domain_mean <- survey::svymean(~score, domain_design)
-domain_mean
-domain_mean_ci <- confint(
-  domain_mean, level = 0.95, df = survey::degf(domain_design)
-)
-domain_mean_ci
-
-domain_proportion <- survey::svyciprop(
-  ~event, domain_design, method = "logit",
-  level = 0.95, df = survey::degf(domain_design)
-)
-domain_proportion
-confint(domain_proportion)
-
-domain_totals <- survey::svytotal(~eligible + event + observed_score, domain_design)
-domain_totals
-domain_total_table <- tibble::tibble(
-  term = names(coef(domain_totals)),
-  estimate = as.numeric(coef(domain_totals)),
-  se = as.numeric(sqrt(diag(vcov(domain_totals))))
-)
-domain_total_table
-domain_observed_mean <- survey::svymean(
-  ~score_observed, domain_design, na.rm = TRUE
-)
-domain_observed_mean
-
-stratum_means <- survey::svyby(
-  ~score, ~stratum, survey_design, survey::svymean,
-  na.rm = TRUE, vartype = "se"
-)
-stratum_means
+svytotal(~ eligible + event + observed_score, domain_design)
 ```
 
-The complete score is available only for fixture validation. The `score_observed` analysis estimates a weighted mean among observed outcomes; `na.rm = TRUE` does not repair outcome nonresponse. The constant-one total estimates the domain population only when the weights have that population interpretation. If weights are normalized, do not label their sum a population count.
+The constant-one total estimates the eligible domain population only when weights are on that population scale. The event and observed-score indicators estimate the corresponding weighted totals. With normalized weights, report the scale of these totals.
 
-A `svymean()` indicator estimates a proportion; a bounded interval from `svyciprop()` may be preferable to a normal interval. State its method and df. Boundary estimates of zero or one need special attention: logit intervals can fail, and switching methods requires checking the documented assumptions/support. Ordinary binomial intervals do not inherit the survey variance.
+### A mean and a proportion
 
-The mean interval above deliberately uses a t reference with domain design df. The default `confint(svystat)` normal approximation is a different choice. `svyby()` standard errors do not by themselves specify an interval/df procedure. For design effects, state the reference design and estimand; neither weight sum nor a generic weight-only formula is a universal effective N.
+The score mean targets observed outcomes among eligible respondents. Subsetting to observed scores also makes the degrees of freedom reflect the PSUs and strata supporting that outcome. Missing outcomes can change the target and do not become observed by weighting.
+
+```r
+domain_observed_design <- subset(domain_design, observed_score == 1)
+domain_observed_mean <- svymean(~score_observed, domain_observed_design)
+domain_observed_mean
+confint(domain_observed_mean, df = degf(domain_observed_design))
+
+svyciprop(~event, domain_design)
+```
+
+The score interval uses a t reference with the observed-outcome design df. The default `confint(svystat)` uses a normal approximation. `svyciprop()` displays the weighted event proportion and bounded interval using its default logit method, 95% confidence and the event domain's design df. For an event with missing records, define its observed-outcome denominator in the design as done for scores. For boundary proportions of zero or one, check which interval procedures are supported and appropriate before choosing one.
+
+### Optional diagnostic when the contributing PSUs change
+
+To locate a loss of support, start with the full sample so even strata with no observed outcomes remain visible. Here `domain` is a complete logical indicator. These are counts of distinct first-stage units within each stratum.
+
+```r
+survey_data |>
+  mutate(observed = domain & !is.na(score_observed)) |>
+  summarise(
+    sampled_psus = n_distinct(psu),
+    eligible_psus = n_distinct(psu[domain]),
+    observed_psus = n_distinct(psu[observed]),
+    .by = stratum
+  )
+```
+
+Compare `degf(survey_design)`, `degf(domain_design)` and `degf(domain_observed_design)` on the designs themselves. Losing respondents may leave every contributing PSU intact, as it does here for the missing scores. If a stratum has just one contributor, check `getOption("survey.lonely.psu")` and `getOption("survey.adjust.domain.lonely")` against the design documentation. Keep the affected counts and variance decision with the estimate when they change its interpretation.
+
+### Means by stratum
+
+This example uses the full survey design to describe observed scores in each stratum.
+
+```r
+svyby(~score_observed, ~stratum, survey_design, svymean, na.rm = TRUE)
+```
+
+`svyby()` displays standard errors by default. Choose degrees of freedom and an interval procedure separately when reporting intervals. When extracting results during inspection, note that `SE()` can return a matrix. Match terms in coefficient order before combining estimates or uncertainty from different objects.
+
+If the project already uses `srvyr`, verify the chosen summary against the native `survey` calculation for the same design, domain and uncertainty procedure.
 
 ## A bounded replicate example
 
-For a known ordinary stratified Taylor design, JKn conversion is an inspectable example. Construct replicates from the full design before subsetting. Provider-supplied replicate weights should instead be declared with `svrepdesign()` using their documented metadata; do not replace them with this synthetic conversion.
+For a known ordinary stratified Taylor design, JKn conversion illustrates how to estimate the same observed-score mean with replicate variance. Construct replicates from the full design before subsetting. Provider-supplied replicate weights should be declared with `svrepdesign()` and their documented metadata.
 
 ```r
-survey_replicates <- survey::as.svrepdesign(
-  survey_design, type = "JKn", mse = TRUE
-)
-domain_replicates <- subset(survey_replicates, domain)
-domain_replicate_mean <- survey::svymean(~score, domain_replicates)
+# Build the replicate weights from the full sample before subsetting.
+domain_replicates <- survey_design |>
+  as.svrepdesign(type = "JKn", mse = TRUE) |>
+  subset(domain & !is.na(score_observed))
+domain_replicate_mean <- svymean(~score_observed, domain_replicates)
 domain_replicate_mean
-confint(
-  domain_replicate_mean, level = 0.95, df = survey::degf(domain_replicates)
-)
+confint(domain_replicate_mean, df = degf(domain_replicates))
 ```
 
-Replicate df depend on the replicate design/rank. A ratio mean's finite-replicate variance need not exactly equal Taylor linearization. Retain the variance method in reporting. Here `mse = TRUE` centers replicate deviations on the full-sample estimate.
+Replicate df depend on the replicate design/rank. A ratio mean's finite-replicate variance can differ from Taylor linearization. Here `mse = TRUE` centers replicate deviations on the full-sample estimate.
 
 ## Sources and checks
 
 Primary [survey manual](https://cran.r-project.org/web/packages/survey/refman/survey.html): sections `svydesign`, `subset.survey.design`, `surveyoptions`, `svyciprop`, `svyby`, `as.svrepdesign` and `svrepdesign`. Lumley's [Complex Surveys companion](https://r-survey.r-forge.r-project.org/survey/) provides the book/software context; use the CRAN manual or installed help if that site is unavailable.
 
-Checked with survey 4.5 and R 4.6.1. [Validation](https://github.com/brianmsm/r-workflow-plugins/blob/r-applied-analysis-v0.1.0/plugins/r-applied-analysis/docs/validation.md) checks a weighted mean against an explicit ratio, its Taylor variance against stratum/PSU influence totals including zero-domain PSUs, and replicate variance against the actual replicate-weight formula. BRR/Fay/bootstrap/PPS and real provider metadata are not certified by the JKn example.
+The [validation runner](../../../tests/numerical-validation.R) checks the mean against an explicit weighted ratio, Taylor variance against PSU influence totals including zero-domain PSUs, and JKn variance against the replicate-weight formula. See the [validation record](../../../docs/validation.md) for the scope of the reviewed cases.

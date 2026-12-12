@@ -6,96 +6,91 @@ Read for ordinary independent-observation binary logit or Poisson models. Valida
 
 For a 0/1 outcome, 1 is the modeled event. A factor outcome's first level represents failure in native binomial GLMs; make this choice explicit. Check events/non-events, sample selection, separation, convergence, functional form on the link scale and influential observations. A finite output table alone does not rule out separation. Penalized separation remedies require a separately justified estimator.
 
+`binomial()` uses the logit link by default. Here `ci_method = "normal"` requests Wald intervals; `parameters` would use profile-likelihood intervals by default, which are a different procedure.
+
 Use one row per independent observation with `event`, `group` and `x`. To reproduce the 200-record example with event proportions 0.20 and 0.40, create `binary_data` with the [binary logit setup](example-data.md#binary-logit). The fitted group coefficient is a conditional log odds ratio. Its exponentiated value is an odds ratio.
 
 ```r
 library(dplyr)
-library(ggplot2)
 
-binary_counts <- binary_data |>
-  group_by(group) |>
-  summarise(n = n(), events = sum(event), nonevents = sum(1 - event), .groups = "drop")
+binary_fit <- glm(event ~ group + x, data = binary_data, family = binomial())
 
-binary_fit <- stats::glm(
-  event ~ group + x, data = binary_data,
-  family = binomial(link = "logit"), na.action = na.exclude
+model.frame(binary_fit) |>
+  summarise(n = n(), events = sum(event), nonevents = n - events, .by = group)
+
+parameters::model_parameters(
+  binary_fit,
+  exponentiate = TRUE,
+  ci_method = "normal"
 )
-summary(binary_fit)
-binary_counts
-stats::nobs(binary_fit)
-binary_fit$converged
-
-binary_parameters <- parameters::model_parameters(
-  binary_fit, exponentiate = TRUE, standardize = NULL,
-  ci_method = "normal", ci = 0.95
-)
-binary_parameters
-
-binary_newdata <- tibble::tibble(
-  group = factor(c("Control", "Program"), levels = levels(binary_data$group)),
-  x = 0
-)
-binary_link <- predict(
-  binary_fit, newdata = binary_newdata, type = "link", se.fit = TRUE
-)
-binary_predictions <- binary_newdata |>
-  mutate(
-    probability = plogis(binary_link$fit),
-    lower = plogis(binary_link$fit - qnorm(0.975) * binary_link$se.fit),
-    upper = plogis(binary_link$fit + qnorm(0.975) * binary_link$se.fit)
-  )
-binary_predictions
-
-probability_plot <- ggplot(binary_predictions, aes(group, probability)) +
-  geom_pointrange(aes(ymin = lower, ymax = upper)) +
-  coord_cartesian(ylim = c(0, 1)) +
-  labs(x = "Group", y = "Event probability", caption = "At x = 0; link-Wald 95% intervals") +
-  theme_minimal()
-probability_plot
+performance::model_performance(binary_fit, metrics = c("AIC", "R2"))
 ```
 
-These are confidence intervals for modeled probabilities at named covariate values, not individual prediction intervals. Exponentiated `parameters` intervals transform the link-scale endpoints; its exponentiated SE is delta-method transformed and is **not** the log-coefficient SE. Native `confint(glm)` may use profiling, while this example explicitly uses normal/Wald inference. Different interval procedures are not necessarily extraction bugs.
+The fit display gives AIC and Tjur’s R² for this binary logit. Tjur’s R² is the difference in mean fitted probabilities between events and non-events. Use AIC only for comparable likelihoods fitted to the same observations.
+
+Count events in the model frame so the output reflects the records used by the fit. Check omitted records against `binary_data` during sample review. Exponentiated `parameters` intervals transform the link-scale endpoints, and the reported SE is on the odds-ratio scale using the delta method. Native `confint(glm)` can use profiling. If warnings, extreme estimates or near-deterministic fitted probabilities appear, inspect `binary_fit$converged` and the data patterns that predict the event. A converged fit can still have separation, even when each group's marginal table contains both outcomes. Investigate the joint predictor patterns before interpreting the odds ratios. Keep the relevant evidence if the fit is suspect.
+
+### Probabilities at a specified covariate value
+
+Each interval describes uncertainty in the modeled mean probability at `x = 0`. It does not predict an individual binary response.
+
+The predictions use the same `x = 0` for both groups. The intervals describe uncertainty in the modeled probabilities at that setting. `emmeans` forms the intervals on the logit scale and back-transforms the endpoints.
+
+```r
+library(emmeans)
+library(ggplot2)
+
+binary_grid <- emmeans(binary_fit, ~group, at = list(x = 0))
+binary_predictions <- confint(binary_grid, type = "response")
+binary_predictions
+
+ggplot(binary_predictions, aes(group, prob)) +
+  geom_pointrange(aes(ymin = asymp.LCL, ymax = asymp.UCL)) +
+  coord_cartesian(ylim = c(0, 1)) +
+  labs(
+    x = "Group",
+    y = "Event probability",
+    caption = "At x = 0; link-Wald 95% intervals"
+  ) +
+  theme_minimal()
+```
 
 For an interaction, choose the target scale before probing it. A conditional difference on the logit or log-rate scale exponentiates to an odds ratio or rate ratio, respectively. A probability or rate difference requires taking that contrast after obtaining predictions on the intended scale. A response-scale slope or difference can vary with other covariates even in an additive link-scale model. Specify the supported covariate settings, any averaging distribution and the exposure at which counts are compared. Carry the model coefficient covariance into the slope or contrast interval and make the plotted quantity and interval method explicit.
 
 Avoid treating in-sample classification accuracy or a nonsignificant fit test as adequate validation. Calibration and out-of-sample evaluation matter for a predictive task. Independent Bernoulli observations have variance fixed by their mean; an ordinary binomial dispersion p-value is not a general diagnostic for omitted clustering.
 
-### A probability difference, rather than an odds ratio
+### A probability difference
 
 Back-transforming a logit contrast yields an odds ratio. To compare probabilities at `x = 0`, first regrid the means to the response scale, then form the contrast. Its delta-method normal interval can extend outside the logical range; this is a property to report, not silently clip.
 
 ```r
-binary_grid <- emmeans::emmeans(binary_fit, ~ group, at = list(x = 0))
-binary_risk_grid <- emmeans::regrid(binary_grid, transform = "response")
-binary_risk_contrast <- emmeans::contrast(
-  binary_risk_grid, method = list("Program - Control" = c(-1, 1))
-)
-binary_risk_table <- as.data.frame(summary(
-  binary_risk_contrast, infer = c(TRUE, TRUE), adjust = "none"
-))
-binary_risk_table
+# Regrid before subtracting so the contrast is a probability difference.
+binary_grid |>
+  regrid(transform = "response") |>
+  contrast("trt.vs.ctrl", ref = "Control") |>
+  summary(infer = c(TRUE, TRUE), adjust = "none")
 ```
 
-This is one prespecified contrast. It is not automatically a population-average risk difference over a different covariate distribution, nor a causal treatment effect. Non-collapsibility means conditional and marginal odds ratios can differ without confounding.
+This is the single prespecified Program-minus-Control contrast. Naming the reference level keeps its direction when the levels are reordered. An average risk difference requires averaging over a specified covariate distribution. Non-collapsibility means conditional and marginal odds ratios can differ without confounding.
 
 ## Poisson counts and exposure
 
-A count is not a continuous score. For a rate model require positive exposure and retain its units in `offset(log(exposure))`; the offset coefficient is fixed at one. Modeling a precomputed rate with an ordinary Poisson likelihood loses the count/exposure structure.
+For a rate model, check that event counts are nonnegative integers and exposure is finite and positive before fitting. Retain the count as the outcome and the exposure unit in `offset(log(exposure))`. The offset coefficient is fixed at one. Resolve missing or invalid values from the data documentation during sample review.
 
 Use `events`, `exposure` and `group` for each observation. To reproduce the example, create `count_data` with the [Poisson counts setup](example-data.md#poisson-counts).
 
 ```r
-count_fit <- stats::glm(
+count_fit <- glm(
   events ~ group + offset(log(exposure)),
-  data = count_data, family = poisson(link = "log"), na.action = na.exclude
+  data = count_data,
+  family = poisson()
 )
-summary(count_fit)
-count_parameters <- parameters::model_parameters(
-  count_fit, exponentiate = TRUE, ci_method = "normal", ci = 0.95
+parameters::model_parameters(
+  count_fit,
+  exponentiate = TRUE,
+  ci_method = "normal"
 )
-count_parameters
-count_dispersion <- performance::check_overdispersion(count_fit)
-count_dispersion
+performance::check_overdispersion(count_fit)
 
 count_newdata <- tibble::tibble(
   group = factor(c("Control", "Program"), levels = levels(count_data$group)),
@@ -104,20 +99,21 @@ count_newdata <- tibble::tibble(
 predict(count_fit, newdata = count_newdata, type = "response")
 ```
 
-The group coefficient exponentiates to an incidence-rate ratio; at exposure one the prediction is a count per that exposure unit. Inspect dispersion, residual pattern, zeros and influence against the sampling process. Extra zeros alone do not demonstrate a separate zero-generating mechanism.
+`poisson()` and `quasipoisson()` use the log link by default. Here `ci_method = "normal"` requests Wald intervals rather than the profile-likelihood intervals that `parameters` uses by default. The group coefficient exponentiates to an incidence-rate ratio; at exposure one the prediction is a count per that exposure unit. Inspect dispersion, residual pattern, zeros and influence against the sampling process. Extra zeros alone do not demonstrate a separate zero-generating mechanism.
 
 If the research analysis chooses a quasi-Poisson variance model, keep it as an explicit alternative. It retains the log mean/offset while estimating a dispersion multiplier; there is no ordinary likelihood AIC to compare with the Poisson fit.
 
 ```r
-count_quasi_fit <- stats::glm(
+count_quasi_fit <- glm(
   events ~ group + offset(log(exposure)),
-  data = count_data, family = quasipoisson(link = "log"), na.action = na.exclude
+  data = count_data,
+  family = quasipoisson()
 )
-summary(count_quasi_fit)
-count_quasi_parameters <- parameters::model_parameters(
-  count_quasi_fit, exponentiate = TRUE, ci_method = "residual", ci = 0.95
+parameters::model_parameters(
+  count_quasi_fit,
+  exponentiate = TRUE,
+  ci_method = "residual"
 )
-count_quasi_parameters
 ```
 
 A dispersion test does not automatically choose this alternative, negative binomial or a hurdle model. Preserve theoretical mean/variance assumptions and explain the changed uncertainty procedure.
@@ -126,4 +122,4 @@ A dispersion test does not automatically choose this alternative, negative binom
 
 See native [glm](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/glm.html), [families](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/family.html), [predict.glm](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/predict.glm.html), [parameters transformations](https://easystats.github.io/parameters/reference/model_parameters.default.html), [emmeans transformations](https://rvlenth.github.io/emmeans/articles/transformations.html) and [performance dispersion](https://easystats.github.io/performance/reference/check_overdispersion.html).
 
-Checked with R 4.6.1, parameters 0.30.0, performance 0.18.2 and emmeans 2.0.4. [Validation](https://github.com/brianmsm/r-workflow-plugins/blob/r-applied-analysis-v0.1.0/plugins/r-applied-analysis/docs/validation.md) compares known logistic odds/probabilities, native covariance/intervals, Poisson count-to-exposure rates and quasi-Poisson dispersion scaling. These synthetic calculations do not establish adequacy for a real dataset.
+The [validation runner](../../../tests/numerical-validation.R) compares logistic odds and probabilities, native covariance and intervals, Poisson count-to-exposure rates and quasi-Poisson dispersion scaling. See the [validation record](../../../docs/validation.md) for the scope of the reviewed cases.

@@ -16,12 +16,12 @@ Turn the research question into an interpretable summary or contrast, with its u
 
 ## Estimate and inspect
 
-Use tidyverse operations (`dplyr`/`tidyr`) for visible preparation and native `stats` calls for estimation. Keep each contrast's sample definition, call, result and plot together; compose with `r-analytic-coding-principles` when available, without requiring it. Load the packages actually used; avoid package inventories, installation/environment scaffolding, model factories and opaque statistical wrappers unless the task specifically requires them.
+Use tidyverse for tabular preparation and native `stats` calls for estimation. Keep each contrast's sample definition, fit and useful console output together. Use `r-analytic-coding-principles` for script style when available.
 
 - For distributions, missing denominators, independent/paired means or contingency tables, read [denominators-and-comparisons.md](references/denominators-and-comparisons.md).
 - For Pearson/Spearman associations, rank tests or multiplicity, read [correlation-and-rank-methods.md](references/correlation-and-rank-methods.md).
-- Use ggplot2 for editable displays. Prefer concise native summaries or class-appropriate package output (`effectsize` for defined effects, `gtsummary` for suitable tables) over equivalent custom table assembly. Verify counts, denominators, group definitions and uncertainty before trusting formatted output.
-- Inspect shape, influential observations, sparse cells and the sampling structure. Do not delete cases or change outcome definitions merely to improve a test.
+- Use ggplot2 for editable displays. Show the native result or a supported package display that supplies the requested estimate, interval and denominators.
+- Verify counts, group definitions, shape, influential observations, sparse cells and uncertainty during inspection. Retain exclusions and diagnostic evidence that justify or limit the comparison, such as the expected counts behind a chi-square approximation.
 
 ## Report and hand off
 
