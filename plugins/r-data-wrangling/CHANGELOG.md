@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Adapt imports and transformations to project table style. Add bounded Parquet and SQL workflows, with checks for unsupported translations, missing keys and unintended changes to source objects.
+
 ## [0.2.0] - 2026-12-14
 
 ### Changed

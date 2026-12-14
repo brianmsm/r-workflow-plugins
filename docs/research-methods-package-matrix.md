@@ -7,7 +7,7 @@ Read with [the EPIC design](research-methods-epic-01.md) and [evidence review](r
 ## Selection Rules
 
 - Prefer the original estimator and model object, with consequential arguments visible.
-- Use tidyverse for new data work and ggplot2 for researcher-authored graphics. Keep an appropriate native diagnostic rather than rebuilding it purely for stylistic uniformity.
+- Use tidyverse for new table work when the request and project leave the choice open. Default to ggplot2 for researcher-authored graphics. Keep an appropriate native diagnostic when it answers the question.
 - For supported regressions, start with `parameters::model_parameters()` for estimates and intervals and `performance::model_performance()` for fit when those are the questions. A native summary can be sufficient. Verify scale, covariance, reference distribution and metric definitions for the class before substituting a display.
 - Retain lavaan's native summary and add psymetrics reporting according to the verified API. Do not replace meaningful diagnostics with a polished extraction table.
 - Choose a marginal-effects or contrast package according to the estimand. Do not treat differently weighted marginal summaries as interchangeable.
@@ -18,7 +18,8 @@ Read with [the EPIC design](research-methods-epic-01.md) and [evidence review](r
 
 | Task | Preferred packages / native operations | Conditional additions | Substantive decision to preserve |
 | --- | --- | --- | --- |
-| CSV and other delimited text | `readr::read_csv()`, `read_delim()`, explicit types/locale where needed | Other readers only for an actual format or performance requirement | Leading-zero IDs, decimal conventions, date interpretation, missing codes and names |
+| CSV and other delimited text | `readr::read_csv()`, `read_delim()`, explicit types/locale where needed | Base readers or `data.table::fread()` for style, dependencies or performance | Leading-zero IDs, decimal conventions, date interpretation, missing codes and names |
+| Parquet and lazy queries | Project and filter before collection with Arrow or DuckDB | [Execution choices](../plugins/r-data-wrangling/skills/r-data-transform-and-integrate/references/table-execution.md) including dbplyr or SQL for unsupported expressions | Keys, missing matches, types, ordering, scratch space and size of the result in R |
 | Excel | `readxl::read_excel()` | A writer only when an Excel output is required | Worksheet/range, mixed cell types and identifiers represented as numbers |
 | SPSS/Stata/SAS imports | `haven` | `labelled` for dictionaries and metadata work | Numeric storage is not measurement level; labels and special missings require interpretation |
 | Dictionary and labelled variables | `labelled::look_for()`, label accessors and deliberate factor conversion | Exportable dictionary for a genuine handoff | Preserve original code meanings; do not convert every labelled numeric variable to a factor |
@@ -156,6 +157,6 @@ A simulation engine is a legitimate place for functions, controlled iteration an
 
 ## Packages That Are Conditional or Deferred
 
-`data.table`, Arrow, DuckDB/dbplyr, `targets`, `drake`, tidymodels, mlr3, Bayesian stacks, advanced SEM/IRT extensions and external licensed-software execution may all be appropriate for later or explicit tasks. They are not required by this EPIC. Likewise, `broom`, `modelsummary`, `gtsummary`, `gt`, `flextable`, `see`, `DHARMa` and `semPlot` should be selected for a concrete extraction/display requirement rather than attached together by default.
+`targets`, `drake`, tidymodels, mlr3, Bayesian stacks, advanced SEM/IRT extensions and external licensed-software execution may all be appropriate for later or explicit tasks. They are not required by this EPIC. Likewise, `broom`, `modelsummary`, `gtsummary`, `gt`, `flextable`, `see`, `DHARMa` and `semPlot` should be selected for a concrete extraction/display requirement rather than attached together by default.
 
 Preserve an existing justified package choice when revising user work. A preference for a compact default stack is not permission to migrate models or change numerical meaning without review.

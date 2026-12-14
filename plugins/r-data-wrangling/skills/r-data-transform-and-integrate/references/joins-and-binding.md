@@ -1,6 +1,6 @@
 # Joins and Binding
 
-Read when combining in-memory research tables. Establish both row units and complete keys before choosing an operation. These examples concern equality joins; database, fuzzy, rolling and interval joins are outside this initial validation.
+Read when combining in-memory research tables. Establish both row units and complete keys before choosing an operation. These examples concern local dplyr equality joins. See [table execution](table-execution.md) for other dialects and lazy queries.
 
 ## Check Identity and Coverage Separately
 

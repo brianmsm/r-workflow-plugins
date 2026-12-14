@@ -1,7 +1,7 @@
 {
   "name": "r-data-wrangling",
   "version": "0.2.0",
-  "description": "Import, audit, transform and integrate research data with editable tidyverse-first R code.",
+  "description": "Import, audit, transform and integrate research data with editable R code, including bounded queries on large tables.",
   "author": {
     "name": "Brian Norman Peña-Calero"
   },
@@ -18,7 +18,7 @@
   "interface": {
     "displayName": "R Data Wrangling",
     "shortDescription": "Preserve research data meaning in editable R.",
-    "longDescription": "Import, audit, transform and integrate research data with editable tidyverse-first R code. Separate observed quality flags from decisions to change or exclude records.",
+    "longDescription": "Import, audit, transform and integrate research data with editable R code, including bounded queries on large tables. Separate observed quality flags from decisions to change or exclude records.",
     "developerName": "Brian Norman Peña-Calero",
     "category": "Productivity",
     "capabilities": [

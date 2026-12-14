@@ -1,6 +1,6 @@
 ---
 name: r-data-transform-and-integrate
-description: "Use when recoding, joining, stacking, reshaping or aggregating research tables in R, especially when keys, repeated observations, missingness or the unit of observation could change. Implements declared data rules; does not choose imputation, score validity or inferential models."
+description: "Use when recoding, joining, stacking, reshaping or aggregating research tables in R, including large or lazy tables, especially when keys, repeated observations, missingness or the unit of observation could change. Implements declared data rules; does not choose imputation, score validity or inferential models."
 ---
 
 # R Data Transform and Integrate
@@ -15,7 +15,9 @@ Implement rules supplied by the researcher, dictionary or method. Avoid global d
 
 ## Apply the Relevant Operation
 
-Default to `dplyr`, `tidyr` and relevant tidyverse helpers. Keep intermediate tables available for inspection. Start ordinary steps with the table and pipe into the verb, even for one filter or count. Give each stage its own indented line. Prefer a grouped summary or reshape over a loop that binds column results when they express the same operation.
+Keep intermediate tables or queries available for inspection. Follow explicit instructions and required project rules. Preserve the edited file's conventions. For new code honor a stated table preference, then local practice. If present, read project-root `RESEARCH.md` and `RESEARCH.local.md` for [style and execution choices](references/table-execution.md). With no guidance, prefer readable dplyr and tidyr pipelines, one verb per indented line. The examples below use local dplyr semantics.
+
+For [base R or data.table](references/table-execution.md#in-memory-joins), check matching and mutation rules. For [large tables, lazy queries, timeouts or freezes](references/table-execution.md#choosing-where-to-run), assess the operation and resources before execution. Preserve the requested style where feasible and discuss consequential switches first.
 
 ### Filter and recode
 
@@ -26,7 +28,7 @@ Default to `dplyr`, `tidyr` and relevant tidyverse helpers. Keep intermediate ta
 
 For a join, specify the keys, expected cardinality and missing-key policy. Inspect missing components, duplicate keys and unmatched rows on both sides. Use the same matching policy for coverage checks and the join.
 
-- **Multiplicity.** Set `relationship` when enforcement protects the intended row unit. A many-to-one check can pass even with duplicate lookup keys that nobody matches.
+- **Multiplicity.** In local dplyr, set `relationship` when enforcement protects the intended row unit. A many-to-one check can pass even with duplicate lookup keys that nobody matches.
 - **Coverage.** A left join with `unmatched = "error"` checks unused right rows. To find visits without a registry match when missing IDs must stay unmatched, use this check with `dplyr` loaded. Use the same `record_id` key and `na_matches = "never"` in the join itself.
 
 ```r

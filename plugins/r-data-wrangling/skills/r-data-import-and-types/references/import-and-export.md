@@ -1,12 +1,28 @@
 # Import, Identifiers and Export
 
-Read for flat files, spreadsheets, date/locale decisions or derived exports. The supported workflow is an in-memory table with known column meanings. Examples are synthetic.
+Read for flat files, spreadsheets, date/locale decisions or derived exports. Examples are synthetic.
+
+## Bounded Reads
+
+Check the authorized files, format, column widths, expected rows, free RAM and space for temporary files. Compressed file size alone cannot establish that the decoded table and working copies fit. For text, project needed columns and limit the first read. When `record_id` must stay text, use the matching reader with a known CSV dialect.
+
+- In base R use `read.csv(path, nrows = 20, colClasses = c(record_id = "character"))`. For a known wide schema supply positional `"NULL"` classes for unwanted columns.
+- With data.table use `data.table::fread(file = path, nrows = 20, select = c("record_id", "response"), colClasses = c(record_id = "character"))`.
+- With readr use `readr::read_csv(path, n_max = 20, col_select = c(record_id, response), col_types = readr::cols(record_id = readr::col_character()))`.
+
+Check quoting, whitespace and missing tokens against the raw source. A row limit bounds the preview, not necessarily type sampling, decompression or bytes read. Confirm parsing across the intended files before claiming complete coverage.
+
+For Parquet, use `visits <- arrow::open_dataset(path, format = "parquet")` and inspect `visits$schema`. Verify partitions and field types across files. The default may infer from one fragment. Investigate differences before unifying schemas or coercing keys. Filter and select before collecting. A full `read_parquet()` can exhaust memory. Preserve any labels, units and missing reasons separately if a requested conversion cannot represent them.
+
+If the current reader risks a freeze, explain the constraint and ask before a consequential change to storage, dependencies or execution. For large reductions or joins, use `r-data-transform-and-integrate` if available. Keep execution on the source side until the required result fits in R.
+
+See [base text import](https://stat.ethz.ch/R-manual/R-devel/library/utils/html/read.table.html), [fread](https://rdatatable.gitlab.io/data.table/reference/fread.html) and [Arrow schema discovery](https://arrow.apache.org/docs/r/reference/open_dataset.html).
 
 ## Delimited Text
 
 ### Ordinary CSV Audit
 
-First read the supplied file with `readr::read_csv(path)` in the inspection session. Compare the imported values with the source where a distinction matters. For the [example CSV](../assets/example-responses.csv), the dictionary defines 1–4 as valid responses and 99 as nonresponse. The ordinary read keeps the text IDs and `99`, and the only imported `NA` comes from an empty cell. Run the block beside the example file or use its path.
+For an ordinary in-memory CSV in a tidyverse workflow, start with `readr::read_csv(path)` when the dictionary allows it. Compare the imported values with the source where a distinction matters. For the [example CSV](../assets/example-responses.csv), the dictionary defines 1–4 as valid responses and 99 as nonresponse. The ordinary read keeps the text IDs and `99`, and the only imported `NA` comes from an empty cell. Run the block beside the example file or use its path.
 
 ```r
 library(dplyr)

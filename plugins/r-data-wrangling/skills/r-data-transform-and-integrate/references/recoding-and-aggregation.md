@@ -1,6 +1,6 @@
 # Recoding and Aggregation
 
-Read when applying a known recode or changing the analysis unit. The rule comes from the user, dictionary or domain method; package convenience does not establish scientific validity.
+Read when applying a known recode or changing the analysis unit. These examples use local dplyr. For a lazy query, [check translation and missing-value behavior](table-execution.md#when-a-verb-fails). The rule comes from the user, dictionary or domain method; package convenience does not establish scientific validity.
 
 ## Keep or Exclude Rows
 

@@ -1,11 +1,11 @@
 ---
 name: r-data-import-and-types
-description: "Use when importing research tables into R or correcting identifiers, column types, value labels, factor levels, dates, or missing-value codes; also when exporting a derived table with its metadata. For joins, reshaping or grouped aggregation, use the transformation skill."
+description: "Use when importing research tables into R, including large files and Parquet datasets, or correcting identifiers, column types, value labels, factor levels, dates, or missing-value codes; also when exporting a derived table with its metadata. For joins, reshaping or grouped aggregation, use the transformation skill."
 ---
 
 # R Data Import and Types
 
-Produce an inspectable imported table and a deliberate analysis representation without losing the meaning of the original columns. Default to native tidyverse readers and visible, locally editable R calls. The optional `r-analytic-coding-principles` skill supplies broader coding conventions; this skill works independently.
+Produce an inspectable table or lazy query and a deliberate analysis representation without losing the meaning of the original columns. Use a reader that preserves the required fields and fits the requested style. Keep native R calls visible and editable. The optional `r-analytic-coding-principles` skill supplies broader coding conventions; this skill works independently.
 
 ## Establish the Input Meaning
 
@@ -15,7 +15,9 @@ Produce an inspectable imported table and a deliberate analysis representation w
 
 ## Inspect the First Read Before Drafting
 
-1. Choose the reader for the format. For a supplied ordinary CSV, first execute `read_csv(path)` in the inspection session with the path as its only argument.
+Respect explicit instructions and project requirements. Preserve existing file conventions. For new work, use project preferences and local practice before defaulting to tidyverse. In optional project-root `RESEARCH.md` settings, distinguish `table-style` from preferred `engine`. Personal `RESEARCH.local.md` values override individual fields except a shared required style.
+
+1. Check size, format and available memory before reading. For [large, uncertain or partitioned inputs](references/import-and-export.md#bounded-reads), start with metadata and a bounded projection. For ordinary in-memory CSVs in a tidyverse workflow, try `readr::read_csv(path)` in the inspection session when no special parsing rule is known.
 2. Check that the inferred types and imported values preserve the identifiers, categories and missing reasons needed for the audit. Reuse the call if it preserves those distinctions. If a distinction is lost, verify the smallest parser change that preserves it. Use parser diagnostics to investigate a warning or a discrepancy with the source.
 3. When the reader preserves the needed distinctions, put analytical recodes in a visible step after import. Convert fields using their meaning and the downstream API. Preserve missing reasons before collapsing them to `NA`, declare substantive level order and keep metadata consistent with any recodes. `as.numeric(factor)` returns level positions.
 

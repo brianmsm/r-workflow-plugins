@@ -17,7 +17,7 @@ Check missing or blank key components and repeated complete keys. Separate exact
 
 Check allowed values, units, impossible dates or sequences, and skip consistency against documented rules. Keep expected skips, eligible unanswered items, explicit missing codes, and unexpected values distinguishable. Use the eligible opportunities for missingness rates. Record overlapping flags independently. A conflicting submission can also contain an invalid code. Count both findings and distinguish the affected rows from the people excluded under the agreed rule. If the protocol leaves eligibility unresolved, show the competing counts before choosing a rule.
 
-Use `r-data-import-and-types` for representation or parser issues and `r-data-transform-and-integrate` to implement agreed recodes, joins, reshaping, or aggregation.
+For large or lazy inputs, run supported counts against the full intended population at the source. Bound any returned examples and label partial checks. A preview cannot establish uniqueness or absence of violations. Use `r-data-import-and-types` for representation or parser issues and `r-data-transform-and-integrate` to implement agreed recodes, joins, reshaping, or aggregation.
 
 ## Review unusual responses in context
 
