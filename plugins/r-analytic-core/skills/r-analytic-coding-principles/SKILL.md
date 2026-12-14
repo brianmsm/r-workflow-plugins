@@ -5,11 +5,21 @@ description: "Use when creating or revising analytical or classroom R code (.R, 
 
 # R Analytic Coding Principles
 
-Write for a researcher new to R who will run one block at a time and edit the next one. **Keep the method intact. Prefer the easiest correct code to read, even when it takes more lines.** Follow the user's requirements, the project's execution contract and existing conventions first.
+Write for a researcher running and changing one block at a time. Favor a sequence a newcomer can follow even when it takes more lines. Honor explicit requirements, established project conventions and the scientific method.
+
+## When editing or teaching
+
+- **Existing work.** Inspect surrounding source and downstream uses before editing. Keep the change local. Preserve substantive intermediate objects and diagnostics even if nothing consumes them later. Ask before removing substantive work. Identify the formulas, method settings, seeds, joins, case selection, missingness rules, levels and output fields to [compare after editing](references/verification-and-guardrails.md#verify-analytical-equivalence-after-edits).
+- **Learners will run the code.** Check predecessor lessons and follow the [classroom conventions](references/classroom-r-scripts.md).
+- **Documents.** Preserve required setup, raw YAML, chunk labels, options, visibility, prose and citations. Use publishing guidance for placement.
+
+Use domain guidance for statistical decisions and package-development guidance for APIs. These coding defaults work independently.
 
 ## Start with the question the reader wants answered
 
-Keep the input, analytical decision and immediate inspection close together. For a regression where the reader wants coefficient intervals and model fit, a complete inspection can be this short when the packages support the model and the required inference.
+Put shared preparation first. Keep each editable formula with its native fit and immediate inspection, each plot with its layers, and comparisons after the fits. Repeat independently editable calls. Share stable mechanics for systematic work such as simulation. See [research scripts](references/research-first-coding-style.md) for alternative layouts, helpers and formatting.
+
+For coefficient intervals and model fit, these two displays answer different questions.
 
 ```r
 fit <- lm(mpg ~ wt + hp, data = mtcars)
@@ -17,33 +27,42 @@ parameters::model_parameters(fit)
 performance::model_performance(fit)
 ```
 
-- **Keep what the researcher will work with.** Name the fit, a derived dataset or a finding worth reopening, such as conflicting records. Show a one-time result directly. Use a bare expression in an interactive block. Reserve `print()` for a display option or a context that needs it.
-- **Give each display a purpose.** A native `summary()` may suffice. Prefer an existing, readable display to collecting fields and assembling a table by hand. Add another view only for a distinct need, such as comparing fits on a common sample. Limit custom tables to the part of the task that calls for one. If the denominator matters and the output omits it, show a common one once or keep differing denominators beside their estimates.
-- **Keep choices editable.** Put each specification beside its fit, each plot beside its geoms, scales, labels and theme, and comparisons after the fits. Repeat independently editable calls. Share stable mechanics only when they clarify the work. Iteration belongs in systematic tasks such as simulation.
+- **Choose a supported display.** Start with a native summary or readable package result. Check class support, inference, sample and scale. Add a comparison or custom table only for a distinct need. Give a relevant common denominator once and differing denominators beside their estimates.
+- **Name what merits reopening**, such as derived data, conflicting records or a fit. At the interactive top level show a one-time result with the call itself or a bare object name. Never add `print()` just to display it. Keep display controls such as `print(results, n = 30)` for a longer tibble view and explicit printing where auto-display is absent, such as a ggplot inside a loop.
+- **Choose the destination.** Draw an interactive plot once on the current device. A draft file device alone does not establish an export requirement. Preserve requested files and established project outputs, including both destinations when needed. For a requested research figure or reader-facing table use `r-research-visualization` or `r-statistical-tables` when available.
 
 ## Use the simplest call that works on these data
 
-1. **Check the ordinary call first.** Keep required inputs and settings that affect the requested method, meaning or execution. For each extra option, identify what the reader would lose without it. Explain consequential defaults briefly. Preserve explicit settings that are taught or essential for replication.
-2. **Prefer tidyverse for new tabular work** when available and suitable. Verify an ordinary `readr::read_csv()` against the source and dictionary. Protect distinctions that would be lost on import. Otherwise classify or transform values in a separate, readable step. Pipe the table into direct verbs such as `count()`, `pivot_longer()` and `summarise()`. Put every stage, including the first, on its own line with two spaces of indentation. Use familiar R functions such as `rowSums()`, `lm()` and `glm()` directly where clearer.
-3. **Start with the work or a one-line purpose.** Attach frequently used packages with one literal `library(pkg)` per line. Use `pkg::fun()` for occasional add-on calls and real conflicts. Omit installation, environment discovery, working-directory instructions, obvious run order, CLI controls and progress banners. Mention a non-obvious prerequisite where it matters. Share objects across numbered scripts in the same session. Write files for a requested product or an actual external dependency.
+Try the ordinary call on the supplied inputs first. Keep required inputs and options that change the method, meaning or execution, including explicit settings taught or essential for replication. Briefly explain consequential defaults.
+
+**Use documented interfaces throughout, including verification.** Check class methods and specialist helpers before rebuilding a quantity or display. Once a result matches the target, use it directly. Never recalculate it for reassurance. Reserve independent arithmetic for an explicit audit, teaching, a different estimand or a concrete discrepancy. Select named terms, groups or documented components. If access is unclear, [check the public interface](references/verification-and-guardrails.md#read-results-through-the-public-interface). Never rely on private slots, undocumented attributes or fields, package internals or parsed console output.
+
+**Default to tidyverse throughout new table work.**
+
+- Create tables with `tibble()` and read CSVs with `read_csv()`. Compare imports with the source and dictionary. Protect distinctions the reader would lose on import. Otherwise transform after reading.
+- Pipe into dplyr and tidyr with one verb per line and two spaces of indentation. Prefer `filter()`, `select()`, `mutate(across(...))` and `drop_na()` over subsetting, column assignment and loops. Prefer a longer, traceable transformation when a shorter expression hides eligibility, grouping or the denominator. Retain direct numerical functions, matrix operations and class-specific methods where appropriate.
+
+**Set up only what the reader needs.** Start with the work or a one-line purpose. Mention unusual prerequisites where they matter. Omit installation, environment discovery, working-directory instructions, obvious run order, CLI controls and progress banners. Share objects across numbered scripts in one session. Write files for a requested product or an actual external dependency.
+
+Attach a frequently used package once with `library(pkg)` on its own line. For occasional use write `pkg::fun()` without attaching. Never qualify functions or data already available by default or attachment unless a real conflict requires it. Keep the frequent binding bare where possible. Before changing lookup or attachment order with multiple packages, masking, re-exports or uncertain resolution, [check package conflicts](references/package-conflicts.md). Keep uncertain qualifiers until verified.
 
 ## Verify separately and deliver the decision
 
-- **Make the evidence reproducible from the script.** Can the reader recover the sample, exclusions and evidence behind your interpretation by running these blocks? Keep the relevant count, plot or diagnostic beside the decision when the main output omits it. Explain what to examine. Follow the method's diagnostic guidance even when a short display looks convincing.
-- **Verify the same blocks the reader will run.** Write one sequence for the R console. Show results directly and draw plots on the current device. Keep launch-mode branches out of the analysis. Capture output and graphics for testing in your own session. Check inputs, warnings, assumptions, fit and returned values there. Investigate failures. If a necessary diagnostic cannot run, preserve the call and flag the unresolved decision.
-- **Never guard a verified call against hypothetical failures in interactive scripts.** Omit protective `if`, `stop()`, `stopifnot()`, `tryCatch()` and substitute results. Preserve conditions that define observations, scores or an adaptive method. Keep required validation and rejection rules in workflows that explicitly depend on them.
-- **Resolve “if appropriate” on the supplied data.** Explain the basis beside the direct calculation. If unsupported, state the reason and leave any useful future call commented. If approval or evidence is pending, defer that step and keep independent work usable. Put changing estimates in the output.
-- **Review the exact handoff.** Remove temporary scaffolding. For new standalone scripts use the project formatter or `air format` on those files when available, otherwise format by hand. Inspect the layout. Recheck the delivered version, including results, sample sizes and denominators. Report material decisions, warnings and any execution gaps.
+Check inputs, warnings, assumptions, fit and returned values in the verification session. Investigate failures. Decide what the reader needs to reproduce, assess or change a conclusion.
 
-## When editing or teaching
+| What does the check decide? | What belongs in the script? |
+| --- | --- |
+| Did the call work on these inputs? | Leave technical probes in verification. Never protect a verified interactive call with hypothetical `if`, `stop()`, `stopifnot()`, `tryCatch()` or substitute results. |
+| Which observations or responses count, or how does an adaptive method proceed? | Preserve the conditions that implement the rule and make the sample and exclusions recoverable. |
+| Can the reader judge the result? | Follow the method's diagnostic guidance. Supply any missing count, plot or [diagnostic evidence](references/verification-and-guardrails.md#where-diagnostic-evidence-belongs) beside the decision and explain what to inspect. If a necessary diagnostic cannot run, preserve its call and flag the unresolved decision. |
+| Must the workflow reject incoming data? | Keep required validation and rejection rules for explicit or established workflows. A problem in this dataset alone creates no future rule. |
 
-Inspect the surrounding source and downstream uses. Keep edits local. Preserve substantive intermediate objects, diagnostics, output fields, formulas, case selection, missingness, joins, levels, seeds and method settings. Verify where fields come from and compare affected values. Ask before removing substantive work. Preserve required setup, raw YAML, chunk labels, options, prose, citations and visibility in documents.
+Resolve **“if appropriate”** on the supplied data. Explain the basis beside the direct calculation and leave changing estimates in the output. If unsupported, explain why and comment out any useful future call. If approval or evidence is pending, defer only the affected step.
 
-Open only the relevant detail.
+### Review the exact handoff
 
-- [Research scripts](references/research-first-coding-style.md) for model and figure layout, setup and formatting.
-- [Package conflicts](references/package-conflicts.md) before changing namespaces or attachment order. Verify the actual binding or keep the qualifier.
-- [Verification](references/verification-and-guardrails.md) for integrity checks, edits and existing validation requirements.
-- [Classroom scripts](references/classroom-r-scripts.md) for code learners execute.
-
-Use domain guidance for statistical decisions, publishing guidance for documents and package-development guidance for APIs. This skill works independently.
+1. Remove temporary scaffolding and check for drift back to base R in table work. For each standalone script containing `::` with trusted package setup, run `Rscript --vanilla <skill-dir>/scripts/review-bindings.R <file.R>` in a fresh process. Use the [binding probe](scripts/review-bindings.R) and [verify lookup](references/verification-and-guardrails.md#check-bindings-in-a-fresh-process) before removing prefixes, including re-exports and automatically attached dependencies.
+2. For new standalone scripts, break after the first pipe and after `(` in dense calls. Use the project formatter or `air format` on those files when available, otherwise format by hand.
+3. After formatting each new or edited standalone interactive `.R` file, run `Rscript --vanilla <skill-dir>/scripts/review-script.R <file.R>` with the [bundled checker](scripts/review-script.R). Correct avoidable findings in scope and rerun after the last edit. [Review manually](references/verification-and-guardrails.md#review-the-final-file) if unavailable. Account for every retained finding by file and reason. Preserve analytical meaning, substantive evidence and project requirements.
+4. Replay the reader's unchanged blocks. Never gate them with `if (interactive())`. For console replay use `source(path, print.eval = TRUE)` on a temporary device in a disposable session. Keep verification devices outside the script. For required exports also [test the intended execution mode](references/verification-and-guardrails.md#replay-the-unchanged-script). Open every fresh export after the final run and inspect the actual pages or images against the request.
+5. Verify final values, sample sizes and denominators. For edits check each affected field's source in the actual object and compare affected results. Disclose material warnings and gaps in execution or comparison.

@@ -76,7 +76,7 @@ Attaching `dplyr` after `MASS` gives `dplyr::select()` precedence at that moment
 
 1. Determine which package is central versus occasional, and whether each conflicting function is actually needed.
 2. Inspect the **complete** relevant setup and subsequent `library()` calls, including implicit attachments and active session state, rather than inferring resolution from one excerpt.
-3. If R execution is allowed, test the effective binding in an equivalent **clean R session** with the project's load order: `find("select")` or `identical(select, dplyr::select)` after attachment; execute a small representative call when a change risks behavior.
+3. Use the [fresh-process binding check](verification-and-guardrails.md#check-bindings-in-a-fresh-process) for trusted standalone setups. If R execution is allowed, test the effective binding in an equivalent **clean R session** with the project's load order: `find("select")` or `identical(select, dplyr::select)` after attachment; execute a small representative call when a change risks behavior.
 4. Keep targeted `pkg::fun()` qualification when a conflict cannot be excluded or the environment is not available. Do not add `library(readxl)` just to replace an isolated `readxl::read_excel()`.
 5. Explain only consequential changes: which function wins, how that is guaranteed, and what was actually tested. Never assert collision-free behavior from `Rscript` parsing alone.
 

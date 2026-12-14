@@ -2,7 +2,7 @@
 
 `r-analytic-core` provides **research-first coding conventions** for AI agents that create, review, or revise analytical R code. The default is code that a researcher can inspect and change **model by model, section by section, and figure by figure**—not a prematurely automated production pipeline.
 
-**Agent plugin version:** `v0.1.5`, independently tagged as `r-analytic-core-v0.1.5`. Public distribution follows the marketplace's pinned tag, not the manifest field alone. This release clarifies when to reuse study inputs and when to show a classroom data generator.
+**Agent plugin version:** `v0.2.0`, independently tagged as `r-analytic-core-v0.2.0`. Public distribution follows the marketplace's pinned tag, not the manifest field alone. This release adds script and binding checks for interactive analyses.
 
 ## Implemented Skill
 
@@ -13,6 +13,8 @@
   - [`classroom-r-scripts.md`](skills/r-analytic-coding-principles/references/classroom-r-scripts.md): on-demand guidance for R code students execute in scripts or Quarto notebooks.
 
 Applies to the **R code** in `.R`, `.Rmd`, and `.qmd` files. It does not replace statistical-method expertise, Quarto/R Markdown authoring skills, or R package development guidance.
+
+The agent runs [a read-only check](skills/r-analytic-coding-principles/scripts/review-script.R) on the final interactive R script. A separate [binding check](skills/r-analytic-coding-principles/scripts/review-bindings.R) loads trusted packages in a disposable R process to identify re-exports, attached dependencies and conflicts. Neither tool rewrites scripts or installs hooks. See [review and exceptions](skills/r-analytic-coding-principles/references/verification-and-guardrails.md#review-the-final-file).
 
 ## Style Defaults
 
@@ -66,7 +68,7 @@ For direct local Claude Code testing from the monorepo root:
 claude --plugin-dir ./plugins/r-analytic-core
 ```
 
-For **unreleased Codex development**, use a separate local marketplace entry pointing to `./plugins/r-analytic-core`, rather than overriding the tag-pinned public marketplace source. The public catalog installs its currently pinned release; verify that its `source.ref` matches `r-analytic-core-v0.1.5` after publication. See the repository [agent setup](../../docs/agent-setup.md).
+For **unreleased Codex development**, use a separate local marketplace entry pointing to `./plugins/r-analytic-core`, rather than overriding the tag-pinned public marketplace source. The public catalog installs its currently pinned release; verify that its `source.ref` matches `r-analytic-core-v0.2.0` after publication. See the repository [agent setup](../../docs/agent-setup.md).
 
 The first `0.1.0` release passed its [scoped behavioral gate](docs/pilot-findings.md), including two independent post-fix test waves. The `0.1.1` instruction changes passed structural and synthetic R/Quarto checks but have **not** undergone a new independent agent-behavior wave. See the [validation cases](docs/validation-cases.md); public distribution requires the tag and matching marketplace pin to be available remotely.
 
@@ -74,4 +76,4 @@ The first `0.1.0` release passed its [scoped behavioral gate](docs/pilot-finding
 
 - [Architecture](docs/architecture.md): responsibilities, modes, target skills, and boundaries.
 - [Roadmap](docs/roadmap.md): staged validation, release gates, and future candidates.
-- [Changelog](CHANGELOG.md): unreleased work.
+- [Changelog](CHANGELOG.md) records changes by version.

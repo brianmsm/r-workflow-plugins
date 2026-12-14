@@ -4,6 +4,18 @@ All notable changes to `r-analytic-core` will be documented here. Versions and t
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-14
+
+### Changed
+
+- Separate analytical conditions, evidence for the reader, workflow rejection rules and temporary checks. Review the formatted script before replaying it.
+- Check qualified names against actual package attachments and re-exports in a fresh R process. Report conflicting and uncertain bindings separately.
+- Distinguish console plots from required exports. Flag file devices for review and verify rendered output after the final run in the intended execution mode.
+- Review final interactive scripts for redundant qualification, displays, imputation logs, duplicate plot exports, table construction and layout. Recheck after edits and explain retained exceptions.
+- Default to tibbles and tidyverse transformations for new tables. Avoid redundant qualification of attached functions and datasets.
+- Use bare expressions for interactive display and replay unchanged scripts on a temporary graphics device. Avoid redundant calculations without a specific reason.
+- Check class-specific methods and native conversions before rebuilding a result by hand.
+
 ## [0.1.5] - 2026-12-12
 
 - Organize interactive scripts around editable research decisions. Use familiar R calls, tidyverse transformations and direct model displays, adding steps when they improve readability.

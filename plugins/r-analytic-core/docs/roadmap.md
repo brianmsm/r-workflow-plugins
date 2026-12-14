@@ -16,7 +16,7 @@ After varied real trials, decide whether independent repeated tasks justify extr
 
 ## Optional External Quality Tools
 
-Consider standalone read-only consistency checks only if actual cases recur: mismatched repeated specifications, mislabeled model sections, output references to wrong objects, or join cardinality drift. Evaluate false positives, costs and the need for intentional exceptions. Hooks/CI are optional consumer integrations, **not** a dependency of this plugin; never add them to user projects unrequested.
+Keep the built-in script review focused on recurring handoff issues. Consider additional checks only if actual cases recur with mismatched repeated specifications, mislabeled model sections, output references to wrong objects, or join cardinality drift. Evaluate false positives, costs and the need for intentional exceptions. Hooks/CI are optional consumer integrations, **not** a dependency of this plugin; never add them to user projects unrequested.
 
 ## Verification and Distribution
 

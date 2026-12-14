@@ -48,9 +48,11 @@ Plugins are independently usable; do not introduce hard dependency chains or clo
 - `references/verification-and-guardrails.md` holds targeted inspection, diagnostic output preservation, and verification practices.
 - `references/package-conflicts.md` gives context-driven attachment/qualification decisions and tested base R options (`exclude`, `conflictRules`), with `{conflicted}` strictly optional.
 - `references/classroom-r-scripts.md` specializes the general code style for scripts and Quarto notebook chunks students actually run.
+- `scripts/review-script.R` checks standalone interactive scripts for review candidates without evaluating user code. The agent resolves exceptions in context.
+- `scripts/review-bindings.R` reproduces trusted literal package attachments in a fresh R process to check visible names against exports. It never runs the reviewed analysis or rewrites it.
 - `agents/openai.yaml` supplies optional Codex UI metadata. It is not the portability contract.
 
-No plugin router, scripts, test hooks, or assets are necessary at this stage. Agent-specific manifests are small distribution adapters. Source-based skill content must remain usable without an R-specific MCP server or Codex-only APIs.
+No plugin router, test hooks, or assets are necessary at this stage. Agent-specific manifests are small distribution adapters. Source-based skill content must remain usable without an R-specific MCP server or Codex-only APIs.
 
 ### Conditional Future Skills (not implemented)
 

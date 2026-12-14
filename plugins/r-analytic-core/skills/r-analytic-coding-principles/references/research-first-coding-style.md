@@ -138,6 +138,7 @@ For new tabular work, default to the available tidyverse readers and direct verb
 
 | Analytical intent | Tidyverse-preferred starting point |
 | --- | --- |
+| Create a small table | `tibble::tibble()` or `tibble()` when attached. Use `data.frame()` if an API requires its precise behavior. |
 | Read a CSV | `readr::read_csv()` if used occasionally; `library(readr)` and `read_csv()` if frequent |
 | Export a requested CSV | `readr::write_csv()` or `write_csv()` when readr is attached |
 | Transform the same set of columns | `mutate(across(...))` when semantics are genuinely uniform |
@@ -146,15 +147,15 @@ For new tabular work, default to the available tidyverse readers and direct verb
 
 Do not replace independently designed models or editable plots with `map()` solely to reduce repeated calls; uniform batch iteration and distinct analytical decisions are different tasks. Prefer clear, native base R where it is simpler or its behavior is specifically required (e.g., `rowSums()`, `weighted.mean()`, stateful/early-exit loops), and **honor an explicit `for`-loop preference**. If a user expressly asks for consistent/strict tidyverse style, use the applicable tidyverse functions throughout without creating custom adapters for APIs that do not exist. No global "full" or "balanced" toggle is needed: read the actual project preference and explain any material exceptions.
 
-For new tidyverse transformations, start with the input table. Put each verb on its own line, indented two spaces, including the first one. Break up dense nested operations and give multiline arguments another indentation level. Keep ordinary short function calls together when the inputs are easy to scan.
+When validation and tabulation share a category set, define it once and reuse it for membership and zero counts. Keep submission-level flags separate from the rule selecting people for analysis. To check editability on a copy, add one allowed category and verify the counts, including empty cells, and all unaffected denominators.
 
-For a new standalone script, use the configured formatter or run `air format analysis.R` with the actual filename when Air is available. Otherwise format by hand. Check the result visually. Air can leave short chains on one line, so put a break after the first pipe yourself. Review the diff and compare parsed expressions for layout-only edits. Scope edits to the relevant sections of existing files. For Markdown, Quarto and R Markdown, format temporary copies of the R bodies as needed and preserve fences, labels, options and surrounding text.
+For standalone scripts, look for Air on the command path or in the active editor. Verify the executable with `--version`. [Air preserves deliberate breaks](https://posit-dev.github.io/air/formatter.html#persistent-line-breaks) in common calls. Use 80 columns as a guide. Split distinct conditions and assignments across lines, keeping simple calls like `filter(n > 1)` together. For layout-only edits compare parsed expressions. In documents, format temporary copies of R bodies and preserve fences, labels, options and prose.
 
 `read.csv()` and `readr::read_csv()` can produce different classes, inferred types, column names and missing-value behavior; a style request does **not** establish that an existing import is equivalent after replacement. Verify affected inputs/results or preserve the existing call when equivalence is uncertain.
 
 ## Packages and Namespace Style
 
-Use direct calls for functions available in a standard R session when there is no conflict. Choose `library()` versus `pkg::fun()` for add-on packages from **actual package use**: attach packages used widely with **one explicit `library(package)` call per line**; keep one-off functions qualified instead of loading an entire package. Do not generate package lists plus loops over `library()`/`require()` or insert `requireNamespace()` checks before every attachment. For already attached packages, prefer unqualified calls **only after confirming no package masks the intended function**. This is a heuristic, not a fixed threshold of exactly two calls.
+In a standard analysis session write `lm(mpg ~ wt, data = mtcars)` and `confint(fit)` directly. After `library(readr)`, write `read_csv(path)`. Keep a qualifier only where plain lookup would resolve incorrectly or fail. Choose `library()` versus `pkg::fun()` for add-on packages from **actual package use**: attach packages used widely with **one explicit `library(package)` call per line**; keep one-off functions qualified instead of loading an entire package. Do not generate package lists plus loops over `library()`/`require()` or insert `requireNamespace()` checks before every attachment. For already attached packages, prefer unqualified calls **only after confirming no package masks the intended function**. This is a heuristic, not a fixed threshold of exactly two calls.
 
 ```r
 library(dplyr)

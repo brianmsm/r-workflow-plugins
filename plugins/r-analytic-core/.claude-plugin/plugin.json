@@ -1,6 +1,6 @@
 {
   "name": "r-analytic-core",
-  "version": "0.1.5",
+  "version": "0.2.0",
   "description": "Research-first R coding conventions for transparent, locally editable analysis and proportionate verification.",
   "author": {
     "name": "Brian Norman Peña-Calero"
