@@ -1,0 +1,11 @@
+{
+  "name": "r-package-development",
+  "version": "0.1.0",
+  "description": "Design, document, test, check, and prepare R packages for release.",
+  "author": {
+    "name": "Brian Norman Peña-Calero"
+  },
+  "repository": "https://github.com/brianmsm/r-workflow-plugins",
+  "license": "MIT",
+  "skills": "./skills/"
+}
