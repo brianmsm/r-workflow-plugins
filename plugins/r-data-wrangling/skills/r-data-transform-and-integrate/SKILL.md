@@ -5,35 +5,60 @@ description: "Use when recoding, joining, stacking, reshaping or aggregating res
 
 # R Data Transform and Integrate
 
-Create the intended analysis table with explicit operations and inspectable intermediate objects. Default to `dplyr`, `tidyr` and relevant tidyverse helpers; keep recodes, keys and denominators visible at the point of use. The optional `r-analytic-coding-principles` skill adds broader coding guidance without being required.
-
 ## Establish What a Row Means
 
-Identify the input and target units, composite keys, repeated observations and intended inclusion rules. Establish which table defines the retained population and which columns describe individuals, occasions or higher-level groups. Inspect types, missing codes and labels before transforming; use `r-data-import-and-types` for unresolved import semantics.
+Identify the table that defines the retained population and the inclusion rule. For each input and the target, specify the row unit and full key. Separate participant, occasion and group variables. Preserve the originals and inspect types, labels and missing codes. Use `r-data-import-and-types` if their meaning is unclear.
 
-Preserve original tables. Distinguish exact duplicate rows, repeated keys, repeat measurements and conflicting records; their resolutions are substantive choices. Do not deduplicate simply to make a join or pivot succeed.
+Distinguish exact duplicate rows, repeated measurements and conflicting records before resolving a repeated key. Two visits can share a participant ID. Even a repeated participant–occasion pair may need a trial or rater key. Never deduplicate just to make a join or pivot succeed.
+
+Implement rules supplied by the researcher, dictionary or method. Avoid global deletion of incomplete rows, changes to default NA behavior and invented missing-item thresholds. If a finding leaves a rule unresolved, defer the affected transformation and report the diagnostics that remain valid.
 
 ## Apply the Relevant Operation
 
-Prefer the verb that expresses the row or column operation directly. For ordinary tabular steps, start with the table and pipe into the verb, even for one filter or count. Give each stage its own indented line. Prefer a grouped summary or a reshape to looping over columns and binding results by hand when the semantics match.
+Default to `dplyr`, `tidyr` and relevant tidyverse helpers. Keep intermediate tables available for inspection. Start ordinary steps with the table and pipe into the verb, even for one filter or count. Give each stage its own indented line. Prefer a grouped summary or reshape over a loop that binds column results when they express the same operation.
 
-- **Filter:** use `filter()` for an inclusion rule and `filter_out()` for an exclusion rule when available. Choose deliberately how to treat rows where the condition is missing.
-- **Recode:** implement the declared mapping, cut points, units and level order in visible `mutate()` / `case_when()` calls. Apply the agreed treatment for missing or unexpected values found in the data. Show counts when they explain a recode or exclusion. Use `across()` only for columns that share a rule.
-- **Join:** Specify the keys and identify the intended cardinality. Inspect duplicates on both sides, unmatched rows and missing keys using the join’s matching policy. Set `relationship` when enforcement protects the intended row unit. It checks match multiplicity; inspect coverage and key uniqueness separately. In a left join, `unmatched = "error"` checks right-side rows that would be dropped; use `anti_join(left, right)` to find unmatched left records.
-- **Stack:** harmonize schemas, units, code/label maps and occasion identifiers before `bind_rows()`. Retain a source indicator where it matters. `bind_cols()` uses position, not participant identity.
-- **Reshape:** state the participant/occasion/item key and the columns encoding it. Preserve substantive missing observations; diagnose duplicate cells before widening. Do not add an average or zero fill merely to remove warnings.
-- **Aggregate:** declare the new unit, inclusion rule, denominator, weighting if supplied, and all-missing behavior. Keep usable counts beside results. Aggregation changes the research question; a group summary is not an independent individual observation.
+### Filter and recode
+
+- Use `filter(eligible)` for confirmed inclusion. To exclude confirmed withdrawals while keeping unknown status, use `filter_out(withdrawn)` when available. `filter(!withdrawn)` also drops unknowns. Follow the study rule for missing status.
+- Show the mapping, cut points, units and level order in `mutate()` or `case_when()`. Handle missing and unexpected codes under the agreed rule before assigning a residual category. Use `across()` only for columns sharing the same rule. Show counts when they explain a recode or exclusion.
+
+### Join and stack
+
+For a join, specify the keys, expected cardinality and missing-key policy. Inspect missing components, duplicate keys and unmatched rows on both sides. Use the same matching policy for coverage checks and the join.
+
+- **Multiplicity.** Set `relationship` when enforcement protects the intended row unit. A many-to-one check can pass even with duplicate lookup keys that nobody matches.
+- **Coverage.** A left join with `unmatched = "error"` checks unused right rows. To find visits without a registry match when missing IDs must stay unmatched, use this check with `dplyr` loaded. Use the same `record_id` key and `na_matches = "never"` in the join itself.
+
+```r
+visits |>
+  anti_join(registry, by = join_by(record_id), na_matches = "never")
+```
+
+Before `bind_rows()`, align schemas, units, missing codes, label maps and occasion identifiers. Retain source when it matters. Use a keyed join for participant identity because `bind_cols()` aligns positions.
+
+### Reshape and compare periods
+
+Identify the columns encoding participant, occasion and item. Check for duplicate cells before widening. Preserve recorded missing values and distinguish them from absent records. Averaging duplicates or filling gaps with zero requires a substantive rule.
+
+For calendar changes, match the exact preceding period. For full windows, check every required period within each unit. A previous row can skip a gap and a window can span both endpoints while missing an interior period.
+
+### Aggregate
+
+State the new unit, eligible observations, handling of repeats, denominator, supplied weights and result for an all-missing group. Keep usable counts beside the estimates. Distinguish records, people and observed responses. A site mean supports a site-level description. Treating it as an independent observation for each participant changes the question.
 
 ## Conditional References
 
-- [Recoding and aggregation](references/recoding-and-aggregation.md): mappings, factors, dates, uniform transformations, denominators or a change of unit.
-- [Joins and binding](references/joins-and-binding.md): keys, cardinality, unmatched rows, missing identifiers or stacking inputs.
-- [Repeated observations](references/repeated-observations.md): long/wide data, multi-measure names, absent occasions, duplicate cells or completion.
+Open only the relevant guidance.
 
-Read only references relevant to the requested operations.
+- For [eligibility with unknown status](references/recoding-and-aggregation.md#keep-or-exclude-rows), including older dplyr versions, or [recodes with unexpected values, cut points or level ordering](references/recoding-and-aggregation.md#visible-recodes), check the corresponding rule.
+- For [changes of unit, weighted denominators or all-missing groups](references/recoding-and-aggregation.md#aggregation-changes-the-unit), check which records enter the result.
+- Consult [joins and binding](references/joins-and-binding.md) for conflicting keys, match counts with missing fields, native constraints or differing input dictionaries.
+- Consult [repeated observations](references/repeated-observations.md) for long/wide examples, multi-measure names, duplicate cells, schedule completion or gaps that could change a calendar result.
 
 ## Verify and Hand Off
 
-Verify row counts, keys, coverage and transformed values in a separate R run or inspection session. Show the relevant counts and transformations directly. An approved decision about the current records does not require an assertion that future records match. If an unresolved finding affects a transformation, defer it and report the diagnostics that remain valid.
+In a separate R run or inspection session, verify row counts, keys, coverage and transformed values. Keep consequential transformations and counts visible in the analysis. Approval for the current records alone does not warrant an assertion about future inputs.
 
-Report how rows were retained/expanded/collapsed, consequential recodes and denominators, and unresolved conflicts. Do not globally remove incomplete rows, modify default NA behavior or invent a missing-item threshold. Inferential missing-data methods and sampling variances belong to applied analysis; score validity belongs to psychometrics. The researcher can supply a deterministic rule without requiring those companion plugins.
+Report which rows were retained, expanded or collapsed, consequential recodes, denominators and unresolved conflicts. Carry forward relevant occasion and design variables.
+
+Refer inferential missing-data methods and sampling variances to applied analysis and score validity to psychometrics. A supplied deterministic rule requires no companion plugin. For broader coding guidance, `r-analytic-coding-principles` is optional.

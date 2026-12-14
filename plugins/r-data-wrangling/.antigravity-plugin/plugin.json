@@ -1,5 +1,5 @@
 {
   "name": "r-data-wrangling",
-  "version": "0.1.1",
-  "description": "Research data import, types, labels, transformations and integration with editable tidyverse-first R code."
+  "version": "0.2.0",
+  "description": "Import, audit, transform and integrate research data with editable tidyverse-first R code."
 }

@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-14
+
+### Changed
+
+- Use the same missing-key policy for coverage checks and joins. Detect gaps inside scheduled windows and separate repeated visits from duplicate records.
+- Distinguish exact audit counts from reader-facing rate comparisons and restricted locators.
+- Add a research data audit separating documented violations from patterns for review.
+
 ## [0.1.1] - 2026-12-12
 
 - Show when to protect long identifiers and how to inspect date conversion separately from initial parsing.

@@ -1,6 +1,6 @@
 # Repeated Observations
 
-Read when names encode occasions/items, records are missing, or the unit changes between long and wide. Reshaping rearranges recorded data; it does not establish a missing-data strategy or independence between repeated observations.
+Check the observation key before reshaping, computing calendar changes or completing missing periods. Preserve the distinction between absent records and recorded missing values.
 
 ## Preserve the Observation Key
 
@@ -56,6 +56,10 @@ The reconstructed table recovers the input values. When checking a round-trip, c
 When other columns are present, specify `id_cols` deliberately: otherwise they can become identifiers and split the intended output unit. Duplicate cells can produce list columns and a warning, not necessarily an error; inspect the key and output column types. `values_fn = mean` is an aggregation rule requiring a rationale.
 
 For names such as `reading_w1, reading_w2, elapsed_w1, elapsed_w2`, use `names_to = c(".value", "occasion")` with `names_pattern = "^(reading|elapsed)_w([0-9]+)$"` and an explicit occasion conversion. Check that every selected name follows the scheme and that each measure retains its own type. `names_ptypes` / `values_ptypes` validate types; `names_transform` / `values_transform` convert them.
+
+## Match calendar periods
+
+Within each unit, sort and verify the time key. A row lag finds the previous observation. A previous-period change requires the exact preceding period, even if a different row is available. For a full calendar window verify both the span and coverage of the required periods. An indexed mean may average fewer records when an interior period is absent. Match by shifted keys or use an eligible schedule and retain the original row set when required.
 
 ## Distinguish Recorded Missingness From Absence
 

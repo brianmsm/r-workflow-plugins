@@ -22,7 +22,7 @@ Produce an inspectable imported table and a deliberate analysis representation w
 ## Read Only the Relevant Reference
 
 - [Ordinary CSV audit](references/import-and-export.md#ordinary-csv-audit) for known files with documented missing or unexpected codes.
-- [Delimited formats with documented exceptions](references/import-and-export.md#delimited-formats-with-documented-exceptions) for distinctions the ordinary read loses. The same reference covers [Excel, names and dates](references/import-and-export.md#excel-names-and-dates) and [export](references/import-and-export.md#export-meaning).
+- For leading zeros, check [delimited text](references/import-and-export.md#delimited-text) before parsing. See [documented exceptions](references/import-and-export.md#delimited-formats-with-documented-exceptions) for distinctions the ordinary read loses. The same reference covers [Excel, names and dates](references/import-and-export.md#excel-names-and-dates) and [export](references/import-and-export.md#export-meaning).
 - [Labels and missing values](references/labels-and-missing-values.md) for labelled inputs, incomplete labels, SPSS user missings or tagged `NA`.
 
 ## Inspect and Hand Off
