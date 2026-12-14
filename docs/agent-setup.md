@@ -46,13 +46,13 @@ Reference: [Claude Code marketplaces](https://code.claude.com/docs/en/plugin-mar
 
 ## Antigravity CLI
 
-The four initial research-methods plugins include `.antigravity-plugin/plugin.json`. They share the same skill bodies and resource files as Codex and Claude. Native compatibility was tested with `agy 1.4.10`; this does not imply native Gemini CLI extension support.
+Six plugins include `.antigravity-plugin/plugin.json` — `r-data-wrangling`, `r-applied-analysis`, `r-psychometrics`, `r-simulation-methods`, `r-meta-analysis` and `r-research-outputs`. They share the same skill bodies and resource files as Codex and Claude. The original four adapters were tested with `agy 1.4.10`. Manifest validation and live host behavior are separate checks.
 
 The CLI accepts a local plugin directory. To install an exact release from an existing Git clone without changing its working branch, extract only the committed plugin payload into a new directory:
 
 ```sh
 stage=$(mktemp -d)
-git archive r-data-wrangling-v0.1.1 plugins/r-data-wrangling | tar -x -C "$stage"
+git archive r-data-wrangling-v0.2.0 plugins/r-data-wrangling | tar -x -C "$stage"
 agy plugin validate "$stage/plugins/r-data-wrangling" --strict
 agy plugin install "$stage/plugins/r-data-wrangling"
 agy plugin list --json

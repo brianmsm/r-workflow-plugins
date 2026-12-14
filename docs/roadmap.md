@@ -2,25 +2,24 @@
 
 This is the **global plugin map and development horizon**, not a release schedule and not the implementation plan for any individual plugin. The [root architecture](architecture.md) defines shared design rules. Each implemented plugin may maintain its own `docs/architecture.md` and `docs/roadmap.md` for domain-specific scope and staged work.
 
-## Current State
+## Source map
 
-The two public catalogs distribute seven independently tagged plugins. Quarto Publishing and R Analytic Core cover teaching design and classroom scripts. Quarto-Bento tracks compatibility with the independently versioned application. R Applied Analysis covers observed moderation, and R Psychometrics covers path diagrams and defined-parameter inference in single-level SEM.
+The twelve plugins contain 32 skills. See each linked README for scope and the changelog for changes by release.
 
-The table below lists the current releases. Missing-data, mixed-model, invariance and IRT workflows remain planned.
-
-## Plugin Candidates and Scope
-
-| Plugin | Intended role | Examples, not a committed skill list | State |
-| --- | --- | --- | --- |
-| `r-analytic-core` | Research-first, locally editable analytical R code | One core skill; optional future specialized workflows | **Tagged v0.1.5** |
-| `r-data-wrangling` | Preserve and transform research data meanings | Import/types/labels; recoding, joins, reshaping and aggregation | **Released v0.1.1 (2 skills)** |
-| `r-applied-analysis` | Statistical analysis applied to research questions | Descriptives, ordinary regression and complex-survey inference; next: missing-data and mixed-model skills | **Released v0.1.4 (3 skills)** |
-| `r-psychometrics` | Measurement modeling and interpretation | Item/reliability, EFA including ordinal WLSMV, conventional CFA and basic SEM; next: invariance and IRT | **Released v0.2.2 (3 skills)** |
-| `r-simulation-methods` | Simulation designs and Monte Carlo evaluation | ADEMP, SimDesign, failure-aware bias/RMSE/coverage/MCSE and explicit RNG; advanced infrastructure deferred | **Released v0.1.2 (2 skills)** |
-| `r-package-development` | Build and maintain R packages | API design; roxygen2; testthat; pkgdown; CI | Planned |
-| `quarto-publishing` | Quarto-first, engine-aware document and publication workflows | Six skills: QMD; formats; reports; slides; computation; rendering | **Tagged v0.2.7** |
-| `quarto-bento` | Independent companion for the Quarto-Bento application | One workflow skill; sync/recovery, animation migration and conditional app 0.2 composition/widget guidance | **Tagged v0.2.2** |
-| `rmarkdown-workflows` | Classic R Markdown support and interoperability | `.Rmd` reports; parameters; output maintenance | Planned |
+| Plugin | Scope | Skills | Catalog version |
+| --- | --- | ---: | --- |
+| [`r-analytic-core`](../plugins/r-analytic-core/) | Interactive research and teaching code, review and verification | 1 | 0.2.0 |
+| [`r-data-wrangling`](../plugins/r-data-wrangling/) | Import, types, audit, transformations and integration | 3 | 0.2.0 |
+| [`r-applied-analysis`](../plugins/r-applied-analysis/) | Descriptives, categorical and continuous regression, survey, missing data and mixed models | 5 | 0.2.0 |
+| [`r-psychometrics`](../plugins/r-psychometrics/) | Items, reliability, EFA, CFA/SEM, group invariance and unidimensional IRT | 5 | 0.3.0 |
+| [`r-simulation-methods`](../plugins/r-simulation-methods/) | Synthetic data, power, precision, study design and Monte Carlo execution | 4 | 0.2.0 |
+| [`r-research-projects`](../plugins/r-research-projects/) | Analysis planning and reproducible project handoff | 2 | 0.1.0 |
+| [`r-research-outputs`](../plugins/r-research-outputs/) | Statistical figures and tables for requested deliverables | 2 | 0.1.0 |
+| [`r-meta-analysis`](../plugins/r-meta-analysis/) | Independent and nested study effects | 1 | 0.1.0 |
+| [`r-package-development`](../plugins/r-package-development/) | Package engineering, checks and release preparation | 1 | 0.1.0 |
+| [`rmarkdown-workflows`](../plugins/rmarkdown-workflows/) | Classic R Markdown maintenance and rendering | 1 | 0.1.0 |
+| [`quarto-publishing`](../plugins/quarto-publishing/) | Authoring, report and slide design, configuration, computation and render checks | 6 | 0.2.8 |
+| [`quarto-bento`](../plugins/quarto-bento/) | Bento application workflow, composition and recovery | 1 | 0.2.3 |
 
 ### Cross-Plugin Boundaries
 
@@ -36,7 +35,7 @@ The table below lists the current releases. Missing-data, mixed-model, invarianc
 
 1. **Keep documentation and releases aligned:** distinguish planned, implemented, tested, and published behavior. Maintain a canonical map here rather than repeating a detailed roadmap in each conversation.
 2. **Continue evidence-based Quarto refinement:** use its internal roadmap and real project testing to decide whether to split deferred skills such as multiformat compatibility, R Markdown migration, deployment, and accessibility.
-3. **Iterate from research-methods usage:** preserve the [release evidence](research-methods-release-evidence.md), test consequential changes and develop the four bounded second-slice skills only when prioritized. The current ten skills are released; missing data, mixed models, invariance and basic IRT remain planned without placeholders.
+3. **Validate transfer before release.** Test fresh research prompts and counterexamples. Use the [integration evidence](candidate-validation.md) to identify untested cases.
 4. **Test portability where useful:** retain common `SKILL.md` content and add only proven adapters for agent runtimes. Separate standalone skill compatibility from full native plugin installation.
 5. **Keep releases independent:** the next plugin may start at `0.1.0` without changing `quarto-publishing` or the rest of the monorepo.
 
@@ -44,4 +43,4 @@ The table below lists the current releases. Missing-data, mixed-model, invarianc
 
 Before creating a plugin folder or a list of skills, establish: its primary user tasks; clear in/out scope and handoffs; overlap with the existing catalog; an initial small set of reusable skills with unambiguous triggers; and a minimal test plan. Keep speculative skills as a map, not placeholder directories. Prioritize improvements observed in real tasks over feature-count targets.
 
-The first implementation contains ten skills, not the full proposed 14-skill EPIC. See [the EPIC scope](research-methods-epic-01.md) and [integration evidence](research-methods-integration-evidence.md) for stage boundaries. The global roadmap should change when the ecosystem scope or priorities change. For local task details, consult the current Git working tree, manifests, changelogs, and each plugin's own roadmap; this document is not a substitute for those sources.
+The [original EPIC](research-methods-epic-01.md) and [integration evidence](research-methods-integration-evidence.md) record earlier scope. Prioritize externally justified extensions such as longitudinal measurement, advanced sampling or synthesis, and uncertainty for more complex models only with suitable example data and validation.

@@ -6,21 +6,24 @@ The repository is **plugin-oriented, not a package of R functions or an agent fr
 
 ## Plugin Map
 
-The public marketplaces pin each plugin to its own release tag. The four research-methods plugins include Codex, Claude Code and Antigravity CLI adapters.
+The Codex and Claude Code marketplaces pin each plugin to its own release tag. The [source map](docs/roadmap.md) describes the boundaries between all 32 skills.
 
-| Plugin | Responsibility | Status |
-| --- | --- | --- |
-| [`quarto-publishing`](plugins/quarto-publishing/) | Quarto documents, reports, presentations, configuration, computation strategy, and render verification. Engine-aware across R/knitr, Python/Jupyter, Julia, and prose-only documents. | **Published: v0.2.7** |
-| [`r-analytic-core`](plugins/r-analytic-core/) | Research-first R coding: model-by-model editability, intentional repetition, proportional live verification. | **Published: v0.1.5** |
-| [`quarto-bento`](plugins/quarto-bento/) | Quarto-Bento CLI/Studio, retained design, reviewed source synchronization and recovery; optional Quarto/R companions. | **Published: v0.2.2** |
-| [`r-data-wrangling`](plugins/r-data-wrangling/) | Research data import, identifiers, labels and missing values; transformations, joins and longitudinal reshaping. | **Published: v0.1.1 (2 skills)** |
-| [`r-applied-analysis`](plugins/r-applied-analysis/) | Descriptive/comparative analysis, ordinary regression and complex-survey inference; missing-data and mixed-model skills deferred. | **Published: v0.1.4 (3 skills)** |
-| [`r-psychometrics`](plugins/r-psychometrics/) | Item/reliability analysis, EFA including ordinal WLSMV, and conventional CFA/basic SEM; invariance/IRT deferred. | **Published: v0.2.2 (3 skills)** |
-| [`r-simulation-methods`](plugins/r-simulation-methods/) | ADEMP design and failure-aware SimDesign execution and Monte Carlo evaluation. | **Published: v0.1.2 (2 skills)** |
-| `r-package-development` | R package architecture, APIs, documentation, testing, and release-related practices. | Planned |
-| `rmarkdown-workflows` | Classic R Markdown maintenance and workflows; full migration into Quarto belongs primarily to the Quarto plugin. | Planned |
+| Plugin | Scope | Skills | Published |
+| --- | --- | ---: | --- |
+| [`r-analytic-core`](plugins/r-analytic-core/) | Interactive research and teaching code, review and verification | 1 | v0.2.0 |
+| [`r-data-wrangling`](plugins/r-data-wrangling/) | Import, types, audit, transformations and integration | 3 | v0.2.0 |
+| [`r-applied-analysis`](plugins/r-applied-analysis/) | Descriptives, categorical and continuous regression, survey, missing data and mixed models | 5 | v0.2.0 |
+| [`r-psychometrics`](plugins/r-psychometrics/) | Items, reliability, EFA, CFA/SEM, group invariance and unidimensional IRT | 5 | v0.3.0 |
+| [`r-simulation-methods`](plugins/r-simulation-methods/) | Synthetic data, power, precision, study design and Monte Carlo execution | 4 | v0.2.0 |
+| [`r-research-projects`](plugins/r-research-projects/) | Analysis planning and reproducible project handoff | 2 | v0.1.0 |
+| [`r-research-outputs`](plugins/r-research-outputs/) | Statistical figures and tables for requested deliverables | 2 | v0.1.0 |
+| [`r-meta-analysis`](plugins/r-meta-analysis/) | Independent and nested study effects | 1 | v0.1.0 |
+| [`r-package-development`](plugins/r-package-development/) | Package engineering, checks and release preparation | 1 | v0.1.0 |
+| [`rmarkdown-workflows`](plugins/rmarkdown-workflows/) | Classic R Markdown maintenance and rendering | 1 | v0.1.0 |
+| [`quarto-publishing`](plugins/quarto-publishing/) | Authoring, report and slide design, configuration, computation and render checks | 6 | v0.2.8 |
+| [`quarto-bento`](plugins/quarto-bento/) | Bento application workflow, composition and recovery | 1 | v0.2.3 |
 
-See the [global roadmap](docs/roadmap.md) for staged scopes, the [architecture](docs/architecture.md) for boundaries, and the [Research Methods EPIC integration evidence](docs/research-methods-integration-evidence.md) for the historical candidate review. The [release evidence](docs/research-methods-release-evidence.md) records native-host findings, corrections and the bounded support of the first releases.
+See the [architecture](docs/architecture.md) for boundaries, and the [Research Methods EPIC integration evidence](docs/research-methods-integration-evidence.md) for the historical candidate review. The [release evidence](docs/research-methods-release-evidence.md) records native-host findings, corrections and the bounded support of the first releases.
 
 ## Installation
 
@@ -32,7 +35,7 @@ Register the public marketplace:
 codex plugin marketplace add brianmsm/r-workflow-plugins
 ```
 
-The seven tagged plugins in the map are available from the catalog. Install the R coding plugin with `codex plugin add r-analytic-core@r-workflow-plugins` (after registering the marketplace), or use the plugin directory. Its skill can be invoked as `$r-analytic-coding-principles`; a natural-language alternative is “Use the research-first R coding style” followed by the task. Natural-language activation is not guaranteed.
+The twelve tagged plugins in the map are available from the catalog. Install the R coding plugin with `codex plugin add r-analytic-core@r-workflow-plugins` (after registering the marketplace), or use the plugin directory. Its skill can be invoked as `$r-analytic-coding-principles`; a natural-language alternative is “Use the research-first R coding style” followed by the task. Natural-language activation is not guaranteed.
 
 ### Claude Code
 
@@ -46,7 +49,7 @@ Plugin skills are namespaced, e.g. `/quarto-publishing:quarto-render-troubleshoo
 
 ### Antigravity CLI
 
-The four research-methods plugins include native Antigravity manifests. Install a local plugin directory extracted from its release tag with `agy plugin install <directory>`; see the [agent setup guide](docs/agent-setup.md#antigravity-cli). Shared skill instructions are not duplicated per host.
+Six plugins include native Antigravity manifests, covering data wrangling, applied analysis, psychometrics, simulation, meta-analysis and research outputs. Install a local plugin directory extracted from its release tag with `agy plugin install <directory>`; see the [agent setup guide](docs/agent-setup.md#antigravity-cli). Shared skill instructions are not duplicated per host.
 
 ### Gemini CLI
 

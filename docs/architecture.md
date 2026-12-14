@@ -19,20 +19,62 @@ These are **responsibility boundaries, not a mandatory inheritance or dependency
 - `r-applied-analysis`: applied analysis decisions and workflows; specialized measurement models belong to `r-psychometrics`.
 - `r-psychometrics`: measurement-oriented methods and diagnostics; reusable Monte Carlo infrastructure belongs to `r-simulation-methods`.
 - `r-simulation-methods`: generating conditions/replications and evaluating operating characteristics, including psychometric simulations when a simulation is the principal task.
+- `r-research-projects`: translate study questions into analysis plans and prepare reproducible handoffs. Engage for project-level work, leaving routine scripts interactive.
+- `r-research-outputs`: create statistical figures and tables for an explicit deliverable. Analysis skills own statistics and uncertainty, publishing owns document integration.
+- `r-meta-analysis`: synthesize study-level effects and address sampling dependence.
 - `r-package-development`: R package engineering and maintenance, not general data analysis.
 - `quarto-publishing`: Quarto authoring, reports, formats, projects, slides, rendering, and delivery. Its scientific presentation and pedagogical guidance can also be used directly with other authoring systems. The primary engine is detected from the actual project (R, Python, Julia, or prose-only), not assumed.
 - `quarto-bento`: an independently distributed companion for the Quarto-Bento application: project identity, CLI/API/Studio operations, retained visual state, reviewed synchronization and recovery. Generic Quarto skills remain optional companions, not duplicates.
 - `rmarkdown-workflows`: maintaining classic R Markdown projects and outputs; when converting them to Quarto, `quarto-publishing` owns the migration target.
 
-The domain map is provisional; see [global roadmap](roadmap.md). The catalogs list seven plugins with **independent tag-pinned versions**. `r-analytic-core` provides one core skill; `quarto-bento` provides one workflow skill with three operational references. Current versions and source refs belong in plugin manifests and marketplaces, not duplicated as release state throughout this document. Four research-methods plugins provide released first slices (ten skills total), with version-matched Codex, Claude and Antigravity adapters. `r-package-development` and `rmarkdown-workflows` remain unscaffolded candidates. Avoid creating further plugins before their boundaries and useful initial skills are reviewed.
+The domain map is provisional; see [global roadmap](roadmap.md). The catalogs list twelve plugins with **independent tag-pinned versions**. `r-analytic-core` provides one core skill; `quarto-bento` provides one workflow skill with three operational references. Current versions and source refs belong in plugin manifests and marketplaces, not duplicated as release state throughout this document. The [source map](roadmap.md) lists the skills and catalog versions. Avoid creating further plugins before their boundaries and useful initial skills are reviewed.
 
 ## Current Cross-Plugin Authoring Decisions
 
 These are **current conventions**, not a chronological decision log. Specific scientific methods and explicit project requirements override general style preferences.
 
-### Inputs for worked examples
+### What belongs in a skill
 
-Skill references guide the agent producing a deliverable. Organize them around its next decision. The intended recipient of the analysis, report or script determines how that deliverable should be written. Apply classroom conventions when the task calls for learner-facing material.
+Ask what an agent would do differently without the passage. Omit textbook definitions, field introductions and generic advice from both the main file and its references. In a reliability skill, for example, specify which responses enter the score, which cases enter the coefficient and what the result can support. Save introductory explanations for learner-facing deliverables.
+
+Put the decision needed for the ordinary case in the owning `SKILL.md`. Include a short verified call when it prevents a likely mistake or illustrates a preferred method. If the choice of method matters, state the preference beside the example. Before cutting that instruction, test whether the example alone leads to the same choice.
+
+If most uses would require the same reference, bring the shared step into the main file. Keep conditional variants, worked examples and troubleshooting behind links that name the observable reason to open them. Remove a separate reference if it has no distinct use left.
+
+Use practitioner feedback and field failures to identify gaps. Verify specialist guidance against primary sources and runnable examples where possible. Keep a passage when it resolves a consequential ambiguity, prevents a plausible mistake or encodes a project preference. If two passages serve the same decision, keep the clearest one at the point of use.
+
+### Editing a skill
+
+Read the skill and its linked material as a workflow. For each proposed change, name the decision the reader faces, the evidence available at that point and the mistake a different reading could cause. Use editorial judgment. A token budget, a similarity score or a list of repeated words cannot determine what to cut.
+
+- **Omit** a statement when the remaining instruction leads to the same action. Identify the wording that supports that inference and try a case where it might fail.
+- **Combine** passages that ask the same question under the same conditions. Keep distinct triggers visible. A model status check during verification and a diagnostic finding for the reader serve different purposes.
+- **Move** a prerequisite ahead of the choice it changes. Leave specialized variants with the evidence needed to apply them. Make the link say when to follow it.
+- **Keep or add** an exception when a plausible inference would change the result. For instance, a document that overrides one Quarto format may need to list the other intended formats too.
+
+Preserve the reading path. Use a table for alternatives, steps for dependencies and a short example when it can replace explanation. Check whether a reader can find a decision and its exception without unpacking a dense paragraph. Record disputed cuts and counterexamples in review notes outside the shipped skill.
+
+### Evaluating changes
+
+When testing whether a skill or passage changes behavior, compare matched tasks with and without it in fresh workspaces. Hold inputs, model, effort and tool access fixed. Record the exact source snapshot and whether agents chose from a full catalog or received selected skills. Include smaller models when relevant.
+
+Before tuning, separate development examples from unseen transfer cases. Freeze prompts, fixtures, expected outcomes and the scoring rules. Include tasks where the specialist guidance should stay inactive. Run all conditions on the same reserved cases after edits are frozen. Once a result informs an edit, move that case to development and reserve a fresh one. Repeat matched trials before generalizing.
+
+Verify numerical results, file selection and rendered artifacts independently. Use blind review for clarity and usefulness. File access and short follow-up interviews help investigate missed instructions but do not establish which passage caused an outcome. Keep raw trials outside distributed plugins.
+
+Give total line count no weight. For table work, prefer readable tidyverse steps even when they take more lines than base R. Trace one record to its denominator and change one rule on a copy. Check that the intended outputs change and unrelated results remain stable. Remove duplicated decisions and unused scaffolding while preserving informative intermediate objects.
+
+### Evaluating an editorial rewrite
+
+For a substantial rewrite, three independent drafts from a short task description can reveal what an agent volunteers without the skill. Use fresh sessions without web, project files or prior examples. Compare decisions, including the conditions attached to each one. A recurring instruction is a candidate for an omission test. When a decision is missing, a separate question can probe whether the agent recognizes it with a cue. Check actual behavior on a fresh task before deciding what to keep.
+
+Compare the current text and the rewrite with the same catalog. Hold references fixed unless moving content across files is the change under test. Add a skill-free control to test what the model already handles. Test the ordinary decision and a nearby case where the exception matters. Reject a cut that loses a consequential check. Verify whether an apparent saving simply moved work into extra searches, reference reads or retries.
+
+Measure each completed task from request to handoff. Report elapsed time, model responses, tool calls and provider token usage separately. Distinguish cached input from new input and avoid counting reasoning twice. Treat the size of the edited file as a separate measure. Record unavailable metrics as missing.
+
+Separate the one-time cost of writing and reviewing the change from the recurring cost of using it. Label estimates with the model, effort, rate source, tier and included work. Show task-level differences and include failed attempts in total spend per acceptable result. Report failures separately when no delivery passes. Check whether a single task, concurrency or cache reuse dominates the comparison. A clearer skill may be worth adopting even when it saves no tokens. Attribute a behavioral change to a particular edit only after testing that edit in isolation.
+
+### Inputs for worked examples
 
 For an existing analysis, identify the supplied data, design or fit. Describe the input assumptions that affect the result so the agent can check them against the project's objects and documentation. Preserve the project's data and scientific specification when adapting example code. For a standalone reproduction, give the agent an explicit local path from an empty session through data preparation to the target operation. A fragment can rely on a clearly identified prior step. When the example teaches ordinary file import, prefer a small linked file in the actual format. Use a short literal fixture when seeing the raw tokens in place helps explain a parsing exception.
 
@@ -43,6 +85,8 @@ Show data construction where the values or their generation explain the decision
 Review examples as code an agent may copy into a research script. Lead with the smallest verified native call, familiar operations, and named, readable steps. Keep settings that protect a required result, data distinction, or execution policy and explain their purpose at first use. Put a meaningful transformation after import when the ordinary reader preserves the needed values and the separate step reads more clearly.
 
 Identify the inputs and packages for reusable code. Put one-time inspection, equivalence checks, and troubleshooting in clearly labeled prose, a separate block, or the validation harness. Retain the diagnostic evidence behind a decision, finding or limitation. When its relevance depends on context, explain when to run it, what to inspect and what the result can change. A shorter example must still teach the checks needed to use the method responsibly. Give optional sensitivity analyses, reporting alternatives, and automated workflows their own entry point when they change what the reader is trying to do. Apply these conventions to R inside documentation and Quarto chunks while preserving options that are part of the demonstrated publishing behavior.
+
+The analysis skill owns the estimand, supported extraction or transformation, and any class-specific display, including what its axes and intervals mean. Route to `r-research-visualization` or `r-statistical-tables` by name for shared presentation decisions and to the publishing workflow for document placement. Verify the return class before proposing ggplot layers. Keep the route optional and avoid copying specialist examples into presentation skills.
 
 ### Research, teaching and publishing
 

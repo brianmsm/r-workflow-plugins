@@ -6,7 +6,7 @@ These instructions apply to agents contributing to this repository.
 - Prefer simple structures that match the content that exists today.
 - Do not create placeholder folders.
 - Do not create `references/`, `scripts`, or `assets` unless there is a real need.
-- Keep `SKILL.md` files concise and focused on reusable instructions.
+- Apply [the skill content criteria](docs/architecture.md#what-belongs-in-a-skill) when writing or reviewing skills and references. Use the [evaluation criteria](docs/architecture.md#evaluating-changes) for field comparisons.
 - Use only `name` and `description` in skill frontmatter unless another field is truly required.
 - Use official plugin and skill creator/validator tooling when available (for example, `$plugin-creator` and `$skill-creator` in Codex).
 - Avoid overdesigning the architecture before there is real plugin content to support it.

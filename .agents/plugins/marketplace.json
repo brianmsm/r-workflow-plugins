@@ -10,7 +10,7 @@
         "source": "git-subdir",
         "url": "https://github.com/brianmsm/r-workflow-plugins.git",
         "path": "./plugins/quarto-publishing",
-        "ref": "quarto-publishing-v0.2.7"
+        "ref": "quarto-publishing-v0.2.8"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -24,7 +24,7 @@
         "source": "git-subdir",
         "url": "https://github.com/brianmsm/r-workflow-plugins.git",
         "path": "./plugins/r-analytic-core",
-        "ref": "r-analytic-core-v0.1.5"
+        "ref": "r-analytic-core-v0.2.0"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -38,7 +38,7 @@
         "source": "git-subdir",
         "url": "https://github.com/brianmsm/r-workflow-plugins.git",
         "path": "./plugins/quarto-bento",
-        "ref": "quarto-bento-v0.2.2"
+        "ref": "quarto-bento-v0.2.3"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -52,7 +52,7 @@
         "source": "git-subdir",
         "url": "https://github.com/brianmsm/r-workflow-plugins.git",
         "path": "./plugins/r-data-wrangling",
-        "ref": "r-data-wrangling-v0.1.1"
+        "ref": "r-data-wrangling-v0.2.0"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -66,7 +66,7 @@
         "source": "git-subdir",
         "url": "https://github.com/brianmsm/r-workflow-plugins.git",
         "path": "./plugins/r-applied-analysis",
-        "ref": "r-applied-analysis-v0.1.4"
+        "ref": "r-applied-analysis-v0.2.0"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -80,7 +80,7 @@
         "source": "git-subdir",
         "url": "https://github.com/brianmsm/r-workflow-plugins.git",
         "path": "./plugins/r-psychometrics",
-        "ref": "r-psychometrics-v0.2.2"
+        "ref": "r-psychometrics-v0.3.0"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -94,7 +94,77 @@
         "source": "git-subdir",
         "url": "https://github.com/brianmsm/r-workflow-plugins.git",
         "path": "./plugins/r-simulation-methods",
-        "ref": "r-simulation-methods-v0.1.2"
+        "ref": "r-simulation-methods-v0.2.0"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "r-meta-analysis",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/brianmsm/r-workflow-plugins.git",
+        "path": "./plugins/r-meta-analysis",
+        "ref": "r-meta-analysis-v0.1.0"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "r-package-development",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/brianmsm/r-workflow-plugins.git",
+        "path": "./plugins/r-package-development",
+        "ref": "r-package-development-v0.1.0"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "r-research-outputs",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/brianmsm/r-workflow-plugins.git",
+        "path": "./plugins/r-research-outputs",
+        "ref": "r-research-outputs-v0.1.0"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "r-research-projects",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/brianmsm/r-workflow-plugins.git",
+        "path": "./plugins/r-research-projects",
+        "ref": "r-research-projects-v0.1.0"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "rmarkdown-workflows",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/brianmsm/r-workflow-plugins.git",
+        "path": "./plugins/rmarkdown-workflows",
+        "ref": "rmarkdown-workflows-v0.1.0"
       },
       "policy": {
         "installation": "AVAILABLE",
