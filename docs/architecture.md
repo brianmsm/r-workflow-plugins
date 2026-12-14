@@ -19,7 +19,7 @@ These are **responsibility boundaries, not a mandatory inheritance or dependency
 - `r-applied-analysis`: applied analysis decisions and workflows; specialized measurement models belong to `r-psychometrics`.
 - `r-psychometrics`: measurement-oriented methods and diagnostics; reusable Monte Carlo infrastructure belongs to `r-simulation-methods`.
 - `r-simulation-methods`: generating conditions/replications and evaluating operating characteristics, including psychometric simulations when a simulation is the principal task.
-- `r-research-projects`: translate study questions into analysis plans and prepare reproducible handoffs. Engage for project-level work, leaving routine scripts interactive.
+- `r-research-projects`: offer optional research setup, translate study questions into analysis plans and prepare reproducible handoffs. Engage for project-level work, leaving routine scripts interactive.
 - `r-research-outputs`: create statistical figures and tables for an explicit deliverable. Analysis skills own statistics and uncertainty, publishing owns document integration.
 - `r-meta-analysis`: synthesize study-level effects and address sampling dependence.
 - `r-package-development`: R package engineering and maintenance, not general data analysis.
@@ -32,6 +32,12 @@ The domain map is provisional; see [global roadmap](roadmap.md). The catalogs li
 ## Current Cross-Plugin Authoring Decisions
 
 These are **current conventions**, not a chronological decision log. Specific scientific methods and explicit project requirements override general style preferences.
+
+### Project decisions and examples
+
+An explicit kickoff can establish a [study brief and scoped preferences](../plugins/r-research-projects/skills/r-research-init/references/project-files.md). Ordinary analytical tasks can use those decisions without invoking setup. Project files are optional and cannot authorize external actions. Keep stable, non-obvious constraints for agents in their instruction file, with a pointer to the study decisions. Preserve the protocol as the scientific source of truth.
+
+Use the explicit request within its scope, then required project style. Preserve an existing file's idiom for local edits. For new work follow preferred style, then established conventions, then readable tidyverse steps. Keep the table dialect, execution engine, storage format and visibility of code in a reply independent. Adapt examples at the data boundary. Verify row identity, missingness, grouping and the fitted sample before interpreting differences. Keep one canonical method example and put engine-specific exceptions in data preparation guidance.
 
 ### What belongs in a skill
 
@@ -62,7 +68,7 @@ Before tuning, separate development examples from unseen transfer cases. Freeze 
 
 Verify numerical results, file selection and rendered artifacts independently. Use blind review for clarity and usefulness. File access and short follow-up interviews help investigate missed instructions but do not establish which passage caused an outcome. Keep raw trials outside distributed plugins.
 
-Give total line count no weight. For table work, prefer readable tidyverse steps even when they take more lines than base R. Trace one record to its denominator and change one rule on a copy. Check that the intended outputs change and unrelated results remain stable. Remove duplicated decisions and unused scaffolding while preserving informative intermediate objects.
+Give total line count no weight. Assess readability in the requested idiom, including when a tidyverse pipeline takes more lines than base R. Trace one record to its denominator and change one rule on a copy. Check that the intended outputs change and unrelated results remain stable. Remove duplicated decisions and unused scaffolding while preserving informative intermediate objects.
 
 ### Evaluating an editorial rewrite
 
@@ -116,13 +122,11 @@ Plugin-specific architecture documents describe an **intended mature scope**; pl
 
 ## Distribution and Release Boundaries
 
-- Codex public marketplace: `.agents/plugins/marketplace.json`.
-- Claude Code public marketplace: `.claude-plugin/marketplace.json`.
-- Plugin-specific manifests: `.codex-plugin/plugin.json`, `.claude-plugin/plugin.json` and `.antigravity-plugin/plugin.json` where supported. Antigravity CLI can install a local directory extracted from a plugin-specific tag.
-- Published plugin entries currently use Git subdirectory sources pinned to plugin-specific release tags (`<plugin-name>-v<semver>`).
-- Working on `main` or updating a plugin's `Unreleased` changelog does **not** change what a tag-pinned install receives.
-- Local development may use a temporary local-path marketplace; it must not replace the released catalog unintentionally.
-- Gemini CLI can consume individual compatible skills; a native Gemini extension requires a dedicated `gemini-extension.json` adapter that is not yet included.
+- Codex uses `.agents/plugins/marketplace.json`. Claude Code, Oh My Pi, GitHub Copilot CLI and Grok Build can use `.claude-plugin/marketplace.json`. Both catalogs pin each plugin to its own release tag.
+- Each plugin includes Codex and Claude Code manifests. Antigravity CLI installs tagged GitHub subdirectories and uses a native `.antigravity-plugin/plugin.json` where present. It can convert the remaining Claude Code packages at installation.
+- Pi reads `plugins/*/skills` through the root `package.json`. OpenCode also reads skill directories directly. A local checkout follows its own revision, including local edits.
+- The [OpenCode HTTP catalog](release-process.md#opencode-skills-catalog) exports skill folders and their licenses from the tags agreed by both marketplaces. Its global skill IDs must be unique across plugins.
+- Keep temporary development catalogs separate from public pins. Work on `main` and entries under `Unreleased` do not update a tag-pinned installation.
 
 See [release process](release-process.md) and [agent setup](agent-setup.md) for operational details.
 

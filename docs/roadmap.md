@@ -4,7 +4,7 @@ This is the **global plugin map and development horizon**, not a release schedul
 
 ## Source map
 
-The twelve plugins contain 32 skills. See each linked README for scope and the changelog for changes by release.
+The twelve plugins contain 33 skills in source. The catalog versions below contain 32. Project setup is pending release. See each linked README for scope and the changelog for changes by release.
 
 | Plugin | Scope | Skills | Catalog version |
 | --- | --- | ---: | --- |
@@ -13,7 +13,7 @@ The twelve plugins contain 32 skills. See each linked README for scope and the c
 | [`r-applied-analysis`](../plugins/r-applied-analysis/) | Descriptives, categorical and continuous regression, survey, missing data and mixed models | 5 | 0.2.0 |
 | [`r-psychometrics`](../plugins/r-psychometrics/) | Items, reliability, EFA, CFA/SEM, group invariance and unidimensional IRT | 5 | 0.3.0 |
 | [`r-simulation-methods`](../plugins/r-simulation-methods/) | Synthetic data, power, precision, study design and Monte Carlo execution | 4 | 0.2.0 |
-| [`r-research-projects`](../plugins/r-research-projects/) | Analysis planning and reproducible project handoff | 2 | 0.1.0 |
+| [`r-research-projects`](../plugins/r-research-projects/) | Optional setup, analysis planning and reproducible project handoff | 3 | 0.1.0 |
 | [`r-research-outputs`](../plugins/r-research-outputs/) | Statistical figures and tables for requested deliverables | 2 | 0.1.0 |
 | [`r-meta-analysis`](../plugins/r-meta-analysis/) | Independent and nested study effects | 1 | 0.1.0 |
 | [`r-package-development`](../plugins/r-package-development/) | Package engineering, checks and release preparation | 1 | 0.1.0 |

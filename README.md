@@ -6,16 +6,16 @@ The repository is **plugin-oriented, not a package of R functions or an agent fr
 
 ## Plugin Map
 
-The Codex and Claude Code marketplaces pin each plugin to its own release tag. The [source map](docs/roadmap.md) describes the boundaries between all 32 skills.
+The [source map](docs/roadmap.md) covers 33 skills in this checkout. The Codex and Claude Code marketplaces pin each plugin to its own release tag. The published versions include 32 skills.
 
-| Plugin | Scope | Skills | Published |
+| Plugin | Scope | Skills in source | Published |
 | --- | --- | ---: | --- |
 | [`r-analytic-core`](plugins/r-analytic-core/) | Interactive research and teaching code, review and verification | 1 | v0.2.0 |
 | [`r-data-wrangling`](plugins/r-data-wrangling/) | Import, types, audit, transformations and integration | 3 | v0.2.0 |
 | [`r-applied-analysis`](plugins/r-applied-analysis/) | Descriptives, categorical and continuous regression, survey, missing data and mixed models | 5 | v0.2.0 |
 | [`r-psychometrics`](plugins/r-psychometrics/) | Items, reliability, EFA, CFA/SEM, group invariance and unidimensional IRT | 5 | v0.3.0 |
 | [`r-simulation-methods`](plugins/r-simulation-methods/) | Synthetic data, power, precision, study design and Monte Carlo execution | 4 | v0.2.0 |
-| [`r-research-projects`](plugins/r-research-projects/) | Analysis planning and reproducible project handoff | 2 | v0.1.0 |
+| [`r-research-projects`](plugins/r-research-projects/) | Optional project setup, analysis planning and reproducible handoff | 3 | v0.1.0 |
 | [`r-research-outputs`](plugins/r-research-outputs/) | Statistical figures and tables for requested deliverables | 2 | v0.1.0 |
 | [`r-meta-analysis`](plugins/r-meta-analysis/) | Independent and nested study effects | 1 | v0.1.0 |
 | [`r-package-development`](plugins/r-package-development/) | Package engineering, checks and release preparation | 1 | v0.1.0 |
@@ -25,42 +25,54 @@ The Codex and Claude Code marketplaces pin each plugin to its own release tag. T
 
 See the [architecture](docs/architecture.md) for boundaries, and the [Research Methods EPIC integration evidence](docs/research-methods-integration-evidence.md) for the historical candidate review. The [release evidence](docs/research-methods-release-evidence.md) records native-host findings, corrections and the bounded support of the first releases.
 
+## Starting a study
+
+In the development checkout, ask “Help me start an R research project” or invoke [`r-research-init`](plugins/r-research-projects/skills/r-research-init/SKILL.md) where supported. Choose guided work, efficient code, results only or custom settings. The agent can save a readable study brief and remember project or personal preferences. You can also go straight to an analysis. The setup skill is pending release.
+
 ## Installation
 
-### Codex
+Choose your host below. The examples install `r-psychometrics`. For another plugin, use its name and published version from the [plugin map](#plugin-map). See [Agent setup](docs/agent-setup.md) for updates, verification and additional installation options.
 
-Register the public marketplace:
+### Codex and Claude Code
 
-```bash
+Register the marketplace once with your CLI, then install the plugins you want.
+
+```sh
+# Codex
 codex plugin marketplace add brianmsm/r-workflow-plugins
+codex plugin add r-psychometrics@r-workflow-plugins
 ```
 
-The twelve tagged plugins in the map are available from the catalog. Install the R coding plugin with `codex plugin add r-analytic-core@r-workflow-plugins` (after registering the marketplace), or use the plugin directory. Its skill can be invoked as `$r-analytic-coding-principles`; a natural-language alternative is “Use the research-first R coding style” followed by the task. Natural-language activation is not guaranteed.
-
-### Claude Code
-
-```bash
+```sh
+# Claude Code
 claude plugin marketplace add brianmsm/r-workflow-plugins
-claude plugin install quarto-publishing@r-workflow-plugins
-claude plugin install r-analytic-core@r-workflow-plugins
+claude plugin install r-psychometrics@r-workflow-plugins
 ```
-
-Plugin skills are namespaced, e.g. `/quarto-publishing:quarto-render-troubleshooting` or `/r-analytic-core:r-analytic-coding-principles`.
 
 ### Antigravity CLI
 
-Six plugins include native Antigravity manifests, covering data wrangling, applied analysis, psychometrics, simulation, meta-analysis and research outputs. Install a local plugin directory extracted from its release tag with `agy plugin install <directory>`; see the [agent setup guide](docs/agent-setup.md#antigravity-cli). Shared skill instructions are not duplicated per host.
+For Google agents, use Antigravity CLI. Install any of the twelve plugins directly from its tagged GitHub directory.
 
-### Gemini CLI
+```sh
+agy plugin install https://github.com/brianmsm/r-workflow-plugins/tree/r-psychometrics-v0.3.0/plugins/r-psychometrics
+agy plugin list --json
+```
 
-The plugin is **not** yet packaged as a native Gemini extension. Gemini CLI can use individual skills through its skill installation or linking workflow; see the [agent setup guide](docs/agent-setup.md) for the distinction and example commands.
+See [Antigravity setup](docs/agent-setup.md#antigravity-cli) for the other plugin URLs and how the CLI handles native and converted plugins.
+
+### Other supported workflows
+
+- [Oh My Pi, GitHub Copilot CLI and Grok Build](docs/agent-setup.md#oh-my-pi-github-copilot-cli-and-grok-build) can install individual releases through the same marketplace as Claude Code.
+- [Pi](docs/agent-setup.md#pi) loads a single plugin or all skills from a local checkout.
+- [OpenCode](docs/agent-setup.md#opencode) discovers skills from a directory or a generated HTTP catalog.
 
 ## Repository Layout
 
 - `plugins/<plugin-name>/`: self-contained, independently versioned plugins.
 - `plugins/<plugin-name>/skills/<skill-name>/SKILL.md`: focused agent instructions, with optional `references/`, `scripts/`, `assets/`, and agent metadata.
 - `.agents/plugins/marketplace.json`: Codex public catalog.
-- `.claude-plugin/marketplace.json`: Claude Code public catalog.
+- `.claude-plugin/marketplace.json`: shared marketplace for Claude Code, Oh My Pi, Copilot CLI and Grok Build.
+- `package.json`: Pi skill discovery for a full checkout.
 - `docs/`: repository-wide [architecture](docs/architecture.md), [roadmap](docs/roadmap.md), [naming conventions](docs/naming-conventions.md), [release policy](docs/release-process.md), and [agent setup](docs/agent-setup.md).
 - `AGENTS.md`: instructions for agents contributing to this repository.
 
