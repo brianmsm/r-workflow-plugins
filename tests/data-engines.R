@@ -135,8 +135,12 @@ check_disk <- function() {
     }
   }
   check_summary(rows, c(4, 3), 10 / 3)
+  mixed_missing <- rows
+  mixed_missing$score[1] <- NaN
+  check_summary(mixed_missing, c(4, 2), 3)
   check_summary(transform(rows, score = NA_real_), c(4, 0), NA_real_)
+  check_summary(transform(rows, score = NaN), c(4, 0), NA_real_)
   check_summary(transform(rows, eligible = FALSE), c(0, 0), NA_real_)
-  message("One-row Arrow and DuckDB results passed, including empty and all missing")
+  message("One-row Arrow and DuckDB results passed, including empty, null and NaN scores")
 }
 check_disk()

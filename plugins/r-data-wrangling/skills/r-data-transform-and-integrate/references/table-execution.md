@@ -41,7 +41,9 @@ Here `x[i]` keeps the visits in `i`. Missing keys can match in data.table and [l
 
 ### Return a bounded result
 
-Suppose `path` names a local Parquet file with logical `eligible` and numeric `score`. Retain confirmed eligibility and count observed scores. Each alternative returns one row to R regardless of input length. The engine may still scan the whole file.
+Suppose `path` names a local Parquet file with logical `eligible` and numeric `score`. Retain confirmed eligibility and count observed scores. This rule treats both Parquet nulls and floating-point `NaN` scores as missing. Each alternative returns one row to R although the engine may scan the whole file.
+
+In Arrow, turn all missing scores into nulls before averaging. Arrow's `is.na()` recognizes `NaN`, and its mean skips nulls.
 
 ```r
 library(dplyr)
@@ -49,6 +51,7 @@ library(dplyr)
 visits <- arrow::open_dataset(path, format = "parquet")
 summary_query <- visits |>
   filter(eligible) |>
+  mutate(score = if_else(is.na(score), NA_real_, score)) |>
   summarise(
     records = n(),
     observed = sum(!is.na(score)),
@@ -59,12 +62,14 @@ result <- summary_query |>
   collect()
 ```
 
-For [DuckDB](https://duckdb.org/docs/current/guides/file_formats/query_parquet), use an authorized connection `con` (for example `DBI::dbConnect(duckdb::duckdb())` for a new local connection). Close connections you open with `DBI::dbDisconnect(con)` after use. Bind the path as a value.
+For [DuckDB](https://duckdb.org/docs/current/guides/file_formats/query_parquet), use an authorized connection `con` (for example `DBI::dbConnect(duckdb::duckdb())` for a new local connection). Close connections you open with `DBI::dbDisconnect(con)` after use. Bind the path as a value. Filter `NaN` out of the score aggregates and keep those rows in the eligible count.
 
 ```r
 result <- DBI::dbGetQuery(
   con,
-  "SELECT COUNT(*) AS records, COUNT(score) AS observed, AVG(score) AS average
+  "SELECT COUNT(*) AS records,
+          COUNT(score) FILTER (WHERE NOT isnan(score)) AS observed,
+          AVG(score) FILTER (WHERE NOT isnan(score)) AS average
    FROM read_parquet(?) WHERE eligible",
   params = list(path)
 )
