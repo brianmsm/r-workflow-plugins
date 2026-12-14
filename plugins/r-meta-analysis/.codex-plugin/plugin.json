@@ -1,0 +1,30 @@
+{
+  "name": "r-meta-analysis",
+  "version": "0.1.0",
+  "description": "Quantitative synthesis of independent and clustered study effects with metafor in R.",
+  "author": {
+    "name": "Brian Norman Peña-Calero"
+  },
+  "repository": "https://github.com/brianmsm/r-workflow-plugins",
+  "license": "MIT",
+  "keywords": [
+    "r",
+    "meta-analysis",
+    "metafor"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "R Meta-analysis",
+    "shortDescription": "Synthesize study effects with metafor.",
+    "longDescription": "Quantitative synthesis of independent and clustered study effects with metafor in R.",
+    "developerName": "Brian Norman Peña-Calero",
+    "category": "Productivity",
+    "capabilities": [
+      "R",
+      "Meta-analysis"
+    ],
+    "defaultPrompt": [
+      "Estimate the average effect and a prediction interval for a new setting."
+    ]
+  }
+}
