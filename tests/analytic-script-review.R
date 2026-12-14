@@ -200,7 +200,8 @@ check_settings(
   c("--style=neutral", path),
   advisory = c(
     "require ignores local table-style",
-    "overrides project table-style tidyverse"
+    "overrides project table-style tidyverse (required)",
+    "Verify an explicit user exception"
   )
 )
 settings("style-policy: prefer", "table-style: tidyverse", file = local)
@@ -217,7 +218,7 @@ check_settings()
 check_settings(
   c("--style=tidyverse", path),
   table = TRUE,
-  advisory = "overrides project table-style base"
+  advisory = "overrides project table-style base (required)"
 )
 unlink(shared)
 settings("table-style: base", file = local)
@@ -336,6 +337,8 @@ marker_files <- file.path(scripts, c("project.Rproj", "_quarto.yml"))
 for (boundary in marker_files) {
   writeLines("", boundary)
   check_settings(table = TRUE)
+  # A manuscript can be a Quarto project inside a larger study.
+  check_settings(c(paste0("--project=", project), path))
   unlink(boundary)
 }
 git_marker <- file.path(scripts, ".git")

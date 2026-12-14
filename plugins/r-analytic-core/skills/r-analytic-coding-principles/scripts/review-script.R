@@ -398,10 +398,8 @@ resolve_style <- function(directory, explicit) {
     shared[names(local)] <- local
   }
   declared <- unname(shared["table-style"])
-  if (
-    identical(unname(shared["style-policy"]), "require") &&
-      (is.na(declared) || declared == "neutral")
-  ) {
+  required <- identical(unname(shared["style-policy"]), "require")
+  if (required && (is.na(declared) || declared == "neutral")) {
     stop(
       directory,
       ": style-policy require needs a specific table-style",
@@ -420,7 +418,11 @@ resolve_style <- function(directory, explicit) {
         explicit,
         " overrides project table-style ",
         declared,
-        " for this review"
+        if (required) {
+          " (required). Verify an explicit user exception."
+        } else {
+          " for this review"
+        }
       )
     }
     return(explicit)
