@@ -1,0 +1,4 @@
+interface:
+  display_name: "R Statistical Tables"
+  short_description: "Report estimates, denominators and missingness in R"
+  default_prompt: "Use $r-statistical-tables to create a table of valid percentages and missing counts."

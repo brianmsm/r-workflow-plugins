@@ -1,0 +1,4 @@
+interface:
+  display_name: "R Research Visualization"
+  short_description: "Plot observations, paired changes and uncertainty in R"
+  default_prompt: "Use $r-research-visualization to plot these estimates with their supplied intervals."

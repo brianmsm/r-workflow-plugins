@@ -1,0 +1,20 @@
+{
+  "name": "r-research-outputs",
+  "version": "0.1.0",
+  "description": "Create and review editable research figures and statistical tables in R from observations or existing estimates.",
+  "author": {
+    "name": "Brian Norman Peña-Calero"
+  },
+  "repository": "https://github.com/brianmsm/r-workflow-plugins",
+  "license": "MIT",
+  "keywords": [
+    "r",
+    "research",
+    "visualization",
+    "ggplot2",
+    "statistical-tables",
+    "flextable"
+  ],
+  "skills": "./skills/",
+  "homepage": "https://github.com/brianmsm/r-workflow-plugins/tree/main/plugins/r-research-outputs"
+}

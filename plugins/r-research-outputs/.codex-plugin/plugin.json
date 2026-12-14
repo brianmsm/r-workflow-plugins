@@ -1,0 +1,36 @@
+{
+  "name": "r-research-outputs",
+  "version": "0.1.0",
+  "description": "Create and review editable research figures and statistical tables in R from observations or existing estimates.",
+  "author": {
+    "name": "Brian Norman Peña-Calero"
+  },
+  "repository": "https://github.com/brianmsm/r-workflow-plugins",
+  "license": "MIT",
+  "keywords": [
+    "r",
+    "research",
+    "visualization",
+    "ggplot2",
+    "statistical-tables",
+    "flextable"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "R Research Outputs",
+    "shortDescription": "Design research figures and statistical tables in R.",
+    "longDescription": "Show observations, paired changes and supplied uncertainty intervals in editable plots. Build statistical tables with explicit denominators, missingness and precision for the intended medium.",
+    "developerName": "Brian Norman Peña-Calero",
+    "category": "Productivity",
+    "capabilities": [
+      "R",
+      "Data Visualization",
+      "Statistical Tables"
+    ],
+    "defaultPrompt": [
+      "Plot these paired measurements in R and show which visits are missing.",
+      "Create an editable Word table of response percentages with counts and denominators.",
+      "Compare this figure and table with the supplied estimates and confidence limits."
+    ]
+  }
+}
