@@ -39,7 +39,7 @@ Try the ordinary call on the supplied inputs first. Keep required inputs and opt
 
 **Use documented interfaces throughout, including verification.** Check class methods and specialist helpers before rebuilding a quantity or display. Once a result matches the target, use it directly. Never recalculate it for reassurance. Reserve independent arithmetic for an explicit audit, teaching, a different estimand or a concrete discrepancy. Select named terms, groups or documented components. If access is unclear, [check the public interface](references/verification-and-guardrails.md#read-results-through-the-public-interface). Never rely on private slots, undocumented attributes or fields, package internals or parsed console output.
 
-**Choose the table idiom before writing.** Follow an explicit task request within its scope, including a request for strict consistency. Then follow required project style. Preserve the idiom of existing code in scoped edits. For new work, use the project's preferred style, then established conventions, then tidyverse. Read optional [project settings](references/research-first-coding-style.md#choose-the-table-idiom) when present. Keep semantics, analytical calls, and required API types intact in every style.
+**Default to tidyverse throughout new table work.** A base `data.frame` input alone does not choose the output style. Follow explicit task requests first, then required [project settings](references/research-first-coding-style.md#choose-the-table-idiom). Preserve the idiom of edited code. For new work, project preferences and then established conventions override the default. Keep semantics, analytical calls and required API types intact.
 
 When using tidyverse for table work:
 
