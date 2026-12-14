@@ -5,8 +5,15 @@
 Use the active study root. Read both files if present. A shared `RESEARCH.md` holds agreed study decisions and team defaults. `RESEARCH.local.md` holds only personal differences or a wholly local brief. A session exception changes neither. An existing protocol stays authoritative. Link to it instead of copying it. If a candidate filename already serves another purpose, ask before integrating it.
 
 - **Shared.** Use project files suitable for version control. Check tracked and ignored state. Report unexpected exclusions. Saving does not stage, commit, push or change repository settings.
-- **Local only.** Leave shared files including `AGENTS.md` untouched. In Git first check `git ls-files -- RESEARCH.local.md` and `git check-ignore -v -- RESEARCH.local.md` from the study root. If tracked, stop before writing personal information. If unprotected, offer a repository-relative anchored rule in the local exclude file resolved by `git rev-parse --git-path info/exclude`. Get approval for that edit and verify exclusion before writing. Without approval, keep a preview. [Ignoring a file](https://git-scm.com/docs/gitignore) does not untrack it or prevent disclosure outside Git. Without Git, warn that copying the folder or adding Git later can share local files.
+- **Local only.** Leave shared files including `AGENTS.md` untouched. Check the personal destination below. Without Git, warn that copying the folder or adding Git later can share local files.
 - **No save.** Give the decisions in chat. Do not initialize tools, create files or edit ignore rules.
+
+### Before saving personal preferences
+
+1. Use a new file or a regular file owned by the study. Stop on a symlink, including a broken link or one inside the study, a hard-linked file or an uncertain destination.
+2. In Git, run `git ls-files -- RESEARCH.local.md` from the study root. Require success and empty output. A tracked or staged file stays shared even if an ignore rule matches.
+3. Require exit **0** from `git check-ignore -q -- RESEARCH.local.md`. Use `-v` only to diagnose rules. It can report success for a negated pattern that leaves the file visible.
+4. If unprotected, offer an anchored rule relative to the repository root in the exclude file resolved by `git rev-parse --git-path info/exclude`. Get approval before changing that file. Repeat both checks before writing. If protection cannot be verified, keep a preview and explain why. [Git exclusions](https://git-scm.com/docs/gitignore) do not protect other ways of sharing the folder.
 
 ## Write for a person and for the next agent
 

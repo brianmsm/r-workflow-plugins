@@ -259,21 +259,42 @@ review <- function(path, style = "tidyverse") {
   issues
 }
 
+has_git_marker <- function(directory) {
+  marker <- file.path(directory, ".git")
+  if (!file_test("-f", marker)) {
+    return(file_test("-f", file.path(marker, "HEAD")))
+  }
+  pointer <- readLines(marker, n = 1L, warn = FALSE)
+  any(grepl("^gitdir: .+", pointer))
+}
+
 find_project <- function(path) {
   directory <- dirname(normalizePath(path, mustWork = TRUE))
-  markers <- c("RESEARCH.md", "RESEARCH.local.md", ".git", "_quarto.yml")
+  markers <- c("RESEARCH.md", "_quarto.yml")
+  personal_root <- NULL
   repeat {
-    parent <- dirname(directory)
+    r_projects <- list.files(
+      directory,
+      pattern = "[.]Rproj$",
+      all.files = TRUE,
+      full.names = TRUE
+    )
     if (
-      any(file.exists(file.path(directory, markers))) ||
-        length(list.files(
-          directory,
-          pattern = "[.]Rproj$",
-          all.files = TRUE
-        )) ||
-        parent == directory
+      any(file_test("-f", file.path(directory, markers))) ||
+        any(file_test("-f", r_projects)) ||
+        has_git_marker(directory)
     ) {
       return(directory)
+    }
+    if (
+      is.null(personal_root) &&
+        file_test("-f", file.path(directory, "RESEARCH.local.md"))
+    ) {
+      personal_root <- directory
+    }
+    parent <- dirname(directory)
+    if (parent == directory) {
+      return(if (is.null(personal_root)) directory else personal_root)
     }
     directory <- parent
   }
@@ -291,6 +312,7 @@ read_research_settings <- function(path) {
   settings <- character()
   found <- FALSE
   in_settings <- FALSE
+  in_comment <- FALSE
   other_fence <- ""
   fail <- function(line, detail) {
     stop(path, ":", line, ": ", detail, call. = FALSE)
@@ -319,6 +341,12 @@ read_research_settings <- function(path) {
         }
         settings[[key]] <- value
       }
+      next
+    }
+
+    if (in_comment || (!nzchar(other_fence) && grepl("^ {0,3}<!--", line))) {
+      comment <- if (in_comment) line else sub("^ {0,3}<!--", "", line)
+      in_comment <- !grepl("-->", comment, fixed = TRUE)
       next
     }
 

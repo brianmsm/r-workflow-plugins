@@ -244,6 +244,24 @@ writeLines(
   shared
 )
 check_settings(table = TRUE)
+writeLines(
+  c(
+    "<!-- Previous settings",
+    "```research-settings-v1",
+    "table-style: base",
+    "```",
+    "-->",
+    "<!-- A single-line comment -->",
+    "```markdown",
+    "<!-- Literal marker in a code example",
+    "```",
+    "```research-settings-v1",
+    "table-style: tidyverse",
+    "```"
+  ),
+  shared
+)
+check_settings(table = TRUE)
 for (opening in c(
   "```research-settings-v2",
   "```research-settings-v1 ",
@@ -314,12 +332,38 @@ check_settings(
 )
 
 settings("table-style: base")
-marker_files <- file.path(scripts, c(".git", "project.Rproj", "_quarto.yml"))
+marker_files <- file.path(scripts, c("project.Rproj", "_quarto.yml"))
 for (boundary in marker_files) {
   writeLines("", boundary)
   check_settings(table = TRUE)
   unlink(boundary)
 }
+git_marker <- file.path(scripts, ".git")
+writeLines("", git_marker)
+check_settings()
+unlink(git_marker)
+dir.create(git_marker)
+check_settings()
+writeLines("ref: refs/heads/main", file.path(git_marker, "HEAD"))
+check_settings(table = TRUE)
+unlink(git_marker, recursive = TRUE)
+writeLines("gitdir: ../.git/worktrees/study", git_marker)
+check_settings(table = TRUE)
+unlink(git_marker)
+settings("table-style: tidyverse", "style-policy: require")
+nested_local <- file.path(scripts, "RESEARCH.local.md")
+settings(
+  "table-style: base",
+  "guidance: concise",
+  "code: hide",
+  file = nested_local
+)
+check_settings(table = TRUE)
+check_settings(c(paste0("--project=", scripts), path))
+unlink(shared)
+check_settings()
+settings("table-style: base")
+unlink(nested_local)
 writeLines("# A nested project", file.path(scripts, "RESEARCH.md"))
 check_settings(table = TRUE)
 check_settings(c(paste0("--project=", project), path))
