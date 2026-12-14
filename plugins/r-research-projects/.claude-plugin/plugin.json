@@ -1,0 +1,19 @@
+{
+  "name": "r-research-projects",
+  "version": "0.1.0",
+  "description": "Plan research analyses from study questions and hand off reproducible R projects.",
+  "author": {
+    "name": "Brian Norman Peña-Calero"
+  },
+  "repository": "https://github.com/brianmsm/r-workflow-plugins",
+  "license": "MIT",
+  "keywords": [
+    "r",
+    "research",
+    "analysis-planning",
+    "reproducibility",
+    "renv"
+  ],
+  "skills": "./skills/",
+  "homepage": "https://github.com/brianmsm/r-workflow-plugins/tree/main/plugins/r-research-projects"
+}

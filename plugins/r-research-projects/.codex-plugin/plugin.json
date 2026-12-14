@@ -1,0 +1,34 @@
+{
+  "name": "r-research-projects",
+  "version": "0.1.0",
+  "description": "Plan research analyses from study questions and hand off reproducible R projects.",
+  "author": {
+    "name": "Brian Norman Peña-Calero"
+  },
+  "repository": "https://github.com/brianmsm/r-workflow-plugins",
+  "license": "MIT",
+  "keywords": [
+    "r",
+    "research",
+    "analysis-planning",
+    "reproducibility",
+    "renv"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "R Research Projects",
+    "shortDescription": "Plan and hand off R research.",
+    "longDescription": "Turn research questions into defensible analysis plans and help collaborators rerun interactive R projects from documented inputs and environments.",
+    "developerName": "Brian Norman Peña-Calero",
+    "category": "Productivity",
+    "capabilities": [
+      "R",
+      "Analysis Planning",
+      "Reproducibility"
+    ],
+    "defaultPrompt": [
+      "Turn my research questions and study design into an analysis plan.",
+      "Check whether a collaborator can rerun this R project from a fresh session."
+    ]
+  }
+}

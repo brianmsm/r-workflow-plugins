@@ -1,0 +1,11 @@
+# Changelog
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-14
+
+### Added
+
+- Add `r-analysis-planning` for question-driven targets, design feasibility, and planned and exploratory decisions.
+- Add `r-research-project-handoff` for interactive reruns, project dependencies, and `renv` adoption or restoration when appropriate.
+- Add synthetic and package-data examples with separate R verification.
