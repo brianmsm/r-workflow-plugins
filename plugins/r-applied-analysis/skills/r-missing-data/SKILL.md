@@ -17,6 +17,6 @@ description: "Use to investigate missingness, choose a defensible incomplete-dat
 - [Imputation specification](references/imputation-specification.md) for an explicit `mice()` setup with synthetic data, compatibility, diagnostics and protection of structural missing values.
 - For completed `lm()` or `glm()` fits, use [ordinary regression pooling](references/pooling-and-reporting.md#ordinary-regressions). Check the [complete-data degrees of freedom and link-scale uncertainty](references/pooling-and-reporting.md#variance-and-degrees-of-freedom).
 
-For communication, compare the pooled estimate and interval across named sensitivity scenarios in `r-research-visualization` or show exact estimates, sample sizes and assumptions with `r-statistical-tables` if available. Keep chain traces for assessing the imputation process.
+For communication, compare the pooled estimate and interval across named sensitivity scenarios in `r-research-visualization` or show exact estimates, sample sizes and assumptions with `r-statistical-tables` if available. State which assumptions change the substantive conclusion. Retain the pooled limits for each scenario. The spread across scenarios measures sensitivity to assumptions. Keep chain traces for assessing the imputation process.
 
 Route technical likelihood settings to the capability that owns the model. Survey, multilevel and latent-variable MI, ordinal SEM, joint tests, pooled fit statistics and nonlinear averages require separately supported procedures.

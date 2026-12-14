@@ -522,10 +522,33 @@ check_true("multinomial category probabilities recover observed application prop
 
 # Check plot data construction; this is not rendered appearance/host validation.
 plots <- Filter(function(result) inherits(result, "ggplot"), documented_outputs)
-check_equal("all documented figures return plot objects", length(plots), 6)
+check_equal("all documented figures return plot objects", length(plots), 7)
 for (plot in plots) {
   check_true("ggplot layers build", is.data.frame(ggplot2::layer_data(plot)))
 }
+# Rebuild the adjusted contrasts from the model matrix, including covariance.
+mix_weights <- prop.table(table(model.frame(cohort_fit)$cohort))
+check_equal("cohort shares in fitted rows", as.numeric(mix_weights), c(.75, .25))
+cohort_L <- rbind(c(0, 0, 1, 0, 0), c(0, 0, 1, 0, 1), c(0, 0, 1, 0, .25))
+cohort_effect <- drop(cohort_L %*% coef(cohort_fit))
+cohort_se <- sqrt(diag(cohort_L %*% vcov(cohort_fit) %*% t(cohort_L)))
+cohort_margin <- qt(.975, df.residual(cohort_fit)) * cohort_se
+check_equal("adjusted means in the observed mix", confint(observed_mix)$emmean, c(50.75, 54.75))
+check_equal("equal cohort contrast", documented_output(
+  confint(contrast(balanced, "trt.vs.ctrl", ref = "Control"))
+)$estimate, 6)
+check_equal("conditional and analyzed mix contrasts", cohort_effect, c(2, 10, 4))
+cohort_plots <- Filter(function(plot) identical(plot$data, cohort_display), plots)
+stopifnot(length(cohort_plots) == 1L)
+marks <- ggplot2::layer_data(cohort_plots[[1]], i = 2)
+check_true("cohort labels stay with the plotted contrasts",
+           identical(as.character(cohort_display$cohort),
+                     c("Early", "Late", "Analyzed mix (75% Early)")) &&
+             all(cohort_display$contrast == "Program - Control") &&
+             identical(as.numeric(marks$y), c(2, 3, 1)))
+check_equal("cohort points and pointwise t limits",
+            c(marks$x, marks$xmin, marks$xmax),
+            c(cohort_effect, cohort_effect - cohort_margin, cohort_effect + cohort_margin))
 slope_plots <- Filter(function(plot) {
   identical(ggplot2::get_labs(plot)$y, "Score change per baseline unit")
 }, plots)

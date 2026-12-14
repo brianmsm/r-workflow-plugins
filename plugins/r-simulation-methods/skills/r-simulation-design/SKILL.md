@@ -23,6 +23,8 @@ Choose metrics that answer the aim: bias and RMSE for recovery; empirical versus
 
 Plan replication counts from Monte Carlo precision, using pilot variance estimates or a justified bound. Account for lower usable counts when a metric is conditional on successful estimation. For a method comparison, use paired differences and their Monte Carlo uncertainty. A Monte Carlo SE measures simulation noise, not sampling uncertainty in one fitted dataset.
 
+For the planned results display, specify which conditions vary together, which stay fixed and the reference for each metric (e.g. zero bias or nominal coverage). Keep method failures visible alongside performance conditional on success.
+
 Before scale-up, plan a tiny serial pilot, one known-truth benchmark, a deliberately unavailable estimate/interval, and a seed replay. Record what those checks can and cannot establish.
 
 ## Produce an Editable Handoff

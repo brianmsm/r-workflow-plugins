@@ -50,4 +50,6 @@ Keep routine checks and refits in verification. Include a diagnostic in the anal
 - For new clusters, state which effects were fixed or which distribution was averaged over. Distinguish uncertainty in the fitted mean from variation in a future observation.
 - Define the reported ICC and any marginal or conditional R² on the model's scale. An index alone establishes neither adequacy nor causality.
 
+For trajectories, show the model mean over supported times with its interval. Label any overlaid cluster curves as conditional and keep them within each cluster’s observed range. In binary models, identify whether the displayed probabilities integrate over new cluster effects.
+
 For tables, pass verified fixed effects and variance components to `r-statistical-tables`. For editable figures, pass predictions and intervals for the chosen target to `r-research-visualization`.

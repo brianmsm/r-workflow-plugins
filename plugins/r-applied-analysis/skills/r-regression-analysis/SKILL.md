@@ -1,6 +1,6 @@
 ---
 name: r-regression-analysis
-description: "Use to specify, diagnose and interpret ordinary linear, binary logistic, ordinal, multinomial, Poisson or quasi-Poisson regression in R, including interactions and adjusted contrasts. Route probability samples to r-survey-analysis and latent-variable models to a measurement/SEM workflow."
+description: "Use to specify, diagnose and interpret ordinary linear, binary logistic, ordinal, multinomial, Poisson or quasi-Poisson regression in R, including interactions, estimated marginal means and adjusted contrasts. Route probability samples to r-survey-analysis and latent-variable models to a measurement/SEM workflow."
 ---
 
 # Regression Analysis
@@ -14,9 +14,9 @@ description: "Use to specify, diagnose and interpret ordinary linear, binary log
 
 ## Fit model by model
 
-Keep each sample, formula, consequential settings and useful console output beside its fitting call. Use tidyverse for tabular preparation, ggplot2 for editable displays and `r-analytic-coding-principles` for script style when available.
+Keep each sample, formula, consequential settings and useful console output beside its fitting call. Follow the requested or established preparation style (including base R or data.table). Default to tidyverse for tables and ggplot2 for editable displays. Consult `r-analytic-coding-principles` for script style when available.
 
-For observed moderation, fit an explicit interaction. Report the requested conditional slope or contrast on the chosen scale at moderator values supported within the groups being compared. Carry the chosen coefficient covariance into the intervals.
+For observed moderation, fit an explicit interaction. Check support at each chosen moderator value within the groups being compared. Carry the chosen coefficient covariance into the intervals.
 
 | Model or question | Decision and worked example |
 | --- | --- |
@@ -30,7 +30,8 @@ Show the output that answers the question directly. A native `summary()` can suf
 
 - **Coefficients and intervals.** Start with `parameters::model_parameters()` for supported classes. Preserve the requested scale, covariance and interval method. Explain consequential defaults in prose.
 - **Fit metrics.** Start with `performance::model_performance()` for the requested metrics. Check outcome, sample and likelihood compatibility before ranking fits by AIC or R². Quasi-Poisson has no ordinary likelihood AIC.
-- **Adjusted contrasts.** Specify the direction, link or response scale, reference grid or averaging distribution and weights first. Prefer supported `emmeans` or `marginaleffects` calls over lengthy manual calculations. A prediction at mean covariates can differ from an average of predictions.
+- **Adjusted levels and differences.** Prefer supported `emmeans` or `marginaleffects` calls. For a profile, specify the covariate settings. For marginal means, define the grid or rows, target weights and scale of averaging. Under a nonlinear link, average response predictions for a mean response. Back-transforming an average linear predictor can change the answer.
+- **Interactions.** Show the conditional estimates before an average that conceals variation. See [equal versus fitted-sample cohort weights](references/linear-models-and-contrasts.md#averaging-over-unequal-cohorts). For a claim about variation, estimate the difference between contrasts or slopes with its own uncertainty.
 
 ## Diagnose and communicate
 
@@ -38,7 +39,9 @@ In the inspection session, check convergence, rank, separation, functional form,
 
 Include additional models, plots or diagnostics in the script when they inform interpretation or a requested comparison. Report the fitted sample, formula, family, link, adjustment set, scale, uncertainty method and material limitations. Label conditional coefficients, predictions at stated settings and population averages distinctly.
 
-For an editable figure, pass the estimated means, contrasts or predictions and their interval specification to `r-research-visualization`. For a publication table, pass the verified coefficient or contrast result to `r-statistical-tables`.
+Answer in outcome units where possible. Name who is compared with whom, what varies or stays fixed and how large a difference the interval allows. For adjusted levels, plot fitted means or category probabilities across supported profiles. For a comparison, plot the signed contrast around zero or the ratio around one, with its own limits. Keep exposure constant for rate comparisons. Raw group trends cannot stand in for adjusted predictions.
+
+Reuse the verified result and limits for prose, figures and tables. Preserve grid labels, averaging weights and pointwise or simultaneous coverage when handing off to `r-research-visualization` or `r-statistical-tables`.
 
 ## Boundaries
 

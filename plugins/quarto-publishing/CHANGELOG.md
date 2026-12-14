@@ -4,6 +4,10 @@ All notable changes to `quarto-publishing` will be documented here.
 
 ## [Unreleased]
 
+### Changed
+
+- Trace rendered model comparisons back to the same evidence used for narrative and displays.
+
 ## [0.2.8] - 2026-12-14
 
 ### Changed

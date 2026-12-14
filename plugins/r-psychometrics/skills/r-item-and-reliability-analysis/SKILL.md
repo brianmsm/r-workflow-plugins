@@ -51,6 +51,7 @@ Report the population and sample, items, scoring metric, missing-data handling, 
 | Reader-facing output | Preserve |
 | --- | --- |
 | Keyed response distributions or conditional DIF curves with `r-research-visualization` | Valid-response denominators and missingness for frequencies, the common anchor scale for DIF |
+| Reliability estimates with intervals across samples | Label score definitions and coefficient types. A change in the item set changes the score being compared. |
 | Exact item summaries or coefficients with `r-statistical-tables` | Score metric, usable N, interval method and, where applicable, the observed or model-implied variance denominator |
 
 ## Related Measurement Tasks

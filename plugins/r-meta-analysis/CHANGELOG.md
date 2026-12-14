@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Clarify study alignment, prediction intervals and supported moderator displays.
+
 ## [0.1.0] - 2026-12-14
 
 ### Added

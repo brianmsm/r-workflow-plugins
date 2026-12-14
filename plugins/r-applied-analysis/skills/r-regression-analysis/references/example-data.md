@@ -21,6 +21,25 @@ linear_data <- tidyr::expand_grid(
   )
 ```
 
+## Unequal cohorts
+
+A separate synthetic sample has both groups at each baseline in each cohort. Replicate counts give Early three quarters of the records.
+
+```r
+cohort_data <- tidyr::expand_grid(
+  group = factor(c("Control", "Program")),
+  cohort = factor(c("Early", "Late")),
+  baseline = -1:1,
+  replicate = 1:6
+) |>
+  dplyr::filter(cohort == "Early" | replicate <= 2) |>
+  dplyr::mutate(
+    score = 50 + 2 * baseline + 3 * (cohort == "Late") +
+      (group == "Program") * (2 + 8 * (cohort == "Late")) +
+      c(-1, 1, -2, 2, -3, 3)[replicate]
+  )
+```
+
 ## Binary logit
 
 There are 50 observations per group and covariate value. Event proportions are 0.20 for Control and 0.40 for Program at each value of `x`.

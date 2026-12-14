@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Connect planning targets, paired method comparisons and failure denominators to displays of simulation results.
+
 ## [0.2.0] - 2026-12-14
 
 ### Changed

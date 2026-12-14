@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Match measurement displays to identification, score definitions and the uncertainty of the reported quantity.
+
 ## [0.3.0] - 2026-12-14
 
 ### Changed

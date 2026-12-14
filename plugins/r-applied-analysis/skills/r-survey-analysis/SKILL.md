@@ -21,13 +21,13 @@ Use available documentation and existing design objects. If crucial design metad
 - Use `svymean()`, `svytotal()`, `svyciprop()`, `svyby()` and `svyglm()` as appropriate. State the Taylor/replicate variance method, df and interval procedure. A weight sum is not an effective sample size.
 - Inspect PSUs per stratum, valid design variables, missing outcomes and domain support. A lonely-PSU policy is a substantive variance choice, not a warning-suppression switch.
 
-Keep the design or domain choice beside each estimate and its useful output. Use tidyverse for tabular preparation and ggplot2 for displaying design-based estimates. Show the native `survey` result or a class-appropriate formatted output that preserves the variance method, degrees of freedom and confidence intervals. Check agreement in the inspection session. Use `r-analytic-coding-principles` for script style when available.
+Keep the design or domain choice beside each estimate and its useful output. Follow the requested or established preparation style (including base R or data.table). Default to tidyverse for tables and ggplot2 for displaying design-based estimates. Show the native `survey` result or a class-appropriate formatted output that preserves the variance method, degrees of freedom and confidence intervals. Check agreement in the inspection session. Use `r-analytic-coding-principles` for script style when available.
 
 ## Report and hand off
 
 Separate unweighted records, weighted population estimates, observed-outcome denominators and model sample size. Report weight meaning, stages/strata/clusters, domain definition, variance/df/CI method and missing-data treatment.
 
-Pass design-based estimates and intervals to `r-research-visualization` for editable figures or to `r-statistical-tables` for publication tables. Keep unweighted counts and weighted estimates visibly labeled.
+Plot domain estimates with design-based intervals and label their unweighted counts. For a difference, use its own design-based interval accounting for covariance between domain estimates. Pass the verified estimates and limits to `r-research-visualization` or `r-statistical-tables` when available.
 
 Do not replace design inference with `lm(weights = ...)`, ordinary chi-square/t-tests, generic iid diagnostics or an unverified prediction wrapper. Sampling inference does not remove nonresponse, measurement error, confounding or ecological-interpretation problems.
 

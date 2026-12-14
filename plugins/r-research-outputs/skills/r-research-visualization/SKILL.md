@@ -15,6 +15,8 @@ Identify the reader, their decision or question, their familiarity with the meas
 
 Give each visible label a different job. Read the surrounding slide or manuscript with the plot. Remove text that repeats information the reader can already recover. For manuscript artwork leave the number and title to the document. For a standalone graphic name the measure once in a headline or axis. A percent sign alone never identifies the outcome. Preserve the base, uncertainty and necessary attribution.
 
+For fitted results, map the verified prediction or contrast rows and supplied limits directly. Preserve the conditioning values, target mix and interval type in labels or the caption. Group curves by the full profile and break them at unsupported regions. A smoother fitted to raw rows can silently replace the adjusted result. If contrast limits are missing, obtain them from the analysis before drawing intervals.
+
 Even for a style edit, check that the encoding preserves the comparison. For bars encoding magnitude by length, keep a zero baseline.
 
 ## Read for the current decision
