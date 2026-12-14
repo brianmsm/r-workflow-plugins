@@ -15,7 +15,7 @@ Turn a research question into an explicit, feasible simulation protocol. Use ADE
 - Specify each method, consequential arguments, tuning and interval/test construction. Pair methods on the same generated dataset. Distinguish method-internal randomness from the DGP and preserve both when necessary.
 - Define success, convergence, admissibility, estimate/SE/interval availability, and failure categories before summarizing. A sample that does not identify a method can be a legitimate DGP outcome. Do not redraw it merely to obtain the planned number of successful fits.
 
-Use [ADEMP and precision](references/ademp-and-precision.md) when choosing conditions, allocating replications, formalizing targets, or drafting the protocol. Proceed on reasonable stated assumptions; ask only when an unresolved scientific choice changes the study.
+For a replication budget, go to [precision](references/ademp-and-precision.md#choose-replications-from-precision). For conditions and outcomes, use the [ADEMP protocol](references/ademp-and-precision.md#a-protocol-that-can-be-implemented). Proceed on reasonable stated assumptions; ask only when an unresolved scientific choice changes the study.
 
 ## Plan Evaluation and Precision
 

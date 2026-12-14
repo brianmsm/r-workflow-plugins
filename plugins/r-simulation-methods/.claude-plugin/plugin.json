@@ -1,7 +1,7 @@
 {
   "name": "r-simulation-methods",
-  "version": "0.1.2",
-  "description": "ADEMP-based Monte Carlo study design, SimDesign execution, explicit failure accounting, and performance evaluation with Monte Carlo uncertainty.",
+  "version": "0.2.0",
+  "description": "Generate synthetic data, plan sample size and power, and design and evaluate Monte Carlo studies in R.",
   "author": {
     "name": "Brian Norman Peña-Calero"
   },

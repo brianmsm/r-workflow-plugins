@@ -122,3 +122,14 @@ The script creates local ignored `output/` artifacts and records its validation 
 Tested backend support is narrow: local Linux, two-worker PSOCK with `use_mirai=FALSE`, one generator and one numeric analysis callback. Other worker counts, mirai/future, stochastic preparation, automatic crash resume, disk-backed extraction/re-summary, distributed runs and external engines need their own bounded validation. RDS readback and seed replay do not prove automatic restart.
 
 No statistical package was installed or upgraded. No push, tag, release or catalog mutation was performed. The initial small study and structural checks do not establish native host installation, universal automatic activation or scientific adequacy of a future domain study.
+
+## Synthetic Data and Sample-Size Development Checks
+
+Date: 2026-12-12. The two new skills passed the official `quick_validate.py`. The [R checks](../tests/synthetic-power.R) executed every R block in the new references with R 4.6.2, MASS 7.3.66 and lavaan 0.7.3.
+
+- The mixed teaching fixture retained 120 observations per group, unique identifiers, bounded integer ages, a complete outcome and an incomplete follow-up. Regression estimates were within the specified check tolerances.
+- The constrained MASS sample reproduced the specified mean and covariance to numerical tolerance. The ordinary draw had different moments. The ordinal generator retained four observed, ordered categories per item, and the continuous-response sample matched the specified variance and correlation structure within the test tolerances.
+- The two-sample calculation gave 100 analyzable observations per arm and power of 0.803648. An independent noncentral t calculation reproduced the result and verified that 99 per arm fell short. The known-SD interval reached half-width 1.990042 at n = 97 and missed the criterion at n = 96. The expected-retention allowance yielded 115 recruits at 85% retention.
+- The continuous two-factor CFA pilot retained all 120 attempts, with 30 usable tests in every cell. Under zero association it rejected in 1/30 draws for each of n = 150 and n = 300. Under association 0.30 it rejected in 23/30 and 30/30 draws, respectively. Their exact 95% Monte Carlo intervals were approximately [.58, .90] and [.88, 1.00]. Hand fixtures independently exercised partial and fully unavailable test denominators.
+
+The pilot illustrates computation and reporting with a small replication budget. Its numerical evidence concerns these specific generators, the equal-variance t test, the known-SD interval and the continuous CFA fitted by ML. The optional semPower route is documentation-reviewed.

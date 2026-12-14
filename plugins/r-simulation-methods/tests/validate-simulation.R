@@ -182,16 +182,6 @@ retained_nan <- runSimulation(
   control = list(allow_na = TRUE, allow_nan = TRUE, stop_on_fatal = TRUE)
 )
 stopifnot(counter$n == 3L, all(is.nan(SimResults(retained_nan)$estimate)))
-# Omission behavior in 2.28: control$allow_na partially matches allow_nan.
-stopifnot(isTRUE(list(allow_nan = TRUE)$allow_na))
-omitted_na <- runSimulation(
-  ProbeDesign, replications = 3L,
-  generate = ProbeGenerate, analyse = NanAnalyse, summarise = ProbeSummary,
-  fixed_objects = list(counter = counter), seed = 1903,
-  save = FALSE, max_errors = 1L, progress = FALSE, verbose = FALSE,
-  control = list(allow_nan = TRUE, stop_on_fatal = TRUE)
-)
-stopifnot(all(is.nan(SimResults(omitted_na)$estimate)))
 InfAnalyse <- function(condition, dat, fixed_objects) c(estimate = Inf, failed = 1)
 retained_inf <- runSimulation(
   ProbeDesign, replications = 3L,

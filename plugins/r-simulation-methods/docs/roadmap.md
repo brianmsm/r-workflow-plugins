@@ -16,6 +16,11 @@ This is an incremental capability map, not a release announcement.
 
 The first study is an implementation and validation example. A substantive simulation requires a domain-specific DGP, estimator assumptions and a sufficient precision budget.
 
+## Implemented in Development
+
+- Reproducible teaching data and fixtures for mixed variables, exact and random moments, and ordinal latent indicators.
+- Precision and power planning, with a two-sample t benchmark, a known-SD interval and a pilot for one latent association.
+
 ## Next Extensions Only When Needed
 
 | Extension | Evidence needed before claiming support |
@@ -28,7 +33,3 @@ The first study is an implementation and validation example. A substantive simul
 | Stochastic population preparation | Preserved population realization, preparation seeds and valid conditional/unconditional interpretation |
 
 HPC/SLURM, multi-machine execution, Mplus, Stan and external automation remain conditional extensions requiring demonstrated demand and their own execution/storage contracts. They are not empty skill folders or implied capabilities of the current starter.
-
-## Integration
-
-The coordinator reviews this plugin's evidence, reconciles shared root documentation and determines whether/when to release it. No catalog, root-policy, other-plugin, main-branch or release changes are required to review this first slice.

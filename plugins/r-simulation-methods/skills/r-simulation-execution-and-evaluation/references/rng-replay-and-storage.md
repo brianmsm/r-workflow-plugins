@@ -4,7 +4,9 @@ Read when preserving, replaying, extending or parallelizing a study. The initial
 
 ## Preserve Randomness at the Right Unit
 
-Create a seed mapping once for an ordered condition table:
+For an iteration-based generator, save the stream assigned to each original iteration and its inputs. Rerunning one task with the master seed can restart the first stream. Compare the replay with its original draw.
+
+For SimDesign, create a seed mapping once for an ordered condition table:
 
 ```r
 condition_seeds <- genSeeds(Design, iseed = 87105L)

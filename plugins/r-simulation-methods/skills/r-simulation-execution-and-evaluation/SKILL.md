@@ -29,7 +29,9 @@ Read [Failures and performance](references/failures-and-performance.md) before c
 
 ## Reproduce, Scale and Report
 
-Use recorded seeds and preserve the design-to-seed mapping. Replay a saved replication, including a failed method outcome, before claiming reproducibility. Read [RNG, replay and storage](references/rng-replay-and-storage.md) when saving, continuing or parallelizing a run. Add a parallel backend only after serial correctness; verify the actual backend and worker contract instead of promising universal serial/parallel equivalence.
+For comparing scenarios, plot the operating characteristic against the design factor with Monte Carlo uncertainty and any target line. Use a table for exact attempted, usable and failed counts with the applicable denominators. Keep failure patterns visible when they change interpretation. For presentation consult `r-research-visualization` or `r-statistical-tables` if available.
+
+Use recorded seeds and preserve the design-to-seed mapping. Replay a saved replication, including a failed method outcome, before claiming reproducibility. For SimDesign use the [retained replication state](references/rng-replay-and-storage.md#replay-a-retained-replication). For other backends preserve the [iteration stream](references/rng-replay-and-storage.md#preserve-randomness-at-the-right-unit). Check [continuation and parallel execution](references/rng-replay-and-storage.md#continuing-and-scaling) before extending a run. Add a parallel backend only after serial correctness; verify the actual backend and worker contract instead of promising universal serial/parallel equivalence.
 
 Report planned attempts, completed records, fit/convergence/admissibility counts where applicable, usable estimates/SEs/intervals, failures, metrics with denominators, MCSE and its assumptions, seed/version provenance, and validation limits. Keep raw records and an editable performance display alongside summaries.
 

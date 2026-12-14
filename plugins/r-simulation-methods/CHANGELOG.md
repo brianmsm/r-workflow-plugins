@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-14
+
+### Changed
+
+- Evaluate fixed-size sensitivity with a single power call across effect sizes.
+- Add a synthetic-data skill for teaching datasets and fixtures, including explicit control of sample properties and examples with latent ordinal indicators.
+- Add a power-analysis skill for prospective sample-size and precision planning, with verified analytical calculations and a latent-association Monte Carlo example.
+
 ## [0.1.2] - 2026-12-12
 
 - Review the pilot separately for engine errors and recorded scientific failures before scaling up.

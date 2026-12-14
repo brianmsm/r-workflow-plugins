@@ -1,7 +1,7 @@
 {
   "name": "r-simulation-methods",
-  "version": "0.1.2",
-  "description": "ADEMP-based Monte Carlo study design, SimDesign execution, explicit failure accounting, and performance evaluation with Monte Carlo uncertainty.",
+  "version": "0.2.0",
+  "description": "Generate synthetic data, plan sample size and power, and design and evaluate Monte Carlo studies in R.",
   "author": {
     "name": "Brian Norman Peña-Calero"
   },
@@ -19,7 +19,7 @@
   "interface": {
     "displayName": "R Simulation Methods",
     "shortDescription": "Design and evaluate reproducible Monte Carlo studies.",
-    "longDescription": "Plan research simulations with ADEMP and implement small, transparent SimDesign experiments. Preserve method failures, explicit performance denominators, Monte Carlo uncertainty, and reproducible seed provenance.",
+    "longDescription": "Generate synthetic data, plan sample size and power, and design and evaluate Monte Carlo studies in R. Use ADEMP, SimDesign, reproducible seeds and explicit failure accounting.",
     "developerName": "Brian Norman Peña-Calero",
     "category": "Productivity",
     "capabilities": [
