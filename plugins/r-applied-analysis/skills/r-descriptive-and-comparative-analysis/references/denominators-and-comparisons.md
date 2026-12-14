@@ -54,8 +54,6 @@ The default two-sample `t.test()` uses Welch inference and a 95% interval. Use a
 
 If a standardized contrast is useful, specify the standardizer and small-sample correction before using `effectsize::hedges_g()` or a related method. With unequal variances, pooled SD, reference-group SD and other standardizers define different quantities. Keep the raw difference and do not silently substitute a standardized effect's interval for the Welch interval. No standardized-effect API is required by the example.
 
-For a requested publication table, consider `gtsummary` and check its displayed grouping, missingness and denominator choices in the inspection session.
-
 ## Paired outcomes
 
 Pair by verified participant identity, retain incomplete-pair counts and define the direction. The denominator is the number of complete pairs, not the number of separate measurements. Inspect the distribution of within-pair differences for skew and influential observations. These differences determine the uncertainty of the paired mean change.

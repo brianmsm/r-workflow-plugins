@@ -1,7 +1,7 @@
 {
   "name": "r-applied-analysis",
-  "version": "0.1.4",
-  "description": "Research-editable descriptive, regression and complex-survey analysis in R with explicit estimands and uncertainty.",
+  "version": "0.2.0",
+  "description": "Describe and compare data, fit ordinary and mixed regressions, handle missingness and analyze probability samples in R.",
   "author": {
     "name": "Brian Norman Peña-Calero"
   },
@@ -18,7 +18,7 @@
   "interface": {
     "displayName": "R Applied Analysis",
     "shortDescription": "Transparent research analysis and survey inference in R.",
-    "longDescription": "Describe research data, compare groups, fit ordinary linear and generalized linear models, and preserve complex-sampling inference with survey. Keep specifications, diagnostics and interpretable results together.",
+    "longDescription": "Describe and compare data, fit ordinary and mixed regressions, handle missingness and analyze probability samples in R. Keep the sampling unit, target contrast and uncertainty visible.",
     "developerName": "Brian Norman Peña-Calero",
     "category": "Productivity",
     "capabilities": [

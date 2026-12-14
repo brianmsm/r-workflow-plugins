@@ -1,5 +1,15 @@
 # Validation record
 
+For the expanded workflows see `docs/candidate-validation.md` in the repository root. The records below describe their original test scope.
+
+## Release-candidate extractor audit (2026-12-12)
+
+The three applied-analysis runners passed in R 4.6.2. With lme4 2.0.6 and performance 0.18.2, the adjusted and unadjusted ICCs matched independent variance ratios. The singular fixture retained a zero random-intercept variance and returned optimizer success through `check_convergence()`. The nonsingular negative control emitted an optimizer evaluation-limit warning. The replay checked the week DFBETAS against a direct person-deletion refit and the fixed-effect odds ratio and Wald interval from parameters 0.30.0 against native lme4 output. Binary predictions cover the fitted person effect, the zero effect and integration over a new person's random intercept, using the variance returned by insight 1.6.0.
+
+In the synthetic example, using make.method with one score override and the default predictor matrix yielded identical completed long datasets across 40 imputations in each of the primary and shifted-score scenarios compared with explicit methods and zeroed inactive predictor rows. With mice 3.19.0, fits obtained through `getfit()` used the same 320 eligible rows and 317 complete-data residual df. Rubin and Barnard–Rubin calculations matched the pooled estimates, SEs, df and intervals for ordinary regression, the emmeans 2.0.4 pooled profile contrast and the MNAR sensitivity example. Completed values respected the eligibility mask in the structural-missingness fixture.
+
+The numerical runner passed 91 checks. With ordinal 2026.7.26 and nnet 7.3.21, the ordinal cutpoints, coefficient intervals, nominal category labels, SEs and predicted probabilities matched native outputs or observed proportions in their respective examples. The binary emmeans figure returned an editable ggplot object. Its response-scale interval layer matched the probability table, and the linear slope layer matched the corresponding HC3 output in ggplot2 4.0.3. The tests verify plot objects and layer data.
+
 ## Interactive example revision
 
 The 2026-12-12 replay passed 85 numerical and plot-construction checks in R 4.6.2, including display values from the actual R fences. The categorical example also checks the displayed expected counts against the marginal totals. The logistic example checks AIC against the fitted likelihood and Tjur’s R² against the difference in mean fitted probabilities for events and non-events. The replay used broom 1.0.13 for the Welch table and grouped residual plot, emmeans 2.0.4 for labeled contrasts and link-to-response intervals, parameters 0.30.0 and performance 0.18.2 for model output, and survey 4.5 for design-based inference.

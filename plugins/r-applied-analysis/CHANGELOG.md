@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-14
+
+### Changed
+
+- Keep the null-model ICC distinct from adjusted variance summaries and distinguish cluster-specific predictions from population averages. Clarify scales and uncertainty for interactions and rate models.
+- Check incomplete auxiliary predictors and the effective sample and contrasts before pooling. Use supported mixed-model diagnostics.
+- Add single-level multiple imputation, Gaussian and binary mixed models, ordinal and multinomial regression.
+- Use supported package outputs for mixed-model ICCs and odds ratios, pooled linear contrasts, and editable response-scale marginal-mean figures. Verify the reported estimates and intervals against native results and independent calculations.
+
 ## [0.1.4] - 2026-12-12
 
 ### Changed

@@ -12,6 +12,7 @@ reference_paths <- c(
   "skills/r-regression-analysis/references/example-data.md",
   "skills/r-regression-analysis/references/linear-models-and-contrasts.md",
   "skills/r-regression-analysis/references/binary-and-count-models.md",
+  "skills/r-regression-analysis/references/categorical-outcomes.md",
   "skills/r-survey-analysis/references/example-data.md",
   "skills/r-survey-analysis/references/design-and-domains.md",
   "skills/r-survey-analysis/references/regression-and-reporting.md"
@@ -172,8 +173,8 @@ check_equal("HC3 reporting keeps coefficients and changes SE",
             c(hc3_table$Coefficient, hc3_table$SE),
             c(coef(linear_fit), sqrt(diag(hc3_manual))))
 check_equal("HC3 native versus extracted p-values",
-            hc3_table$p, linear_hc3_native[, 4])
-hc3_half_width <- qt(0.975, df.residual(linear_fit)) * linear_hc3_native[, 2]
+            hc3_table$p, linear_hc3_native[, "Pr(>|t|)"])
+hc3_half_width <- qt(0.975, df.residual(linear_fit)) * linear_hc3_native[, "Std. Error"]
 check_equal("HC3 residual df and confidence intervals",
             c(hc3_table$df_error, hc3_table$CI_low, hc3_table$CI_high),
             c(rep(df.residual(linear_fit), ncol(X)),
@@ -302,8 +303,9 @@ check_true("binary probability contrast label keeps Program - Control after reve
 count_rates <- count_data |>
   group_by(group) |>
   summarise(rate = sum(events) / sum(exposure), .groups = "drop")
+rate_by_group <- setNames(count_rates$rate, count_rates$group)
 check_equal("Poisson coefficients from count/exposure totals", coef(count_fit),
-            c(log(count_rates$rate[1]), log(count_rates$rate[2] / count_rates$rate[1])))
+            c(log(rate_by_group[["Control"]]), log(rate_by_group[["Program"]] / rate_by_group[["Control"]])))
 check_equal("exposure-one predictions", predict(count_fit, count_newdata, type = "response"),
             count_rates$rate)
 exposure_four <- count_newdata |> mutate(exposure = 4)
@@ -332,7 +334,8 @@ check_equal("Poisson dispersion matches the Pearson statistic per residual df",
             documented_output(performance::check_overdispersion(count_fit))$dispersion_ratio,
             sum(residuals(count_fit, type = "pearson")^2) / df.residual(count_fit))
 quasi_phi_final <- sum(residuals(count_quasi_fit, type = "pearson")^2) / df.residual(count_quasi_fit)
-quasi_phi <- sum(count_quasi_fit$weights * count_quasi_fit$residuals^2) / df.residual(count_quasi_fit)
+quasi_phi <- sum(weights(count_quasi_fit, type = "working") *
+                   residuals(count_quasi_fit, type = "working")^2) / df.residual(count_quasi_fit)
 check_equal("quasi-Poisson dispersion and IRLS tolerance", quasi_phi, quasi_phi_final, tolerance = 1e-4)
 check_equal("quasi-Poisson same mean and scaled covariance",
             c(coef(count_quasi_fit), vcov(count_quasi_fit)),
@@ -413,10 +416,11 @@ check_equal("domain t interval with observed-outcome design df",
 domain_proportion <- documented_output(svyciprop(~event, domain_design))
 check_equal("domain proportion", as.numeric(coef(domain_proportion)), 1 / 3)
 event_intercept <- svyglm(event ~ 1, design = domain_design, family = quasibinomial())
-event_half_width <- qt(0.975, degf(domain_design)) * sqrt(vcov(event_intercept)[1, 1])
+event_half_width <- qt(0.975, degf(domain_design)) *
+  sqrt(vcov(event_intercept)["(Intercept)", "(Intercept)"])
 check_equal("domain proportion uses design-df logit interval",
             as.numeric(confint(domain_proportion)),
-            plogis(coef(event_intercept)[1] + c(-1, 1) * event_half_width))
+            plogis(coef(event_intercept)[["(Intercept)"]] + c(-1, 1) * event_half_width))
 stratum_means <- documented_output(svyby(~score_observed, ~stratum, survey_design, svymean, na.rm = TRUE))
 stratum_ratios <- survey_data |>
   filter(!is.na(score_observed)) |>
@@ -439,9 +443,10 @@ check_true("filtered rebuilding changes domain variance",
 
 # Direct replicate formula, with the documented mse=TRUE centering.
 rep_weights <- weights(domain_replicates, type = "analysis")
-rep_values <- colSums(rep_weights * domain_replicates$variables$score_observed) / colSums(rep_weights)
-rep_variance <- domain_replicates$scale *
-  sum(domain_replicates$rscales * (rep_values - domain_ratio)^2)
+rep_scores <- model.frame(domain_replicates)$score_observed
+rep_values <- colSums(rep_weights * rep_scores) / colSums(rep_weights)
+# The parent design has four PSUs per stratum and no finite population correction.
+rep_variance <- (3 / 4) * sum((rep_values - domain_ratio)^2)
 check_equal("JKn point and replicate variance",
             c(coef(domain_replicate_mean), vcov(domain_replicate_mean)),
             c(domain_ratio, rep_variance))
@@ -473,43 +478,86 @@ check_equal("survey linear extractor estimate SE df",
             c(coef(survey_linear_fit), sqrt(diag(V_svy)), rep(5, 2)))
 check_equal("survey linear extraction CI and p",
             c(survey_table$CI_low, survey_table$CI_high, survey_table$p),
-            c(survey_linear_ci[, 1], survey_linear_ci[, 2],
-              coef(summary(survey_linear_fit))[, 4]))
+            c(survey_linear_ci[, "2.5 %"], survey_linear_ci[, "97.5 %"],
+              coef(summary(survey_linear_fit))[, "Pr(>|t|)"]))
 naive_fit <- stats::lm(score ~ x, data = survey_data, weights = weight)
 check_equal("weighted lm can agree in coefficients", coef(naive_fit), coef(survey_linear_fit))
 check_true("weighted lm does not reproduce design SE or df",
-           abs(vcov(naive_fit)[2, 2] - V_svy[2, 2]) > 1e-4 &&
+           abs(vcov(naive_fit)["x", "x"] - V_svy["x", "x"]) > 1e-4 &&
              df.residual(naive_fit) != df.residual(survey_linear_fit))
 survey_bin_table <- documented_output(parameters::model_parameters(survey_binary_fit, exponentiate = TRUE))
 check_equal("survey binary extractor odds and CI",
             c(survey_bin_table$Coefficient, survey_bin_table$CI_low, survey_bin_table$CI_high),
-            c(survey_binary_odds[, 1], survey_binary_odds[, 2], survey_binary_odds[, 3]))
+            c(survey_binary_odds[, "estimate"], survey_binary_odds[, "2.5 %"], survey_binary_odds[, "97.5 %"]))
 check_equal("survey binary extractor transformed SE df and p",
             c(survey_bin_table$SE, survey_bin_table$df_error, survey_bin_table$p),
             c(exp(coef(survey_binary_fit)) * sqrt(diag(vcov(survey_binary_fit))),
-              rep(df.residual(survey_binary_fit), 2), coef(summary(survey_binary_fit))[, 4]))
+              rep(df.residual(survey_binary_fit), 2), coef(summary(survey_binary_fit))[, "Pr(>|t|)"]))
+
+ordinal_table <- documented_output(parameters::model_parameters(satisfaction, ci_method = "wald"))
+ordinal_native <- coef(summary(satisfaction))[ordinal_table$Parameter, ]
+check_true("ordinal thresholds remain distinct from location coefficients",
+           identical(ordinal_table$Parameter[ordinal_table$Component == "intercept"],
+                     names(satisfaction$alpha)) && all(diff(satisfaction$alpha) > 0))
+check_equal("ordinal coefficients and Wald intervals agree with the native covariance",
+            c(ordinal_table$Coefficient, ordinal_table$CI_low, ordinal_table$CI_high),
+            c(ordinal_native[, "Estimate"],
+              ordinal_native[, "Estimate"] - qnorm(0.975) * ordinal_native[, "Std. Error"],
+              ordinal_native[, "Estimate"] + qnorm(0.975) * ordinal_native[, "Std. Error"]))
+nominal_table <- documented_output(parameters::model_parameters(department, ci_method = "normal"))
+nominal_native <- summary(department)
+nominal_index <- cbind(nominal_table$Response, nominal_table$Parameter)
+check_true("multinomial reports label every nonreference category",
+           identical(unique(nominal_table$Response), levels(applications$Dept)[-1L]))
+check_equal("multinomial category coefficients and SEs agree with the native summary",
+            c(nominal_table$Coefficient, nominal_table$SE),
+            c(nominal_native$coefficients[nominal_index], nominal_native$standard.errors[nominal_index]))
+nominal_probabilities <- documented_output(
+  predict(department, tibble::tibble(Gender = c("Male", "Female")), type = "probs")
+)
+observed_probabilities <- prop.table(margin.table(UCBAdmissions, c(2, 3)), 1)
+check_true("multinomial category probabilities recover observed application proportions",
+           identical(colnames(nominal_probabilities), colnames(observed_probabilities)) &&
+             max(abs(nominal_probabilities - observed_probabilities)) < 1e-4)
 
 # Check plot data construction; this is not rendered appearance/host validation.
 plots <- Filter(function(result) inherits(result, "ggplot"), documented_outputs)
 check_equal("all documented figures return plot objects", length(plots), 6)
 for (plot in plots) {
-  check_true("ggplot layers build", length(ggplot2::ggplot_build(plot)$data) > 0)
+  check_true("ggplot layers build", is.data.frame(ggplot2::layer_data(plot)))
 }
-slope_plot <- Filter(function(plot) "baseline.trend" %in% names(plot$data), plots)[[1]]
-slope_plot_intervals <- ggplot2::ggplot_build(slope_plot)$data[[2]]
+slope_plots <- Filter(function(plot) {
+  identical(ggplot2::get_labs(plot)$y, "Score change per baseline unit")
+}, plots)
+stopifnot(length(slope_plots) == 1L)
+# The second layer is the point and interval above the zero reference line.
+slope_plot_intervals <- ggplot2::layer_data(slope_plots[[1L]], i = 2L)
 check_equal("conditional slope plot reproduces the table and intervals",
             c(slope_plot_intervals$y, slope_plot_intervals$ymin, slope_plot_intervals$ymax),
             c(linear_slope_table$baseline.trend, linear_slope_table$lower.CL,
               linear_slope_table$upper.CL))
+probability_plots <- Filter(function(plot) {
+  identical(ggplot2::get_labs(plot)$y, "Event probability")
+}, plots)
+stopifnot(length(probability_plots) == 1L)
+probability_layers <- ggplot2::ggplot_build(probability_plots[[1L]])$data
+probability_intervals <- Filter(function(layer) {
+  all(c("y", "ymin", "ymax") %in% names(layer))
+}, probability_layers)
+stopifnot(length(probability_intervals) == 1L)
+probability_intervals <- probability_intervals[[1L]]
+check_equal("editable emmeans figure reproduces response probabilities and intervals",
+            c(probability_intervals$y, probability_intervals$ymin, probability_intervals$ymax),
+            c(binary_predictions$prob, binary_predictions$asymp.LCL, binary_predictions$asymp.UCL))
 cat("\n", checks, "substantive numerical/plot checks passed.\n")
 print(c(
   welch_difference = welch_table$estimate,
   welch_se = welch_se,
-  logistic_or = exp(coef(binary_fit)[2]),
+  logistic_or = exp(coef(binary_fit)[["groupProgram"]]),
   probability_difference = binary_risk_table$estimate,
   domain_mean = coef(domain_observed_mean),
   domain_se = survey::SE(domain_observed_mean),
   domain_jkn_se = survey::SE(domain_replicate_mean),
-  survey_slope_se = sqrt(V_svy[2, 2]),
-  naive_weighted_slope_se = sqrt(vcov(naive_fit)[2, 2])
+  survey_slope_se = sqrt(V_svy["x", "x"]),
+  naive_weighted_slope_se = sqrt(vcov(naive_fit)["x", "x"])
 ))

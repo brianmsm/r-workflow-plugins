@@ -41,10 +41,10 @@ Inspect convergence, event coding, separation, influential PSUs, domain support,
 
 Report model sample N separately from unweighted descriptive/domain N and estimated population totals. Keep sampling design, variance method, coefficient/contrast scale and uncertainty choice in the table or accompanying text. Do not infer causality from adjustment alone.
 
-For requested publication tables, `gtsummary::tbl_svysummary()` can summarize a supported design and `tbl_regression()` may format a model. Verify the actual statistic, denominator and SE/interval used; weighted N and unweighted N must have distinguishable labels. These optional table APIs are not part of the numerical support claim. Likewise, survey AIC and model tests have design-specific definitions; do not feed them into an ordinary-model ranking pipeline without checking comparability.
+Survey AIC and model tests have design-specific definitions. Check comparability before using them to rank models.
 
 ## Sources and checks
 
-The primary [survey manual](https://cran.r-project.org/web/packages/survey/refman/survey.html) documents `svyglm`, `confint.svyglm`, `regTermTest`, `svychisq` and `svyttest`. Also see [parameters class-specific extraction](https://easystats.github.io/parameters/reference/model_parameters.html) and [gtsummary survey summaries](https://www.danieldsjoberg.com/gtsummary/reference/tbl_svysummary.html).
+The primary [survey manual](https://cran.r-project.org/web/packages/survey/refman/survey.html) documents `svyglm`, `confint.svyglm`, `regTermTest`, `svychisq` and `svyttest`. Also see [parameters class-specific extraction](https://easystats.github.io/parameters/reference/model_parameters.html).
 
 The [validation runner](../../../tests/numerical-validation.R) checks native and formatted agreement and compares the design-based fit with an ordinary weighted `lm()`. See the [validation record](../../../docs/validation.md) for the scope of the reviewed cases.

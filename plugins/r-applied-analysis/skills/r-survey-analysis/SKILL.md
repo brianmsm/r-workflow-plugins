@@ -15,7 +15,7 @@ Use available documentation and existing design objects. If crucial design metad
 
 ## Declare and analyze
 
-- Read [design-and-domains.md](references/design-and-domains.md) for design construction, means/proportions/totals, domain subsetting, missing denominators and a bounded replicate-weight example.
+- For a subpopulation, [preserve the parent design](references/design-and-domains.md#domains-preserve-the-parent-design). See the same guide for design construction, missing denominators, means, proportions, totals or [replicates](references/design-and-domains.md#a-bounded-replicate-example).
 - Read [regression-and-reporting.md](references/regression-and-reporting.md) for design-based regression, contrasts, degrees of freedom and output verification.
 - Define the design on the full sampled records covered by the sampling documentation, with valid design metadata; express analytic eligibility and domains using `subset(design, ...)`. Filtering records before rebuilding a design can change its variance calculation.
 - Use `svymean()`, `svytotal()`, `svyciprop()`, `svyby()` and `svyglm()` as appropriate. State the Taylor/replicate variance method, df and interval procedure. A weight sum is not an effective sample size.
@@ -27,6 +27,8 @@ Keep the design or domain choice beside each estimate and its useful output. Use
 
 Separate unweighted records, weighted population estimates, observed-outcome denominators and model sample size. Report weight meaning, stages/strata/clusters, domain definition, variance/df/CI method and missing-data treatment.
 
+Pass design-based estimates and intervals to `r-research-visualization` for editable figures or to `r-statistical-tables` for publication tables. Keep unweighted counts and weighted estimates visibly labeled.
+
 Do not replace design inference with `lm(weights = ...)`, ordinary chi-square/t-tests, generic iid diagnostics or an unverified prediction wrapper. Sampling inference does not remove nonresponse, measurement error, confounding or ecological-interpretation problems.
 
-This slice covers Taylor designs and a checked stratified jackknife example; provider-specific replicate schemes need their documented settings. Weight construction/calibration, PPS without-replacement special cases and combinations with imputation, multilevel or latent models require additional joint validation. No dedicated MI or mixed-model skill is implemented yet.
+This slice covers Taylor designs and a checked stratified jackknife example. Provider-specific replicate schemes need their documented settings. Weight construction/calibration, PPS without-replacement special cases and combinations with imputation, multilevel or latent models require additional joint validation.

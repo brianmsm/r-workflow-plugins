@@ -2,9 +2,9 @@
 
 ## Responsibility
 
-This plugin owns applied statistical questions, estimands, common comparisons, ordinary regression and complex-survey inference. It distributes procedural skills and conditional references, not an R package or an estimation wrapper.
+This plugin owns applied estimands and comparisons, ordinary and mixed regression, single-level missing-data procedures and complex-survey inference. It distributes procedural skills and conditional references.
 
-The three entry points separate actual user tasks. Descriptives/comparisons owns unadjusted summaries and contrasts; regression owns covariate-adjusted ordinary models; survey owns design-based inference whenever the sampling structure governs variance. Survey is not a reporting adapter layered over weighted ordinary regression.
+The entry points follow the analytical task. Descriptive and comparative analysis owns unadjusted summaries and contrasts. Regression owns covariate-adjusted ordinary models. Mixed models own fitted random effects and the resulting predictions. Missing data owns incomplete-data decisions, single-level imputation and pooling. Survey owns design-based inference whenever the sampling structure governs variance.
 
 ## Internal organization
 
@@ -17,11 +17,13 @@ No runtime script, universal result extractor, model factory, shared environment
 | Task or boundary | Responsibility |
 | --- | --- |
 | Import semantics, labels, joins and observation keys | Data-wrangling capability; preserve its prepared table and substantive missingness |
-| Denominators and inferential missing-data choice | This plugin distinguishes observed/model samples; MI implementation is a future bounded slice |
+| Denominators and inferential missing-data choice | This plugin distinguishes observed/model samples; r-missing-data owns single-level MI and pooling |
 | Researcher-editable analytical code | Optional `r-analytic-coding-principles`; native examples already follow that style |
 | Measurement reliability, latent models and technical SEM estimation | Psychometric/CFA-SEM capability; applied reasoning still owns adjustment, estimands and interpretation |
-| Random effects/dependence modeling | Planned mixed-model slice; a sampling PSU is not automatically a random effect |
+| Random effects/dependence modeling | r-mixed-models; a sampling PSU is not automatically a random effect |
 | Repeated simulation and operating characteristics | Simulation capability; this plugin may supply a visible estimator |
+| Editable research figures | Optional `r-research-visualization`; pass observations or verified estimates, scales and uncertainty |
+| Publication tables | Optional `r-statistical-tables`; pass verified estimates, denominators, model scales and intervals |
 | Document rendering and publication layout | Publishing capability; the analysis owns the numbers and uncertainty |
 
 A single-plugin installation must remain understandable without sibling-plugin files, local cache paths or a particular MCP server. References point only inside this plugin or to public sources.

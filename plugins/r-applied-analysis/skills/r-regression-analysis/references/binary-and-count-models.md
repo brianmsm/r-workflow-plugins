@@ -32,9 +32,7 @@ Count events in the model frame so the output reflects the records used by the f
 
 ### Probabilities at a specified covariate value
 
-Each interval describes uncertainty in the modeled mean probability at `x = 0`. It does not predict an individual binary response.
-
-The predictions use the same `x = 0` for both groups. The intervals describe uncertainty in the modeled probabilities at that setting. `emmeans` forms the intervals on the logit scale and back-transforms the endpoints.
+With the standard 95% confidence setting, the predictions use the same `x = 0` for both groups. The intervals describe uncertainty in the modeled mean probabilities at that setting. `emmeans` forms the intervals on the logit scale and back-transforms the endpoints. Use `emmip()` with the ggplot engine for an editable figure from the same grid.
 
 ```r
 library(emmeans)
@@ -44,16 +42,23 @@ binary_grid <- emmeans(binary_fit, ~group, at = list(x = 0))
 binary_predictions <- confint(binary_grid, type = "response")
 binary_predictions
 
-ggplot(binary_predictions, aes(group, prob)) +
-  geom_pointrange(aes(ymin = asymp.LCL, ymax = asymp.UCL)) +
+emmip(
+  binary_grid,
+  ~group,
+  type = "response",
+  CIs = TRUE,
+  engine = "ggplot"
+) +
   coord_cartesian(ylim = c(0, 1)) +
   labs(
-    x = "Group",
+    x = NULL,
     y = "Event probability",
-    caption = "At x = 0; link-Wald 95% intervals"
+    caption = "At x = 0 with pointwise 95% Wald intervals back-transformed from log odds"
   ) +
   theme_minimal()
 ```
+
+In the verification session, check that the plot object inherits from `ggplot` and that the points and interval endpoints agree with the probability table. See [emmeans interaction plots](https://rvlenth.github.io/emmeans/reference/emmip.html).
 
 For an interaction, choose the target scale before probing it. A conditional difference on the logit or log-rate scale exponentiates to an odds ratio or rate ratio, respectively. A probability or rate difference requires taking that contrast after obtaining predictions on the intended scale. A response-scale slope or difference can vary with other covariates even in an additive link-scale model. Specify the supported covariate settings, any averaging distribution and the exposure at which counts are compared. Carry the model coefficient covariance into the slope or contrast interval and make the plotted quantity and interval method explicit.
 
