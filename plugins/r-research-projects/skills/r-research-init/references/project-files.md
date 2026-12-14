@@ -54,6 +54,8 @@ Use at most one top-level settings block per file. Use the exact opening and clo
 
 Read personal settings over shared ones by key. A shared required style locks both style fields against personal defaults. An explicit user exception applies to its stated scope. Flag conflicts with team requirements and never rewrite the rule for a one-off request. Otherwise preserve the idiom of edited files and use preferred settings for new work. Core's optional script reviewer consumes the two style keys. Other choices guide the agent.
 
+When resetting a table override, remove both `table-style` and `style-policy` in that file. For an explicit neutral choice keep `table-style: neutral` and drop the dependent policy. Otherwise a leftover `require` could make an inherited preference mandatory. Leave other keys and the other file alone. Check the effective style and policy after the change.
+
 ## Link once and verify
 
 For shared or ordinary project files, tell the user before creating `AGENTS.md` if missing. Otherwise append only a missing pointer at the correct scope. Example wording for a shared brief follows.

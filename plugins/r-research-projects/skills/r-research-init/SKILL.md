@@ -18,17 +18,21 @@ When the working style is open, offer these four outcomes in plain language. Giv
 | Choice | What the person gets | Starting settings |
 | --- | --- | --- |
 | Guide me | Readable code, explanations at each step and a pause at meaningful decisions | tidyverse preferred, guided, show |
-| Work efficiently | Concise code, results and decisions, without a running commentary | data.table preferred for suitable in-memory tables, concise, show |
+| Work efficiently | Concise results and decisions, with data.table for suitable in-memory work | data.table preferred, concise, show |
 | Just the results | Findings, uncertainty and decisions in plain language. Keep the work reproducible behind the scenes | Set only `guidance: concise` and `code: hide`. Leave absent style and engine keys absent |
 | Customize | Change any one choice or walk through the options | start from current settings |
 
-Profiles are shortcuts. Apply individual exceptions last. Save the resulting choices, never a competing profile label. "Fast" may mean a short conversation, not faster computation. Clarify only if it matters. With no preference, preserve existing behavior and default to readable tidyverse table work. Never change an estimator, hide a limitation or decide a consequential unresolved question on the strength of a profile.
+Profiles fill gaps. Keep an existing table choice or engine unless the user specifically changes it. Skip profile table defaults for Arrow or DuckDB. Apply individual exceptions last and save only effective choices, never a profile label or a personal style blocked by a team requirement.
 
-For customization or a concrete environment need, [offer the relevant choices](references/options.md). Allow direct changes in ordinary language at any time. For example, “Keep explaining each step, but use base R for tables in this study.” For an explicit reset, remove only the chosen override and explain what will apply instead.
+"Fast" may mean a short conversation. Clarify only if it matters. With no preference, preserve existing behavior and default to readable tidyverse table work. Never change an estimator, hide a limitation or decide a consequential unresolved question on the strength of a profile.
+
+For customization or a concrete environment need, [offer the relevant choices](references/options.md). Allow direct changes in ordinary language at any time. For example, “Keep explaining each step, but use base R for tables in this study.” For an explicit reset, remove the chosen override and its dependent policy and explain what will apply instead.
 
 ## Save the outcome
 
-For an actual setup, propose a short `RESEARCH.md` and one pointer in `AGENTS.md` by default. Explain which will be created or amended and who could see them. In Git offer **shared** (recommended for team decisions), **local only** or **skip saving**. Outside Git, offer ordinary project files without initializing Git. Bundle this choice with intake when possible. A request for advice or a preview alone leaves files untouched.
+Separate team agreements from personal choices even in a preview. Propose a short shared `RESEARCH.md` and one pointer in `AGENTS.md` for team decisions. Keep individual preferences such as “hide code for me” in `RESEARCH.local.md` unless explicitly agreed for the whole team. In Git, verify that the personal file is untracked and ignored before saving it.
+
+Explain which files would change and who could see them. In Git offer **shared** for team decisions, **local only** or **skip saving**. Outside Git, offer ordinary project files without initializing Git. Bundle this choice with intake when possible. A request for advice or a preview alone leaves files untouched.
 
 Before writing, [follow the file and update rules](references/project-files.md). Use confirmed choices. If scope remains unclear, show the proposed change and ask before writing. Offer to refine noisy or conflicting agent instructions separately. Never perform that cleanup implicitly.
 
