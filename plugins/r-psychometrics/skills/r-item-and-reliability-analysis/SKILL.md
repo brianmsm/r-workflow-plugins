@@ -1,35 +1,60 @@
 ---
 name: r-item-and-reliability-analysis
-description: "Use when inspecting questionnaire or test items, implementing a declared scoring key, or estimating internal consistency and factor-model reliability in R. Use factor-analysis skills for dimensionality or model specification."
+description: "Use when testing anchored binary differential item functioning (DIF), inspecting questionnaire or test items, implementing a declared scoring key, or estimating internal consistency and factor-model reliability in R. Use factor-analysis skills for dimensionality or model specification."
 ---
 
 # Item and Reliability Analysis
 
-Establish what score is being interpreted, for which population and use. Reliability concerns that score under stated assumptions; it is not evidence by itself that a scale is unidimensional or valid.
-
 ## Establish the Measurement Task
 
-- Identify the item response scale, valid categories, key direction, intended subscales, sampling unit and missing-item rule. Check labels and observed frequencies against the declared valid categories before recoding. Resolve impossible responses explicitly, and inspect constant items on the rows used for each coefficient.
-- Preserve raw items. Reverse only items identified by the instrument's key, using the declared scale endpoints. Do not reverse from sample correlations or delete items to maximize a coefficient.
-- Inspect category counts, missingness, floor/ceiling patterns and corrected item-rest associations within the intended score. Keep available-item and complete-score denominators explicit.
-- For scoring and classical internal consistency, read [items-and-consistency.md](references/items-and-consistency.md). Its synthetic example includes a declared reverse key and an explicit complete-score rule; those are example decisions, not defaults for every instrument.
+For anchored two-group binary DIF, start with [establishing a shared scale and testing candidate items](references/anchored-dif.md). Marginal group differences alone cannot establish DIF.
+
+For item inspection or scoring, work within each intended score or subscale.
+
+1. Identify the population, intended use and sampling unit. Compare response labels and counts with the declared categories before recoding. Resolve impossible values explicitly and distinguish omissions from structural skips.
+2. Keep the raw responses. In a scored copy, reverse only the items named in the instrument key, using the declared endpoints even when the sample lacks an extreme category. Investigate unexpected correlations without changing the key to fit the sample.
+3. Apply the instrument's missing-item rule. If unspecified, state the rationale for any proposed rule. Keep each item's valid response count, the number eligible for a score and the number with complete responses distinct. Inspect missingness, category counts and floor or ceiling concentrations before restricting rows. Interpret corrected item-rest associations within the intended score alongside item content and key direction.
+4. Identify the rows contributing to each coefficient. Match eligibility when estimating consistency for the scored sample. With partial scores, pairwise covariances can still use different respondents. Check for constant items on the actual analysis rows.
 
 ## Choose the Reliability Target
 
-- Use `psych::alpha()` for a justified classical coefficient. Distinguish raw alpha for an original-metric sum from standardized alpha. After applying the declared key, use the installed version's verified no-reversal setting. Use `delete = FALSE` to keep the specified item set. Inspect constant items on the analysis rows, and interpret item-rest correlations and alpha-if-deleted in light of item content.
-- Explain the assumptions connecting alpha to score reliability, including essential tau equivalence and uncorrelated errors. A large alpha can reflect redundancy or test length. A universal reliability cutoff cannot decide adequacy for an intended use.
-- For CFA-based reliability, read [model-based-reliability.md](references/model-based-reliability.md) before deciding whether the model supports the score. Justify the score metric and variance denominator separately. Pass only options that change the required estimate or returned structure.
-- Do not treat exploratory `psych::omega()`, CFA-based composite reliability, alpha, temporal stability and rater agreement as interchangeable. Exploratory hierarchical omega requires a justified structure and is outside this initial recipe.
-- If the measurement model is unknown, combine with `r-exploratory-factor-analysis`; if specified, use `r-cfa-sem` before interpreting model-based reliability. Do not turn an unreliable or inadmissible model into a polished coefficient table.
+### Classical internal consistency
+
+Use `psych::alpha()` for a justified classical coefficient. For a justified alpha on a complete set of rows, let `items_complete` contain only the keyed items for this score. Verify the installed psych version's no-reversal setting. Keep the specified item set.
+
+```r
+alpha_fit <- psych::alpha(items_complete, check.keys = FALSE, delete = FALSE)
+alpha_fit$total$raw_alpha
+alpha_fit$item.stats[, c("n", "r.drop")]
+```
+
+Use raw alpha for the original sum. Standardized alpha targets a sum of standardized items. For a deletion question, examine alpha-if-deleted alongside item content and the item-rest association. Never drop items just to raise alpha.
+
+Explain whether essential tau equivalence and uncorrelated errors are plausible for a reliability interpretation. Check a long scale with high alpha for redundancy. Neither a high value nor a cutoff establishes dimensionality, validity or fitness for use.
+
+See [worked keying, eligibility, item diagnostics and bootstrap intervals](references/items-and-consistency.md) for implementation details. The example's complete-response rule applies only to that illustration.
+
+### Factor-model reliability
+
+If the structure is unknown, use `r-exploratory-factor-analysis`. For a specified model, use `r-cfa-sem` and read [how to assess the fit and choose the composite](references/model-based-reliability.md) before deciding whether the model supports the score.
+
+- Review admissibility and relevant global and local fit in the inspection session. If evidence is pending or the model fails to support the score, defer the estimate and explain why at that step.
+- For a supported sum, justify the score metric and variance denominator separately. An observed ordinal sum still leaves a choice between observed and model-implied variance.
+- For a quick display by factor from a supported CFA `fit` with the default metric and denominator, show `semTools::compRelSEM(fit, simplify = -1)` directly where available. Adapt the call to the chosen target. Pass only options that change the estimate or returned structure.
 
 ## Keep the Analysis Inspectable
 
-Keep keying, score construction and coefficients editable. Retain diagnostics that interpret a score or coefficient. Resolve fit-dependent decisions in the inspection session and show the justified calculation directly. Explain any unavailable coefficient at that step.
+Keep keying, scoring and estimation separately editable. Show the justified calculation with the diagnostics that affect interpretation. Leave a display-only call unassigned. Save a fit for reuse, including interval extraction. Prefer native uncertainty output when it supplies the target interval.
 
-For a quick view of coefficients by factor, show `semTools::compRelSEM(fit, simplify = -1)` directly when supported. Keep the chosen scale and denominator. When the only next line would print the result, leave the call unassigned. Keep an object for actual reuse, such as extracting intervals from an alpha fit. Use the procedure's own uncertainty output when it supplies the target interval.
+Report the population and sample, items, scoring metric, missing-data handling, usable N per coefficient, estimate, uncertainty method, assumptions and limitations. A point estimate cannot establish individual precision. Account for measurement error in factor scores and prorated totals.
 
-Report the population/sample, item set, score metric, missing-data handling, usable N, coefficient and uncertainty method, model assumptions and relevant limitations. A point estimate alone does not describe score precision for each individual. Do not present a factor score or prorated total as error-free.
+| Reader-facing output | Preserve |
+| --- | --- |
+| Keyed response distributions or conditional DIF curves with `r-research-visualization` | Valid-response denominators and missingness for frequencies, the common anchor scale for DIF |
+| Exact item summaries or coefficients with `r-statistical-tables` | Score metric, usable N, interval method and, where applicable, the observed or model-implied variance denominator |
 
-## Boundaries
+## Related Measurement Tasks
 
-This skill supports item diagnostics, declared scoring, classical alpha and conventional single-group CFA-based reliability. General import/joins belong to data preparation; general imputation, survey variance, test-retest and rater-agreement procedures need their own supported method. Invariance and basic IRT are a later delivery; DIF, bifactor/S-1, linking and advanced score methods are deferred. An out-of-scope request can still be handled with appropriate expertise, but must not be described as validated by this skill.
+- Use `r-irt` for basic IRT diagnostics and `r-measurement-invariance` for multigroup CFA.
+- Use the general-factor workflow in `r-cfa-sem` for continuous bifactor indices and higher-order score reliability. Exploratory hierarchical omega with `psych::omega()` requires its own justified structure and falls outside these recipes.
+- Test-retest stability and rater agreement require separate methods. Neither alpha nor CFA composite reliability answers those questions.

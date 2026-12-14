@@ -98,9 +98,9 @@ bootstrap_percentile <- function(values, probabilities) {
   approx(x = qnorm(positions), y = values, xout = qnorm(probabilities), rule = 2)$y
 }
 
-boot_effect <- boot_indirect[used]
+boot_effect <- boot_indirect[finite_effect]
 boot_se <- sd(boot_effect) * sqrt((length(boot_effect) - 1L) / length(boot_effect))
-norm_center <- 2 * point_indirect - prod(colMeans(boot_coef[used, c("a", "b")]))
+norm_center <- 2 * point_indirect - prod(colMeans(boot_coef[finite_effect, c("a", "b")]))
 percentiles <- bootstrap_percentile(boot_effect, ci_probability)
 median_bias <- qnorm(mean(boot_effect < point_indirect))
 bias_percentiles <- bootstrap_percentile(
@@ -115,7 +115,7 @@ expected_ci <- rbind(
 stopifnot(
   identical(ci_comparison$method, ci_types),
   audit[["requested"]] == 499L, audit[["stored"]] == 499L,
-  audit[["finite_effect_after_convergence"]] == length(boot_effect),
+  audit[["finite_effect"]] == length(boot_effect),
   near(ci_comparison$est, rep(point_indirect, length(ci_types))),
   near(ci_comparison$se, rep(boot_se, length(ci_types))),
   near(as.matrix(ci_comparison[1:4, c("ci.lower", "ci.upper")]), expected_ci),
@@ -123,19 +123,19 @@ stopifnot(
   !near(bounds(ci_comparison[5L, ]), bounds(ci_comparison[4L, ])),
   near(bootstrap_mean, mean(boot_effect)),
   abs(bootstrap_mean - point_indirect) > 1e-5,
-  abs(bootstrap_mean - prod(colMeans(boot_coef[used, c("a", "b")]))) > 1e-5
+  abs(bootstrap_mean - prod(colMeans(boot_coef[finite_effect, c("a", "b")]))) > 1e-5
 )
 # Replay the same resample audit against the ordinal fit alone.
 audit_code <- reference_code(file.path(references, "indirect-effects-inference.md"))
 audit_code <- audit_code[match("audited_fit <- fit_boot", audit_code):match("audit", audit_code)]
-audit_code[1] <- "audited_fit <- fit_ordinal_boot"
+audit_code[1:2] <- c("audited_fit <- fit_ordinal_boot", "requested_draws <- ordinal_bootstrap_draws")
 ordinal_audit <- new.env()
 invisible(eval(parse(text = audit_code), ordinal_audit))
 stopifnot(
   ordinal_audit$audit[["requested"]] == 99L,
   ordinal_audit$audit[["stored"]] == 99L,
   near(ordinal_audit$point_indirect, indirect_row(fit_ordinal_boot)$est),
-  near(ordinal_audit$boot_coef, lavInspect(fit_ordinal_boot, "boot"))
+  near(ordinal_audit$boot_coef, lavInspect(fit_ordinal_boot, "coef_boot"))
 )
 cat("PASS: bootstrap interval definitions, full BCa availability and original point estimate\n")
 
@@ -191,7 +191,7 @@ both <- sem(
   test = "yuan.bentler.mplus", se = "bootstrap", bootstrap = 79L,
   se_def = "monte_carlo", monte_carlo = list(R = 200L, seed = 20354L)
 )
-both_draws <- lavInspect(both, "boot")
+both_draws <- lavInspect(both, "coef_boot")
 both_effect <- both_draws[, "a"] * both_draws[, "b"]
 stopifnot(
   is.null(lavInspect(both, "mc")), nrow(both_draws) == 79L,
@@ -211,18 +211,26 @@ weak <- data.frame(
   m3 = .5 * middle_small + rnorm(n_small),
   y = .4 * middle_small + .15 * x_small + rnorm(n_small)
 )
+stress_seed <- 473493223L
 stress <- collect_warnings(sem(
   mediation_model, data = weak, estimator = "ML", fixed_x = FALSE,
-  se = "bootstrap", bootstrap = 59L
+  se = "bootstrap", bootstrap = 59L, iseed = stress_seed
 ))
-stress_draws <- lavInspect(stress$value, "boot")
-stress_rows <- seq_len(nrow(stress_draws))
-stress_failed <- stress_rows %in% attr(stress_draws, "error.idx")
-stress_nonadmissible <- stress_rows %in% attr(stress_draws, "nonadmissible")
+stress_draws <- lavInspect(stress$value, "coef_boot")
+stress_replay <- collect_warnings(lavBootstrap(
+  stress$value, r = 59L, iseed = stress_seed, fun = function(refit) {
+    c(effect = prod(coef(refit)[c("a", "b")]),
+      admissible = as.integer(suppressWarnings(lavInspect(refit, "post.check"))))
+  }
+))$value
 stress_effect <- stress_draws[, "a"] * stress_draws[, "b"]
-stress_used <- !stress_failed & is.finite(stress_effect)
+stress_used <- is.finite(stress_replay[, "effect"])
+stress_failed <- is.na(stress_replay[, "admissible"])
+stress_nonadmissible <- stress_replay[, "admissible"] %in% 0L
 stopifnot(
   lavInspect(stress$value, "converged"), lavInspect(stress$value, "post.check"),
+  identical(stress_used, is.finite(stress_effect)),
+  near(stress_replay[stress_used, "effect"], stress_effect[stress_used]),
   nrow(stress_draws) == 59L, any(stress_failed), any(stress_used & stress_nonadmissible),
   any(grepl("failed or did not converge", stress$warnings, fixed = TRUE)),
   any(grepl("nonadmissible solutions", stress$warnings, fixed = TRUE)),
@@ -231,28 +239,36 @@ stopifnot(
   !near(bounds(indirect_row(stress$value)),
         bootstrap_percentile(stress_effect[stress_used & !stress_nonadmissible], ci_probability))
 )
-cat("PASS: draw flags distinguish errors from converged nonadmissible results\n")
+cat("PASS: matched refits distinguish errors from converged nonadmissible results\n")
 print(c(requested = nrow(stress_draws), failed = sum(stress_failed),
         used = sum(stress_used), used_nonadmissible = sum(stress_used & stress_nonadmissible)))
 
-null_test <- lavInspect(fit_bollen_stine, "test")$bollen.stine
+null_test <- lavInspect(fit_bollen_stine, "test")[["bollen.stine"]]
+null_stats <- lavBootstrap(
+  fit_delta, r = bollen_draws_requested, type = "bollen.stine", iseed = bollen_seed,
+  fun = function(refit) fitMeasures(refit, "chisq")
+)
 stopifnot(
-  null_test$df > 0, null_test$boot.length == 99L,
-  near(null_test$pvalue, mean(null_test$boot.T > null_test$stat)),
+  null_test$df > 0, length(null_stats) == bollen_draws_requested,
+  near(null_test$pvalue, mean(null_stats > null_test$stat)),
   near(null_test$stat, fitMeasures(fit_delta, "chisq"))
 )
-set.seed(20358)
 fit_bollen_both <- sem(
   mediation_model, data = mediation_data, estimator = "ML", fixed_x = FALSE,
-  test = "bollen.stine", se = "bootstrap", bootstrap = 99L
+  test = "bollen.stine", se = "bootstrap", bootstrap = bollen_draws_requested,
+  iseed = bollen_seed
 )
-bollen_draws <- lavInspect(fit_bollen_both, "boot")
+bollen_draws <- lavInspect(fit_bollen_both, "coef_boot")
 bollen_effect <- bollen_draws[, "a"] * bollen_draws[, "b"]
+transformed_same_seed <- lavBootstrap(
+  fit_delta, r = bollen_draws_requested, type = "bollen.stine", iseed = bollen_seed
+)
 ordinary_same_seed <- lavBootstrap(
-  fit_delta, r = 99L, type = "ordinary", iseed = attr(bollen_draws, "seed")
+  fit_delta, r = bollen_draws_requested, type = "ordinary", iseed = bollen_seed
 )
 stopifnot(
-  near(lavInspect(fit_bollen_both, "test")$bollen.stine$boot.T, null_test$boot.T),
+  near(lavInspect(fit_bollen_both, "test")[["bollen.stine"]]$pvalue, null_test$pvalue),
+  near(bollen_draws, transformed_same_seed),
   near(bounds(indirect_row(fit_bollen_both)),
        bootstrap_percentile(bollen_effect, ci_probability)),
   !near(bollen_draws[, "a"], ordinary_same_seed[, "a"])

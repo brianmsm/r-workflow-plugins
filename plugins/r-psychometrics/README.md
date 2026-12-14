@@ -1,16 +1,18 @@
 # R Psychometrics
 
-Research-editable measurement workflows for R: item diagnostics and reliability, exploratory factor analysis, and conventional CFA/basic SEM.
+Edit and verify R workflows for item diagnostics, reliability, factor analysis, SEM, measurement invariance and unidimensional IRT.
 
-**Release: 0.2.2.** Independently versioned as `r-psychometrics-v0.2.2`, with Codex, Claude Code and Antigravity CLI adapters. Native discovery and sampled behavior are documented in the [release evidence](https://github.com/brianmsm/r-workflow-plugins/blob/r-psychometrics-v0.1.0/docs/research-methods-release-evidence.md); this is not a guarantee that arbitrary generated code is correct.
+**Release: 0.3.0.** Independently versioned as `r-psychometrics-v0.3.0`, with Codex, Claude Code and Antigravity CLI adapters. Native discovery and sampled behavior are documented in the [release evidence](https://github.com/brianmsm/r-workflow-plugins/blob/r-psychometrics-v0.1.0/docs/research-methods-release-evidence.md); this is not a guarantee that arbitrary generated code is correct.
 
 ## Implemented skills
 
 | Skill | Use it for | Detailed support |
 | --- | --- | --- |
-| [r-item-and-reliability-analysis](skills/r-item-and-reliability-analysis/SKILL.md) | Declared item keys/scores, distributions and reliability evidence | Raw/standardized alpha, item-rest diagnostics, conventional CFA-based reliability on continuous and ordinal score metrics |
+| [r-item-and-reliability-analysis](skills/r-item-and-reliability-analysis/SKILL.md) | Declared item keys/scores, distributions and reliability evidence | Raw/standardized alpha, item-rest diagnostics, anchored 2PL DIF and conventional CFA-based reliability on continuous and ordinal score metrics |
 | [r-exploratory-factor-analysis](skills/r-exploratory-factor-analysis/SKILL.md) | Dimensional exploration, retention and rotation | `psych::fa()`/`fa.parallel()`; ordinal `lavaan::efa(ordered = TRUE, estimator = "WLSMV")` |
-| [r-cfa-sem](skills/r-cfa-sem/SKILL.md) | Confirmatory measurement and basic structural/path models, including path diagrams and mediation | Continuous ML/MLR, ordinal WLSMV, native diagnostics, supported psymetrics extraction, nested tests and defined-parameter inference |
+| [r-cfa-sem](skills/r-cfa-sem/SKILL.md) | Confirmatory measurement and basic structural/path models, including path diagrams and mediation | General factors, structural ESEM, continuous ML/MLR, ordinal WLSMV, native diagnostics, supported psymetrics extraction, nested tests and defined-parameter inference |
+| [r-measurement-invariance](skills/r-measurement-invariance/SKILL.md) | Compare measurement across independent groups | Continuous MLR and ordered WLSMV examples with partial constraints |
+| [r-irt](skills/r-irt/SKILL.md) | Calibrate and score a single trait | Rasch, 2PL, graded and partial-credit models |
 
 Invoke a skill explicitly, for example `$r-cfa-sem`, or request its task in ordinary language. Host-specific namespacing and discovery depend on the agent. These instructions can operate independently; `r-analytic-coding-principles` is an optional companion, not an installation dependency.
 
@@ -26,7 +28,7 @@ Native model objects and diagnostics are primary. The verified psymetrics layer 
 
 ## Packages and evidence
 
-Examples were executed with R 4.6.1, psych 2.6.9, lavaan 0.7.3, semTools 0.5.10 and psymetrics 0.5.0. dplyr and tidyr support data preparation and item summaries. `mirt` belongs to the next bounded IRT slice and is not required for this delivery.
+Examples were executed with R 4.6.1, psych 2.6.9, lavaan 0.7.3, semTools 0.5.10 and psymetrics 0.5.0. dplyr and tidyr support data preparation and item summaries. The source examples for IRT and anchored DIF require `mirt`. See the dedicated tests for additional dependencies.
 
 See [validation](docs/validation.md) for numerical comparisons, negative cases, actual behavioral evidence and remaining limitations. The synthetic checks run the linked data preparation and the documented analysis blocks, then compare the results with native output or formulas.
 
@@ -41,7 +43,7 @@ The second script uses a separately designed ordinal fixture to check fit famili
 
 ## Boundaries
 
-[Architecture](docs/architecture.md) defines ownership and [roadmap](docs/roadmap.md) separates the next delivery from advanced deferred methods. Standard invariance and basic unidimensional IRT require additional validated procedures. ESEM, DIF, networks, bifactor/S-1, linking, mixtures, advanced SEM and survey/MI/latent combinations are not covered by the initial support claim.
+[Architecture](docs/architecture.md) defines ownership and [roadmap](docs/roadmap.md) separates worked cases from deferred extensions.
 
 Private source collections informed reusable workflow requirements. The examples ship with synthetic data preparation and use public R packages. Host manifests preserve this monorepo's Codex/Claude layout and add the minimal Antigravity adapter. See release evidence for actual native-host coverage.
 
@@ -54,4 +56,4 @@ codex plugin add r-psychometrics@r-workflow-plugins
 claude plugin install --scope user r-psychometrics@r-workflow-plugins
 ```
 
-For Antigravity CLI, install a local directory extracted from `r-psychometrics-v0.2.2` with `agy plugin install <directory>`. See the [agent setup guide](https://github.com/brianmsm/r-workflow-plugins/blob/r-psychometrics-v0.1.0/docs/agent-setup.md) for registration, exact tag extraction and native invocation.
+For Antigravity CLI, install a local directory extracted from `r-psychometrics-v0.3.0` with `agy plugin install <directory>`. See the [agent setup guide](https://github.com/brianmsm/r-workflow-plugins/blob/r-psychometrics-v0.1.0/docs/agent-setup.md) for registration, exact tag extraction and native invocation.

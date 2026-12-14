@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-14
+
+### Changed
+
+- Keep scale eligibility, item keying and coefficient samples explicit. Check constant items on the actual estimation rows and test the effect of implicit item deletion.
+- Separate indirect-effect inference, measurement checks and the evidence needed to compare models.
+- Distinguish a compact fit-index request from a complete model walkthrough.
+- Add continuous and ordinal invariance, unidimensional IRT, anchored DIF, general-factor models and structural ESEM.
+
 ## [0.2.2] - 2026-12-12
 
 - Keep each CFA specification, fit and summary together. Use supported psymetrics comparisons and document when to inspect individual residuals or other model diagnostics.

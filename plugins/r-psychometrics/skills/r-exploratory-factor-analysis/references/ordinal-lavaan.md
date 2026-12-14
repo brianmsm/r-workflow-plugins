@@ -37,25 +37,32 @@ parallel_ordinal$nfact
 
 # Compare plausible counts on the scaled fit family ----
 set.seed(20323)
-efa_ordinal_overview <- efa(
+efa_one <- efa(
   data = ordinal_items,
-  nfactors = 1:2,
+  nfactors = 1,
   ordered = TRUE,
-  rotation = list("oblimin", rstarts = 30)
+  output = "lavaan"
 )
-fitMeasures(
-  efa_ordinal_overview,
-  c("cfi.scaled", "tli.scaled", "rmsea.scaled", "srmr")
+efa_ordinal <- efa(
+  data = ordinal_items,
+  nfactors = 2,
+  ordered = TRUE,
+  rotation = list("oblimin", rstarts = 30),
+  output = "lavaan"
+)
+fit_fields <- c("cfi.scaled", "tli.scaled", "rmsea.scaled", "srmr")
+rbind(
+  one_factor = fitMeasures(efa_one, fit_fields),
+  two_factors = fitMeasures(efa_ordinal, fit_fields)
 )
 
-# Inspect the selected solution without refitting ----
-efa_ordinal <- efa_ordinal_overview$nf2
+# Inspect the selected fitted solution ----
 standardizedSolution(efa_ordinal)
 ```
 
 The example uses complete data and relies on default listwise handling. With missing data, inspect the pattern and used N and choose a supported strategy. Ordinal FIML is unavailable for this route. Pairwise handling requires an explicit choice and does not establish MAR inference. Incomplete-data EFA estimation and comparison are outside this recipe's executed validation.
 
-The example compares **scaled** fit across factor counts and reports standardized parameters for the selected solution. The two-factor member is already fitted. For a single count requested directly as a lavaan object, use `output = "lavaan"`. WLSMV's adjusted inference is distinct from selecting `cfi.robust`, `tli.robust` or `rmsea.robust`; those are separate optional alternatives. SRMR has no parallel `.scaled` variant in this recipe. Do not calculate ordinary likelihood AIC/BIC or subtract adjusted chi-square values for factor-count tests.
+The example compares **scaled** fit across factor counts and reports standardized parameters for the selected solution. WLSMV's adjusted inference is distinct from selecting `cfi.robust`, `tli.robust` or `rmsea.robust`; those are separate optional alternatives. SRMR has no parallel `.scaled` variant in this recipe. Do not calculate ordinary likelihood AIC/BIC or subtract adjusted chi-square values for factor-count tests.
 
 For a full fit comparison, extend the same `fitMeasures()` request with `"chisq.scaled"`, `"df.scaled"`, `"pvalue.scaled"`, `"rmsea.ci.lower.scaled"` and `"rmsea.ci.upper.scaled"`. Label the RMSEA confidence level. For local fit, inspect `head(lavResiduals(efa_ordinal, output = "table"))` on the selected solution and verify the residual ordering. For a complete check, inspect `lavResiduals(efa_ordinal)$cov` because a compact table can omit pairs.
 
@@ -63,7 +70,7 @@ For a full fit comparison, extend the same `fitMeasures()` request with `"chisq.
 
 Inspect native warnings, admissibility and residual structure in your R session. Report local residuals when they inform factor retention or interpretation. Compare rotated solutions after acknowledging factor permutations and sign changes; compare implied correlations when testing equivalent representations. Report pattern coefficients, factor correlations and threshold/uniqueness behavior. Investigate substantive reasons for weak factors or cross-loadings before deleting items. Combine category-appropriate parallel analysis, residuals, factor definition and replication; do not import a delta-CFI threshold from invariance testing as a factor-count acceptance rule.
 
-The default return class is `efaList`; `output = "lavaan"` is available for one count. This recipe uses native EFA/lavaan reporting. It does not claim psymetrics support for `efaList` or a broadly validated EFA extractor, even if a converted object has class `lavaan`.
+For a multi-count overview alone, use the default `efaList` with its native `summary()` or `fitMeasures()` method. Request `output = "lavaan"` for a single count when you need fitted-model accessors such as `standardizedSolution()` or `lavResiduals()`. Support in psymetrics still needs to be established for the specific model.
 
 ## Sources and checked API
 

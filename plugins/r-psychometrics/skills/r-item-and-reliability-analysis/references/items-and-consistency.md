@@ -1,14 +1,12 @@
 # Items, Declared Scoring and Internal Consistency
 
-Use for observed item distributions, a known scoring key and a classical internal-consistency coefficient. The unit here is an independently sampled respondent. Clustered samples, repeated measures and rater agreement require an appropriate dependence/uncertainty method.
-
 ## Decisions that change the score
 
-Confirm the instrument's valid endpoints and reverse key before looking at correlations. Preserve the original responses, and distinguish omitted responses from structural not-applicable values. Missing-item rules must come from the instrument or a stated analysis rationale; neither `rowMeans(..., na.rm = TRUE)` nor alpha's defaults establish a defensible rule.
+The example resamples independent respondents. For clustered samples, repeated measures or rater agreement, reconsider the unit of analysis and uncertainty method.
 
-Raw alpha describes a unit-weighted sum on the original metric; standardized alpha describes standardized items. For covariance matrix S and k items, raw alpha is k/(k - 1) times [1 - trace(S)/sum(S)]. Its interpretation as reliability needs assumptions such as essential tau equivalence and uncorrelated errors. Under violations it need not be a dependable lower bound. Alpha alone cannot establish dimensionality, content coverage or validity.
+Distinguish omissions from structural skips. Use the instrument's missing-item rule or a stated analysis rationale. Neither `rowMeans(..., na.rm = TRUE)` nor the defaults of `alpha()` establish eligibility. Apply the same eligibility rule to the coefficient when the target is the scored sample.
 
-Item-rest correlations use the other items, avoiding item-total overlap. Inspect them together with item wording, response distributions and the intended subscale. Alpha-if-deleted does not decide whether an item should be removed.
+For the original sum, extract `raw_alpha`. A coefficient based on standardized items targets another score. If the reliability assumptions fail, avoid interpreting alpha as a guaranteed lower bound.
 
 ## Key the items and estimate alpha
 
@@ -54,7 +52,12 @@ items_complete <- items_scored |>
 # Use one process for repeatable bootstrap draws with psych.
 previous <- options(mc.cores = 1)
 set.seed(20302)
-alpha_fit <- psych::alpha(items_complete, delete = FALSE, n.iter = 200)
+alpha_fit <- psych::alpha(
+  items_complete,
+  check.keys = FALSE,
+  delete = FALSE,
+  n.iter = 200
+)
 options(previous)
 
 alpha_fit$total$raw_alpha
@@ -66,7 +69,7 @@ The 200 bootstrap resamples keep the example runnable. In psych 2.6.9 on Linux, 
 
 All-missing respondents remain missing scores. Counts are reported before complete-case selection, so item and score denominators can be reconstructed. Complete-case analysis can be biased under realistic missingness; do not present this convenient synthetic choice as a solution to missing-data inference. Pairwise covariance estimates may use different respondents and need not form a positive-definite matrix.
 
-Investigate constant items and impossible values before estimating alpha. In the checked version, `check.keys` defaults to `FALSE`, so the analysis keeps the key already applied. The model input is already complete, so its covariance uses the same rows under the default calculation. `delete = FALSE` preserves the item set. Use `alpha.drop` separately when item deletion is a specific diagnostic question. Alpha computed from polychoric correlations concerns underlying responses, while alpha for the numeric category scores concerns that observed scoring rule.
+Investigate constant items and impossible values before estimating alpha. `check.keys = FALSE` keeps the key already applied. The model input is already complete, so its covariance uses the same rows under the default calculation. `delete = FALSE` preserves the item set. Use `alpha.drop` separately when item deletion is a specific diagnostic question. Alpha computed from polychoric correlations concerns underlying responses, while alpha for the numeric category scores concerns that observed scoring rule.
 
 ## Follow up an item or interval concern
 

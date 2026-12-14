@@ -106,7 +106,7 @@ n <- 450L
 x <- rnorm(n)
 middle <- 0.40 * x + 0.7 * (rchisq(n, df = 3) - 3) / sqrt(6)
 y <- 0.35 * middle + 0.15 * x + rnorm(n)
-mediation_data <- data.frame(
+mediation_data <- tibble::tibble(
   x,
   y,
   m1 = middle + 0.65 * rnorm(n),
@@ -145,5 +145,79 @@ w <- rnorm(n)
 xw <- x * w
 m <- 0.4 * x + 0.2 * w + 0.25 * xw + rnorm(n)
 outcome <- 0.5 * m + 0.15 * x + 0.1 * w + 0.1 * xw + rnorm(n)
-moderation_data <- data.frame(x, w, m, outcome)
+moderation_data <- tibble::tibble(x, w, m, outcome)
+```
+
+## General and specific factors
+
+For the [orthogonal bifactor](general-factors.md), simulate continuous responses to 16 items with unit-variance independent factors, distinct loading profiles and independent errors.
+
+```r
+library(lavaan)
+set.seed(1047)
+population_bi <- '
+  g =~ .6*a1 + .5*a2 + .7*a3 + .4*a4 +
+       .5*b1 + .7*b2 + .4*b3 + .6*b4 +
+       .6*c1 + .4*c2 + .5*c3 + .7*c4 +
+       .7*d1 + .6*d2 + .4*d3 + .5*d4
+  A =~ .4*a1 + .6*a2 + .3*a3 + .5*a4
+  B =~ .5*b1 + .3*b2 + .6*b3 + .4*b4
+  C =~ .4*c1 + .5*c2 + .6*c3 + .3*c4
+  D =~ .3*d1 + .4*d2 + .5*d3 + .6*d4
+'
+bi_items <- simulateData(population_bi, orthogonal = TRUE, sample.nobs = 2000)
+```
+
+## Four hierarchical domains
+
+For the [second-order and reference-domain models](general-factors.md), the higher factor acts through the four domains. The continuous indicators have independent errors.
+
+```r
+library(lavaan)
+set.seed(1048)
+population_hierarchy <- '
+  A =~ .8*a1 + .7*a2 + .8*a3 + .7*a4
+  B =~ .7*b1 + .8*b2 + .7*b3 + .8*b4
+  C =~ .8*c1 + .7*c2 + .7*c3 + .8*c4
+  D =~ .7*d1 + .8*d2 + .8*d3 + .7*d4
+  g =~ .7*A + .8*B + .6*C + .7*D
+'
+domain_items <- simulateData(
+  population_hierarchy,
+  standardized = TRUE,
+  sample.nobs = 1500
+)
+```
+
+## Exploratory predictors
+
+For [structural ESEM](structural-esem.md), simulate two correlated factors with cross-loadings and a continuous outcome.
+
+```r
+library(lavaan)
+set.seed(1049)
+population_esem <- '
+  A =~ .8*a1 + .7*a2 + .7*a3 + .6*a4 + .25*b3
+  B =~ .8*b1 + .7*b2 + .7*b3 + .6*b4 + .2*a2
+  A ~~ .3*B
+  y ~ .45*A + -0.3*B
+'
+responses <- simulateData(
+  population_esem,
+  standardized = TRUE,
+  sample.nobs = 1200
+)
+```
+
+## Ordered bifactor indicators
+
+After the [continuous bifactor draw](#general-and-specific-factors), discretize each response into four ordered categories for the [ordinal model](general-factors.md#ordered-bifactor).
+
+```r
+ordered_bi <- as.data.frame(lapply(
+  bi_items,
+  cut,
+  breaks = c(-Inf, -.5, 0, .5, Inf),
+  labels = FALSE
+))
 ```

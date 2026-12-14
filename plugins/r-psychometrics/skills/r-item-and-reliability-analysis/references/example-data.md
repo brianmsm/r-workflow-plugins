@@ -66,3 +66,29 @@ reliability_ordinal <- reliability_continuous |>
     ))
   ))
 ```
+
+## Two groups for DIF
+
+For the [anchored DIF example](anchored-dif.md), both groups answer eight binary items. The focal group has a higher mean trait, a lower intercept for item 7 and a steeper slope for item 8. Items 1–5 serve as known anchors and item 6 is an invariant candidate.
+
+```r
+library(mirt)
+set.seed(1050)
+slopes <- c(1, 1.3, 1.5, 1.2, 1.1, 1.4, 1.2, 1)
+intercepts <- c(-1, .5, 0, -.5, 1, .3, .4, 0)
+reference <- simdata(slopes, intercepts, 1800, itemtype = "2PL")
+focal_slopes <- slopes
+focal_slopes[8] <- 2.5
+focal_intercepts <- intercepts
+focal_intercepts[7] <- -.8
+focal <- simdata(
+  focal_slopes,
+  focal_intercepts,
+  1800,
+  itemtype = "2PL",
+  mu = .4
+)
+answers <- rbind(reference, focal)
+colnames(answers) <- paste0("i", 1:8)
+group <- factor(rep(c("R", "F"), each = 1800), levels = c("R", "F"))
+```

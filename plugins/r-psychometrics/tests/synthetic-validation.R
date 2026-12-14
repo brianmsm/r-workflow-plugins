@@ -127,6 +127,41 @@ expect_near(item$alpha_fit$boot.ci[c(1, 3)],
 cat("EVIDENCE alpha =", format(alpha_formula, digits = 10),
     "; scored N =", item$score_counts$n_scored, "\n")
 
+# The fourth item varies only among respondents excluded from the coefficient.
+keyed <- data.frame(
+  q1 = c(1, 2, 3, 4, 5, 2, 4, 5),
+  q2 = c(1, 3, 2, 4, 4, 2, 5, 5),
+  q3 = c(2, 1, 3, 3, 5, 2, NA, NA),
+  q4 = c(3, 3, 3, 3, 3, 3, 1, 5)
+)
+eligible <- keyed[complete.cases(keyed), ]
+stopifnot(var(keyed$q4) > 0, var(eligible$q4) == 0)
+alpha_example <- parse(text = reference_code(file.path(
+  plugin_root, "skills/r-item-and-reliability-analysis/SKILL.md"
+)))[[1L]][[3L]]
+stopifnot(identical(alpha_example$delete, FALSE),
+          identical(alpha_example$check.keys, FALSE))
+fixed <- tryCatch(
+  suppressWarnings(eval(alpha_example, list(items_complete = eligible))),
+  error = identity
+)
+reduced <- suppressWarnings(psych::alpha(eligible, check.keys = FALSE, delete = TRUE))
+raw_coefficient <- function(x) {
+  k <- ncol(x)
+  k / (k - 1) * (1 - sum(diag(cov(x))) / var(rowSums(x)))
+}
+expect_near(reduced$total$raw_alpha, raw_coefficient(eligible[1:3]),
+            "automatic deletion changes the item set")
+stopifnot(!isTRUE(all.equal(reduced$total$raw_alpha, raw_coefficient(eligible))))
+# A version that supports constant items must still use all four items.
+if (inherits(fixed, "error")) {
+  stopifnot(grepl("correlation matrix|constant|variance", conditionMessage(fixed),
+                  ignore.case = TRUE))
+} else {
+  expect_near(fixed$total$raw_alpha, raw_coefficient(eligible),
+              "fixed key with a constant item")
+}
+
 check_overviews <- function(views, indices = c("cfi.scaled", "cfi.scaled")) {
   stopifnot(length(views) == length(indices))
   for (i in seq_along(views)) {
@@ -168,7 +203,7 @@ cat("EVIDENCE ordinal score reliability =", ordinal_score_reliability,
 # Continuous EFA: rotation-invariant covariance and structure relationships ----
 efa <- run_reference("skills/r-exploratory-factor-analysis/references/retention-and-psych.md",
   example = "Continuous indicators")
-pattern <- unclass(efa$efa_two$loadings)
+pattern <- unclass(stats::loadings(efa$efa_two))
 factor_cov <- efa$efa_two$Phi
 common_efa <- pattern %*% factor_cov %*% t(pattern)
 expect_near(efa$efa_two$Structure, pattern %*% factor_cov, "oblique pattern to structure")
@@ -183,7 +218,7 @@ cat("EVIDENCE continuous parallel-analysis suggestion =", efa$parallel_fit$nfact
 # Ordinal EFA: return classes, estimator/inference and native representation ----
 efa_ord <- run_reference("skills/r-exploratory-factor-analysis/references/ordinal-lavaan.md",
   example = "Ordinal indicators")
-stopifnot(inherits(efa_ord$efa_ordinal_overview, "efaList"),
+stopifnot(inherits(efa_ord$efa_one, "lavaan"),
           inherits(efa_ord$efa_ordinal, "lavaan"),
           lavaan::lavInspect(efa_ord$efa_ordinal, "converged"),
           lavaan::lavInspect(efa_ord$efa_ordinal, "post.check"))
@@ -191,18 +226,27 @@ opt <- lavaan::lavInspect(efa_ord$efa_ordinal, "options")
 stopifnot(opt$estimator == "DWLS", "scaled.shifted" %in% opt$test,
           grepl("robust", opt$se))
 set.seed(20323)
+overview <- lavaan::efa(
+  data = efa_ord$ordinal_items, nfactors = 1:2,
+  ordered = TRUE, rotation = list("oblimin", rstarts = 30)
+)
+stopifnot(inherits(overview, "efaList"))
+overview_metrics <- lavaan::fitMeasures(
+  overview, c("chisq.scaled", "cfi.scaled", "rmsea.scaled")
+)
+expect_near(overview_metrics[, "nfactors = 1"],
+     lavaan::fitMeasures(efa_ord$efa_one, rownames(overview_metrics)),
+     "EFA list and standalone one-factor scaled fit", tolerance = 1e-6)
+expect_near(overview_metrics[, "nfactors = 2"],
+     lavaan::fitMeasures(efa_ord$efa_ordinal, rownames(overview_metrics)),
+     "EFA list and standalone two-factor scaled fit", tolerance = 1e-6)
+set.seed(20323)
 efa_ordinal_refit <- lavaan::efa(
   data = efa_ord$ordinal_items, nfactors = 2,
   ordered = TRUE, estimator = "WLSMV",
   rotation = list("oblimin", orthogonal = FALSE, rstarts = 30),
   bounds = "pos.var", missing = "listwise", output = "lavaan"
 )
-overview_metrics <- lavaan::fitMeasures(
-  efa_ord$efa_ordinal_overview, c("chisq.scaled", "cfi.scaled", "rmsea.scaled")
-)
-expect_near(overview_metrics[, 2],
-     lavaan::fitMeasures(efa_ordinal_refit, rownames(overview_metrics)),
-     "EFA list and standalone lavaan scaled fit", tolerance = 1e-6)
 expect_near(lavaan::lavInspect(efa_ord$efa_ordinal, "implied")$cov,
      lavaan::lavInspect(efa_ordinal_refit, "implied")$cov,
      "EFA return forms implied covariance", tolerance = 1e-6)
@@ -368,8 +412,8 @@ raw_table <- as.data.frame(continuous_raw)
 cov_row <- raw_table$To == "domain_a" & raw_table$Operator == "~~" &
   raw_table$From == "domain_b"
 stopifnot(sum(cov_row) == 1L)
-native_covariance <- lavaan::lavInspect(cont$fit_continuous, "cov.lv")[1, 2]
-native_correlation <- lavaan::lavInspect(cont$fit_continuous, "cor.lv")[1, 2]
+native_covariance <- lavaan::lavInspect(cont$fit_continuous, "cov.lv")["domain_a", "domain_b"]
+native_correlation <- lavaan::lavInspect(cont$fit_continuous, "cor.lv")["domain_a", "domain_b"]
 expect_near(raw_table$Coefficient[cov_row], native_covariance,
      "raw covariance preserved despite issue 55 label")
 stopifnot(abs(native_covariance - native_correlation) > 0.01)

@@ -1,6 +1,6 @@
 # Integration Handoff: First Psychometrics Slice
 
-Date: 2026-10-29.
+Historical handoff dated 2026-10-29. For current coverage see the [source map](../README.md).
 
 ## Git identity and scope
 

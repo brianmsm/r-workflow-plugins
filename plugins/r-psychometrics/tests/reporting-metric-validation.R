@@ -179,7 +179,7 @@ raw_basic <- subset(lavaan::parameterEstimates(
 ), op == ":=")
 std_boot <- subset(lavaan::standardizedSolution(fit_boot, level = level), op == ":=")
 # Fixed-exogenous standardization uses the original X moment with each draw.
-boot_paths <- lavaan::lavInspect(fit_boot, "boot")
+boot_paths <- lavaan::lavInspect(fit_boot, "coef_boot")
 boot_product <- boot_paths[, "a"] * boot_paths[, "b"]
 boot_y_var <- (boot_paths[, "d"] + boot_product)^2 * var_x +
   boot_paths[, "b"]^2 * boot_paths[, "m~~m"] + boot_paths[, "y~~y"]

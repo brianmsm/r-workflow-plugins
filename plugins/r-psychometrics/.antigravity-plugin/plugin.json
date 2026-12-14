@@ -1,5 +1,5 @@
 {
   "name": "r-psychometrics",
-  "version": "0.2.2",
-  "description": "Research-editable item, reliability, EFA and CFA/SEM workflows with native R estimation and verified reporting."
+  "version": "0.3.0",
+  "description": "Analyze items, reliability, EFA, CFA, SEM, measurement invariance and unidimensional IRT with native R models."
 }

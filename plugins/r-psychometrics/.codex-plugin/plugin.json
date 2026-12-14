@@ -1,7 +1,7 @@
 {
   "name": "r-psychometrics",
-  "version": "0.2.2",
-  "description": "Research-editable item, reliability, EFA and CFA/SEM workflows with native R estimation and verified reporting.",
+  "version": "0.3.0",
+  "description": "Analyze items, reliability, EFA, CFA, SEM, measurement invariance and unidimensional IRT with native R models.",
   "author": {
     "name": "Brian Norman Peña-Calero"
   },
@@ -18,7 +18,7 @@
   "interface": {
     "displayName": "R Psychometrics",
     "shortDescription": "Item, reliability and factor-model analysis in R.",
-    "longDescription": "Inspect measurement items, estimate reliability, explore factor structure, and fit conventional CFA and basic SEM with explicit model choices, native diagnostics and verified reporting.",
+    "longDescription": "Analyze items, reliability, EFA, CFA, SEM, measurement invariance and unidimensional IRT with native R models. Inspect measurement assumptions and retain the evidence needed for score interpretation.",
     "developerName": "Brian Norman Peña-Calero",
     "category": "Productivity",
     "capabilities": [

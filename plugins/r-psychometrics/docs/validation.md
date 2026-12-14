@@ -1,5 +1,7 @@
 # Validation Record
 
+For the expanded workflows see `docs/candidate-validation.md` in the repository root. The records below describe their original test scope.
+
 Validation date: 2026-10-29. This is a bounded development-slice evaluation, not a claim of universal method accuracy or a public release gate.
 
 ## Environment and execution
@@ -150,3 +152,11 @@ These are checks of implementation, extraction and algebra on named models. They
 The main synthetic and derived-effects suites passed from a copy of the plugin outside the monorepo. Both execute the linked example data and the published analysis blocks. The independent ordinal and reporting-metric suites also passed.
 
 The one- and two-mediator examples now use the same 500 complete rows. The one-mediator indirect estimate was 0.1883777 with delta SE 0.02823499. The checks recovered it by summing the expanded model's preparation-only and serial routes. They also recovered the one-mediator direct estimate by adding the practice-only route to the expanded direct estimate, and verified that the total was common to both fits. The earlier S01 result above comes from the original draw.
+
+## Public API replay
+
+Seven synthetic suites passed under R 4.6.2 with lavaan 0.7-3, semTools 0.5-10, mirt 1.48 and psych 2.6.9. The one- and two-factor ordinal lavaan objects matched the scaled fit from the public multi-count overview. The partial-target ESEM reproduced the implied covariance from geomin. The invariance tests matched the default adjusted comparisons to the explicitly selected corrections. The anchored DIF contrast from `expected.item()` agreed with the 0/1 probability contrast, and the alpha bootstrap endpoints matched quantiles of the raw-alpha draws.
+
+The [bootstrap replay](../tests/indirect-effects-inference.R) matched stored effects to refits using the same seed. The weak-model fixture again produced 3 failures in 59 draws, with 6 inadmissible refits among the 56 finite effects. The native percentile limits matched the calculation that retained those six effects. A separate replay reproduced the Bollen–Stine global p-value and confirmed that the combined fit used transformed coefficient draws. These checks cover the examples and package versions listed here.
+
+The method and reporting review reproduced the following behaviors on package examples and synthetic inputs. In mirt 1.48, the `coef(..., as.data.frame = TRUE)` option returned a matrix with parameter row names and interval columns. The static IRT and DIF plots returned lattice `trellis` objects. The information and conditional SE curves agreed with `testinfo()` and its inverse square root on the same trait grid, and the DIF traces contained both groups on the probability scale. In psych 2.6.9, the common-factor parallel analysis and two-factor loading pattern drew to a PDF device. The parallel-analysis call with `fa = "fa", plot = TRUE` displayed the common-factor legend, while a later generic `plot()` on the same result used legend entries for both PCA and common factors. The native residual accessor preserved the off-diagonal entries and suppressed the diagonal on request. In semTools 0.5-10, the compact reliability result was a vector for one composite across groups and a data frame for multiple composites across groups.

@@ -63,6 +63,7 @@ Choose the block for the outcome type. Both use the model and packages above and
 
 ```r
 set.seed(20356)
+bootstrap_draws <- 499L
 fit_boot <- sem(
   mediation_model,
   data = mediation_data,
@@ -70,7 +71,7 @@ fit_boot <- sem(
   fixed.x = FALSE,
   test = "yuan.bentler.mplus",
   se = "bootstrap",
-  bootstrap = 499L
+  bootstrap = bootstrap_draws
 )
 
 parameterEstimates(fit_boot, boot_ci_type = "perc") |>
@@ -91,6 +92,7 @@ parameterEstimates(fit_ordinal) |>
   filter(op == ":=")
 
 set.seed(20357)
+ordinal_bootstrap_draws <- 99L
 fit_ordinal_boot <- sem(
   mediation_model,
   data = ordinal_mediation_data,
@@ -100,7 +102,7 @@ fit_ordinal_boot <- sem(
   conditional.x = FALSE,
   test = "scaled.shifted",
   se = "bootstrap",
-  bootstrap = 99L
+  bootstrap = ordinal_bootstrap_draws
 )
 
 parameterEstimates(fit_ordinal_boot, boot_ci_type = "perc") |>
@@ -128,20 +130,21 @@ Check convergence and admissibility before interpreting any fit. The ordered out
 Bollen–Stine resampling transforms continuous data so the fitted model is the null of the resampling distribution. It estimates a global goodness-of-fit p-value by comparing the original chi-square statistic to the transformed-sample reference distribution. An informative global test requires positive df and addresses model fit overall. Use a separate fit for this test and an ordinary bootstrap fit for effect intervals. In lavaan 0.7-3, requesting `test = "bollen.stine"` and `se = "bootstrap"` in one fit uses Bollen–Stine draws for the SEs too. The example leaves coefficient SEs at lavaan's default; `bootstrap = 99L` controls the global test draws. It uses complete continuous data, as required by the tested Bollen–Stine implementation.
 
 ```r
-set.seed(20358)
+bollen_draws_requested <- 99L
+bollen_seed <- 745497481L
 fit_bollen_stine <- sem(
   mediation_model,
   data = mediation_data,
   estimator = "ML",
   fixed.x = FALSE,
   test = "bollen.stine",
-  bootstrap = 99L
+  bootstrap = bollen_draws_requested,
+  iseed = bollen_seed
 )
-lavInspect(fit_bollen_stine, "test")$bollen.stine[c(
+lavInspect(fit_bollen_stine, "test")[["bollen.stine"]][c(
   "stat",
   "df",
-  "pvalue",
-  "boot.length"
+  "pvalue"
 )]
 ```
 
@@ -180,31 +183,28 @@ ci_comparison
 
 ### Audit the bootstrap in the inspection session
 
-Check the resamples even when the displayed result is a single interval. Select the fit being interpreted once. For the ordinal analysis, use `fit_ordinal_boot` in place of `fit_boot` on the first line below. Include the detailed calculations in the delivered code only for an audit, a teaching demonstration or a requested diagnostic.
+Check the resamples even when the displayed result is a single interval. For the ordinal example, select `fit_ordinal_boot` and `ordinal_bootstrap_draws` below. Include the detailed calculations in the delivered code only for an audit, a teaching demonstration or a requested diagnostic.
 
-Keep the full-sample product as the point estimate. The mean of the replicate effects and its difference from the point estimate are separate diagnostics. Subtracting this estimated bias from the original estimate would give the explicitly bias-corrected point estimate `2 * original - bootstrap_mean`. Choosing a bias-adjusted interval in lavaan leaves its reported point estimate unchanged. Record the requested count, failed or nonconvergent refits, converged but flagged nonadmissible fits, nonfinite target values and the number contributing to the interval. In the checked version, native unstandardized `parameterEstimates()` drops refits in `error.idx` and can retain finite draws flagged as `nonadmissible`. A high failure rate, frequent inadmissibility, sparse categories or a warning about extreme order statistics calls for diagnosis. If using a custom admissibility rule, predefine and report it, and identify the resulting interval as a custom analysis.
+Keep the full-sample product as the point estimate. The mean of the replicate effects and its difference from the point estimate are separate diagnostics. Subtracting this estimated bias from the original estimate would give the explicitly bias-corrected point estimate `2 * original - bootstrap_mean`. Choosing a bias-adjusted interval in lavaan leaves its reported point estimate unchanged.
+
+Record the requested count and read lavaan's refit warnings for failures and inadmissibility. The code counts finite products in the stored draws. Finite products can include inadmissible refits, and the count alone cannot establish the exact denominator of the native interval. If you need per-draw diagnostics, use a planned refit with `lavBootstrap()` and a function that returns the target and `lavInspect(refit, "post.check")`. Track the seed and design if matching draws matters. If using a custom admissibility rule, predefine it and report the resulting interval as a custom analysis. [lavaan bootstrap and inspection documentation](https://cran.r-project.org/web/packages/lavaan/refman/lavaan.html)
 
 ```r
 audited_fit <- fit_boot
-boot_coef <- lavInspect(audited_fit, "boot")
-row <- seq_len(nrow(boot_coef))
-failed <- row %in% attr(boot_coef, "error.idx")
-inadmissible <- row %in% attr(boot_coef, "nonadmissible")
+requested_draws <- bootstrap_draws
+boot_coef <- lavInspect(audited_fit, "coef_boot")
 boot_indirect <- boot_coef[, "a"] * boot_coef[, "b"]
 finite_effect <- is.finite(boot_indirect)
-used <- !failed & finite_effect
 audit <- c(
-  requested = lavInspect(audited_fit, "options")$bootstrap$R,
+  requested = requested_draws,
   stored = nrow(boot_coef),
-  failed = sum(failed),
-  nonadmissible_after_convergence = sum(!failed & inadmissible),
-  nonfinite_after_convergence = sum(!failed & !finite_effect),
-  finite_effect_after_convergence = sum(used),
-  finite_admissible_effect = sum(used & !inadmissible)
+  nonfinite_effect = sum(!finite_effect),
+  finite_effect = sum(finite_effect)
 )
 
-point_indirect <- unname(coef(audited_fit)["a"] * coef(audited_fit)["b"])
-bootstrap_mean <- mean(boot_indirect[used])
+point_estimates <- parameterEstimates(audited_fit, se = FALSE, ci = FALSE)
+point_indirect <- with(point_estimates, est[op == ":=" & lhs == "indirect"])
+bootstrap_mean <- mean(boot_indirect[finite_effect])
 c(
   estimate = point_indirect,
   bootstrap_mean = bootstrap_mean,

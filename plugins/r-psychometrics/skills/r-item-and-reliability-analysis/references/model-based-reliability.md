@@ -12,6 +12,8 @@ For a supported score, briefly state the basis for using the model beside the di
 
 For a simple factor structure, `simplify = -1` in semTools 0.5.10 gives a compact estimate for one factor or named coefficients for multiple factors. Check the installed version and use its native display if this option is unavailable. The display choice is independent of the variance denominator and score scale. If the common model sample size is missing from the preceding output, show `nobs(fit)` once alongside the named coefficients. If different scores use different samples, identify the contributing cases for each.
 
+For table or plot inputs, `simplify = TRUE` in the same version returns a numeric vector when there is one composite or one group, and a data frame when there are multiple composites and multiple groups. Check the class and preserve the composite and group labels, which can be in names or row names. Identify the intended sum or subscale and its variance denominator.
+
 ## Declare the metric and assumptions
 
 For a unidimensional congeneric measurement model, the common variance of the sum is the sum of all elements of Lambda Phi Lambda-transpose. A model-implied denominator also includes residual variances and any modeled residual covariances. Correlated residuals are not automatically reliable trait variance.
@@ -86,7 +88,7 @@ For multiple domains, report subscale-specific coefficients when those are the i
 
 ## Sources and checked API
 
-- [semTools compRelSEM](https://rdrr.io/cran/semTools/man/compRelSEM.html): coefficient targets, denominator choice, ordinal-scale correction and supported model classes.
+- [semTools compRelSEM](https://simsem.r-universe.dev/semTools/doc/manual.html#compRelSEM): coefficient targets, denominator choice, ordinal-scale correction and output forms.
 - [Green and Yang (2009), Reliability of summed item scores using structural equation modeling](https://doi.org/10.1007/s11336-008-9099-3): observed ordinal score reliability.
 - [McNeish (2018)](https://doi.org/10.1037/met0000144): model assumptions and reliability alternatives.
 - [lavaan categorical estimation](https://lavaan.ugent.be/tutorial/cat.html): the ordinal measurement model.
