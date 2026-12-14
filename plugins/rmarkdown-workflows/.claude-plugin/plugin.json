@@ -1,0 +1,13 @@
+{
+  "name": "rmarkdown-workflows",
+  "version": "0.1.0",
+  "description": "Maintain classic R Markdown reports, render parameter variants, and prepare Quarto migration handoffs.",
+  "author": {
+    "name": "Brian Norman Peña-Calero"
+  },
+  "homepage": "https://github.com/brianmsm/r-workflow-plugins/tree/main/plugins/rmarkdown-workflows",
+  "repository": "https://github.com/brianmsm/r-workflow-plugins",
+  "license": "MIT",
+  "keywords": ["r", "rmarkdown", "knitr", "reporting"],
+  "skills": "./skills/"
+}

@@ -1,0 +1,22 @@
+---
+title: "Fuel economy by cylinder count"
+output:
+  html_document:
+    toc: true
+  word_document: default
+params:
+  cylinders: 4
+---
+
+```{r select-cars, include=FALSE}
+cars <- subset(mtcars, cyl == params$cylinders)
+```
+
+## Fuel economy
+
+For `r params$cylinders` cylinders, the sample includes `r nrow(cars)` cars.
+Mean fuel economy is `r sprintf("%.2f", mean(cars$mpg))` miles per gallon.
+
+```{r fuel-economy, echo=FALSE, fig.cap="Fuel economy by weight for the selected cylinder count."}
+plot(mpg ~ wt, data = cars, xlab = "Weight (1,000 lb)", ylab = "Miles per gallon")
+```
