@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- Add `r-research-init` for optional research setup, adjustable collaboration profiles and a human-readable brief with shared or personal preferences.
+
 ## [0.1.0] - 2026-12-14
 
 ### Added

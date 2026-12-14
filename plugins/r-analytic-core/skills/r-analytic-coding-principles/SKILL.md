@@ -5,7 +5,9 @@ description: "Use when creating or revising analytical or classroom R code (.R, 
 
 # R Analytic Coding Principles
 
-Write for a researcher running and changing one block at a time. Favor a sequence a newcomer can follow even when it takes more lines. Honor explicit requirements, established project conventions and the scientific method.
+Write for a researcher running and changing one block at a time. Favor a sequence a newcomer can follow even when it takes more lines. Preserve the scientific method and choose the table style for the task.
+
+Check the study root for `RESEARCH.md` and personal overrides in `RESEARCH.local.md` when present. Apply agreed preferences within the request. With `guidance: guided`, explain steps and consult on material choices. With `concise`, give decisions and outcomes. With `code: hide`, omit code from the reply while keeping the work reproducible and limitations visible.
 
 ## When editing or teaching
 
@@ -37,7 +39,9 @@ Try the ordinary call on the supplied inputs first. Keep required inputs and opt
 
 **Use documented interfaces throughout, including verification.** Check class methods and specialist helpers before rebuilding a quantity or display. Once a result matches the target, use it directly. Never recalculate it for reassurance. Reserve independent arithmetic for an explicit audit, teaching, a different estimand or a concrete discrepancy. Select named terms, groups or documented components. If access is unclear, [check the public interface](references/verification-and-guardrails.md#read-results-through-the-public-interface). Never rely on private slots, undocumented attributes or fields, package internals or parsed console output.
 
-**Default to tidyverse throughout new table work.**
+**Choose the table idiom before writing.** Follow an explicit task request within its scope, including a request for strict consistency. Then follow required project style. Preserve the idiom of existing code in scoped edits. For new work, use the project's preferred style, then established conventions, then tidyverse. Read optional [project settings](references/research-first-coding-style.md#choose-the-table-idiom) when present. Keep semantics, analytical calls, and required API types intact in every style.
+
+When using tidyverse for table work:
 
 - Create tables with `tibble()` and read CSVs with `read_csv()`. Compare imports with the source and dictionary. Protect distinctions the reader would lose on import. Otherwise transform after reading.
 - Pipe into dplyr and tidyr with one verb per line and two spaces of indentation. Prefer `filter()`, `select()`, `mutate(across(...))` and `drop_na()` over subsetting, column assignment and loops. Prefer a longer, traceable transformation when a shorter expression hides eligibility, grouping or the denominator. Retain direct numerical functions, matrix operations and class-specific methods where appropriate.
@@ -61,8 +65,8 @@ Resolve **“if appropriate”** on the supplied data. Explain the basis beside 
 
 ### Review the exact handoff
 
-1. Remove temporary scaffolding and check for drift back to base R in table work. For each standalone script containing `::` with trusted package setup, run `Rscript --vanilla <skill-dir>/scripts/review-bindings.R <file.R>` in a fresh process. Use the [binding probe](scripts/review-bindings.R) and [verify lookup](references/verification-and-guardrails.md#check-bindings-in-a-fresh-process) before removing prefixes, including re-exports and automatically attached dependencies.
+1. Remove temporary scaffolding and check consistency with the chosen table idiom. For each standalone script containing `::` with trusted package setup, run `Rscript --vanilla <skill-dir>/scripts/review-bindings.R <file.R>` in a fresh process. Use the [binding probe](scripts/review-bindings.R) and [verify lookup](references/verification-and-guardrails.md#check-bindings-in-a-fresh-process) before removing prefixes, including re-exports and automatically attached dependencies.
 2. For new standalone scripts, break after the first pipe and after `(` in dense calls. Use the project formatter or `air format` on those files when available, otherwise format by hand.
-3. After formatting each new or edited standalone interactive `.R` file, run `Rscript --vanilla <skill-dir>/scripts/review-script.R <file.R>` with the [bundled checker](scripts/review-script.R). Correct avoidable findings in scope and rerun after the last edit. [Review manually](references/verification-and-guardrails.md#review-the-final-file) if unavailable. Account for every retained finding by file and reason. Preserve analytical meaning, substantive evidence and project requirements.
+3. After formatting each new or edited standalone interactive `.R` file, run `Rscript --vanilla <skill-dir>/scripts/review-script.R <file.R>` with the [bundled checker](scripts/review-script.R). Use `--style=tidyverse` or `--style=neutral` when the resolved task or file style differs from the checker default for that project. Correct avoidable findings in scope and rerun after the last edit. [Review manually](references/verification-and-guardrails.md#review-the-final-file) if unavailable. Account for every retained finding by file and reason. Preserve analytical meaning, substantive evidence and project requirements.
 4. Replay the reader's unchanged blocks. Never gate them with `if (interactive())`. For console replay use `source(path, print.eval = TRUE)` on a temporary device in a disposable session. Keep verification devices outside the script. For required exports also [test the intended execution mode](references/verification-and-guardrails.md#replay-the-unchanged-script). Open every fresh export after the final run and inspect the actual pages or images against the request.
 5. Verify final values, sample sizes and denominators. For edits check each affected field's source in the actual object and compare affected results. Disclose material warnings and gaps in execution or comparison.

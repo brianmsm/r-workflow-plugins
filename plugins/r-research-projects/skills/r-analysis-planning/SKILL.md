@@ -5,7 +5,7 @@ description: Translate study questions and available designs or measurements int
 
 # Plan an analysis from the research question
 
-Use the protocol and data dictionary to identify the comparison the observed sample can support. State any gap between the intended population and those observed.
+Use the protocol, existing study brief (such as `RESEARCH.md`) and data dictionary to identify the comparison the observed sample can support. State any gap between the intended population and those observed. Resolve conflicts with the protocol before changing the target. A request for an analysis plan alone needs no setup interview.
 
 ## Specify the question and target
 

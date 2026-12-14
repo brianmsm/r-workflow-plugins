@@ -11,7 +11,7 @@ A prediction from baseline would define which information is available at predic
 
 ## Reproduce the synthetic example
 
-This setup uses base R. Missing follow-up is deliberately more frequent among workshop attendees to expose the distinction between the cohort and the observed sample.
+This setup uses base R and tibble. Missing follow-up is deliberately more frequent among workshop attendees to expose the distinction between the cohort and the observed sample.
 
 ```r
 set.seed(412)

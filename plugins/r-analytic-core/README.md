@@ -25,7 +25,7 @@ The agent runs [a read-only check](skills/r-analytic-coding-principles/scripts/r
 - Keep `ggplot2` calls and their per-figure scales, labels, and themes directly editable.
 - Use plain calls after `library()` for frequently used, unambiguous functions; keep one-off calls qualified. For important overlapping packages, use a deliberate conflict policy (such as `library(MASS, exclude = "select")`) rather than assuming `library()` order resolves collisions.
 - Start with the smallest verified native call. Explain any setting that protects a meaningful distinction. Use visible, named steps when they make the analysis easier for a researcher new to R to follow.
-- Default to tidyverse for new tabular work where it fits. Respect the project's established R idiom and keep simple native calls for analytical methods.
+- Follow the task's table idiom, required project style and existing file conventions. For new work, apply project preferences and conventions before the tidyverse default. Keep simple native calls for analytical methods.
 - Write research scripts for sequential, interactive execution. Check inputs and model behavior in a separate inspection session. Show the audit findings and the agreed calculation directly. Reserve execution guards for explicitly requested validation or an established automation contract.
 - Keep shared setup small and place local analysis near the question or result it supports.
 - Respect the chosen style and reproducibility requirements of the project, including intentionally automated pipelines when they are the actual task.

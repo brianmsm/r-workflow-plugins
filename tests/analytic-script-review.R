@@ -127,3 +127,219 @@ run("x", 0)
 run("print(x)", 1)
 run("x(", 2)
 unlink(path)
+
+project <- tempfile("review project ")
+scripts <- file.path(project, "scripts")
+dir.create(scripts, recursive = TRUE)
+path <- file.path(scripts, "analysis.R")
+code <- c("data.frame(x = 1)", "print(x)", sprintf("file.create('%s')", marker))
+writeLines(code, path)
+shared <- file.path(project, "RESEARCH.md")
+local <- file.path(project, "RESEARCH.local.md")
+settings <- function(..., file = shared) {
+  writeLines(c("```research-settings-v1", c(...), "```"), file)
+}
+check_settings <- function(
+  args = path,
+  table = FALSE,
+  display = TRUE,
+  status = 1L,
+  advisory = character()
+) {
+  messages <- capture.output(
+    findings <- capture.output(actual <- main(args)),
+    type = "message"
+  )
+  stopifnot(
+    actual == status,
+    any(grepl("[table]", findings, fixed = TRUE)) == table,
+    any(grepl("[display]", findings, fixed = TRUE)) == display,
+    if (length(advisory)) {
+      all(vapply(
+        advisory,
+        function(text) any(grepl(text, messages, fixed = TRUE)),
+        logical(1)
+      ))
+    } else {
+      !length(messages)
+    },
+    identical(readLines(path), code),
+    !file.exists(marker)
+  )
+}
+
+check_settings(table = TRUE)
+# A researcher can copy the actual project guide example without editing it.
+guide <- readLines(
+  "plugins/r-research-projects/skills/r-research-init/references/project-files.md"
+)
+start <- which(guide == "````markdown") + 1L
+end <- which(guide == "````") - 1L
+writeLines(guide[start:end], shared)
+stopifnot(
+  identical(
+    read_research_settings(shared),
+    c(`table-style` = "tidyverse", `style-policy` = "prefer")
+  )
+)
+check_settings(table = TRUE)
+settings("table-style: base", file = local)
+check_settings()
+unlink(local)
+for (dialect in c("base", "data.table", "neutral")) {
+  settings(paste("table-style:", dialect), "future-field: path:with:colons")
+  check_settings()
+}
+settings("table-style: tidyverse")
+check_settings(table = TRUE)
+settings("table-style: base", file = local)
+check_settings()
+settings("table-style: tidyverse", "style-policy: require")
+check_settings(table = TRUE, advisory = "require ignores local table-style")
+check_settings(
+  c("--style=neutral", path),
+  advisory = c(
+    "require ignores local table-style",
+    "overrides project table-style tidyverse"
+  )
+)
+settings("style-policy: prefer", "table-style: tidyverse", file = local)
+check_settings(table = TRUE, advisory = "require ignores local style-policy")
+settings("table-style: tidyverse", "style-policy: require", file = local)
+check_settings(table = TRUE)
+check_settings(
+  c("--style=neutral", path),
+  advisory = "overrides project table-style tidyverse"
+)
+settings("table-style: base")
+settings("style-policy: require", file = local)
+check_settings()
+check_settings(
+  c("--style=tidyverse", path),
+  table = TRUE,
+  advisory = "overrides project table-style base"
+)
+unlink(shared)
+settings("table-style: base", file = local)
+check_settings()
+unlink(local)
+
+writeLines(
+  c(
+    "table-style: base",
+    "```text",
+    "table-style: base",
+    "```",
+    "````markdown",
+    "```research-settings-v1",
+    "table-style: base",
+    "```",
+    "````",
+    "~~~markdown",
+    "```research-settings-v1",
+    "table-style: base",
+    "```",
+    "~~~"
+  ),
+  shared
+)
+check_settings(table = TRUE)
+for (opening in c(
+  "```research-settings-v2",
+  "```research-settings-v1 ",
+  "  ```research-settings-v1"
+)) {
+  writeLines(c(opening, "table-style: base", "```"), shared)
+  check_settings(
+    display = FALSE,
+    status = 2L,
+    advisory = "Expected the exact opening fence"
+  )
+}
+settings("table-style: base", "table-style: neutral")
+check_settings(
+  display = FALSE,
+  status = 2L,
+  advisory = "Duplicate setting table-style"
+)
+settings("table-style base")
+check_settings(
+  display = FALSE,
+  status = 2L,
+  advisory = "Expected a key: value line"
+)
+settings("table-style: other")
+check_settings(
+  c("--style=neutral", path),
+  display = FALSE,
+  status = 2L,
+  advisory = "Invalid value for table-style"
+)
+settings("style-policy: other")
+check_settings(
+  display = FALSE,
+  status = 2L,
+  advisory = "Invalid value for style-policy"
+)
+settings("style-policy: require")
+check_settings(
+  display = FALSE,
+  status = 2L,
+  advisory = "require needs a specific table-style"
+)
+settings("style-policy: require", "table-style: neutral")
+check_settings(
+  display = FALSE,
+  status = 2L,
+  advisory = "require needs a specific table-style"
+)
+settings("table-style: base")
+settings("table-style: unsupported", file = local)
+check_settings(display = FALSE, status = 2L, advisory = "RESEARCH.local.md:2")
+unlink(local)
+writeLines(c("```research-settings-v1", "table-style: base"), shared)
+check_settings(
+  display = FALSE,
+  status = 2L,
+  advisory = "Unclosed research-settings-v1 block"
+)
+writeLines(
+  rep(c("```research-settings-v1", "table-style: base", "```"), 2),
+  shared
+)
+check_settings(
+  display = FALSE,
+  status = 2L,
+  advisory = "Duplicate research-settings-v1 block"
+)
+
+settings("table-style: base")
+marker_files <- file.path(scripts, c(".git", "project.Rproj", "_quarto.yml"))
+for (boundary in marker_files) {
+  writeLines("", boundary)
+  check_settings(table = TRUE)
+  unlink(boundary)
+}
+writeLines("# A nested project", file.path(scripts, "RESEARCH.md"))
+check_settings(table = TRUE)
+check_settings(c(paste0("--project=", project), path))
+check_settings(
+  c(paste0("--project=", project), path, "--style=tidyverse"),
+  table = TRUE,
+  advisory = "overrides project table-style base"
+)
+for (arg in c("--style=base", "--style", "--project=", "--unknown")) {
+  check_settings(
+    c(arg, path),
+    display = FALSE,
+    status = 2L,
+    advisory = "Usage:"
+  )
+}
+check_settings(
+  c("--style=neutral", "--style=tidyverse", path),
+  display = FALSE,
+  status = 2L,
+  advisory = "Usage:"
+)
+unlink(project, recursive = TRUE)

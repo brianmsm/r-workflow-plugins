@@ -1,5 +1,5 @@
 # Agent-side review for standalone analytical scripts. Parse only, never source.
-review <- function(path) {
+review <- function(path, style = "tidyverse") {
   lines <- readLines(path, warn = FALSE, encoding = "UTF-8")
   tree <- parse(text = lines, keep.source = TRUE)
   if (!length(tree)) {
@@ -78,8 +78,9 @@ review <- function(path) {
       }
     }
     if (
-      call_name(value) %in%
-        c("data.frame", "base::data.frame") &&
+      style == "tidyverse" &&
+        call_name(value) %in%
+          c("data.frame", "base::data.frame") &&
         !any(
           names(value) %in%
             c("row.names", "check.rows", "check.names", "stringsAsFactors")
@@ -258,7 +259,164 @@ review <- function(path) {
   issues
 }
 
-main <- function(paths) {
+find_project <- function(path) {
+  directory <- dirname(normalizePath(path, mustWork = TRUE))
+  markers <- c("RESEARCH.md", "RESEARCH.local.md", ".git", "_quarto.yml")
+  repeat {
+    parent <- dirname(directory)
+    if (
+      any(file.exists(file.path(directory, markers))) ||
+        length(list.files(
+          directory,
+          pattern = "[.]Rproj$",
+          all.files = TRUE
+        )) ||
+        parent == directory
+    ) {
+      return(directory)
+    }
+    directory <- parent
+  }
+}
+
+read_research_settings <- function(path) {
+  if (!file.exists(path)) {
+    return(character())
+  }
+  lines <- readLines(path, warn = FALSE, encoding = "UTF-8")
+  allowed <- list(
+    `table-style` = c("tidyverse", "base", "data.table", "neutral"),
+    `style-policy` = c("prefer", "require")
+  )
+  settings <- character()
+  found <- FALSE
+  in_settings <- FALSE
+  other_fence <- ""
+  fail <- function(line, detail) {
+    stop(path, ":", line, ": ", detail, call. = FALSE)
+  }
+  for (i in seq_along(lines)) {
+    line <- lines[[i]]
+    if (in_settings) {
+      if (line == "```") {
+        in_settings <- FALSE
+        next
+      }
+      if (!nzchar(trimws(line))) {
+        next
+      }
+      if (!grepl("^[a-zA-Z][a-zA-Z0-9_-]*:[ \t]*[^ \t].*$", line)) {
+        fail(i, "Expected a key: value line in research-settings-v1")
+      }
+      key <- sub(":.*$", "", line)
+      if (key %in% names(allowed)) {
+        value <- trimws(sub("^[^:]*:", "", line))
+        if (key %in% names(settings)) {
+          fail(i, paste("Duplicate setting", key))
+        }
+        if (!value %in% allowed[[key]]) {
+          fail(i, paste("Invalid value for", key))
+        }
+        settings[[key]] <- value
+      }
+      next
+    }
+
+    # Skip Markdown code examples, including exact markers quoted in longer fences.
+    fence <- regmatches(line, regexpr("^ {0,3}(`{3,}|~{3,})", line))
+    if (!length(fence)) {
+      next
+    }
+    marker <- trimws(fence)
+    suffix <- substring(line, nchar(fence) + 1L)
+    if (nzchar(other_fence)) {
+      if (startsWith(marker, other_fence) && !nzchar(trimws(suffix))) {
+        other_fence <- ""
+      }
+    } else if (line == "```research-settings-v1") {
+      if (found) {
+        fail(i, "Duplicate research-settings-v1 block")
+      }
+      found <- TRUE
+      in_settings <- TRUE
+    } else if (startsWith(trimws(suffix), "research-settings")) {
+      fail(i, "Expected the exact opening fence ```research-settings-v1")
+    } else if (!startsWith(marker, "`") || !grepl("`", suffix, fixed = TRUE)) {
+      other_fence <- marker
+    }
+  }
+  if (in_settings) {
+    fail(length(lines), "Unclosed research-settings-v1 block")
+  }
+  settings
+}
+
+resolve_style <- function(directory, explicit) {
+  shared <- read_research_settings(file.path(directory, "RESEARCH.md"))
+  local <- read_research_settings(file.path(directory, "RESEARCH.local.md"))
+  if (identical(unname(shared["style-policy"]), "require")) {
+    shared_values <- unname(shared[names(local)])
+    conflicts <- names(local)[
+      is.na(shared_values) | shared_values != unname(local)
+    ]
+    if (length(conflicts)) {
+      message(
+        directory,
+        ": shared style-policy require ignores local ",
+        paste(conflicts, collapse = ", ")
+      )
+    }
+  } else {
+    shared[names(local)] <- local
+  }
+  declared <- unname(shared["table-style"])
+  if (
+    identical(unname(shared["style-policy"]), "require") &&
+      (is.na(declared) || declared == "neutral")
+  ) {
+    stop(
+      directory,
+      ": style-policy require needs a specific table-style",
+      call. = FALSE
+    )
+  }
+  mode <- "neutral"
+  if (is.na(declared) || declared == "tidyverse") {
+    mode <- "tidyverse"
+  }
+  if (length(explicit)) {
+    if (!is.na(declared) && explicit != mode) {
+      message(
+        directory,
+        ": --style=",
+        explicit,
+        " overrides project table-style ",
+        declared,
+        " for this review"
+      )
+    }
+    return(explicit)
+  }
+  mode
+}
+
+main <- function(args) {
+  style <- sub("^--style=", "", args[startsWith(args, "--style=")])
+  project <- sub("^--project=", "", args[startsWith(args, "--project=")])
+  options <- args[startsWith(args, "--")]
+  paths <- args[!startsWith(args, "--")]
+  if (
+    length(options) != length(style) + length(project) ||
+      length(style) > 1L ||
+      any(!style %in% c("tidyverse", "neutral")) ||
+      length(project) > 1L ||
+      any(!dir.exists(project))
+  ) {
+    message(
+      "Usage: review-script.R [--style=tidyverse|neutral] [--project=DIR] file.R ..."
+    )
+    return(2L)
+  }
   if (!length(paths)) {
     message("Supply one or more .R file paths")
     return(2L)
@@ -271,7 +429,9 @@ main <- function(paths) {
           if (!grepl("\\.[Rr]$", path)) {
             stop("Expected a standalone .R file")
           }
-          as.integer(review(path) > 0L)
+          directory <- if (length(project)) project else find_project(path)
+          effective <- resolve_style(directory, style)
+          as.integer(review(path, effective) > 0L)
         },
         error = function(e) {
           message(path, ": ", conditionMessage(e))

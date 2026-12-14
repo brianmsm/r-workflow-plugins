@@ -14,7 +14,7 @@ The style is a **context-sensitive default**, not a rule overriding explicit use
 2. **R idiom:** tidyverse, base R, `data.table`, or an intentional combination. Default to tidyverse for new tabular work when suitable. Preserve an explicit preference for base R, `for` or a project idiom. A choice of R syntax does not determine the execution mode.
 3. **Editing/execution surface:** `.R` scripts, R chunks in `.Rmd`, and R cells in `.qmd`; preserve current section/chunk conventions and the actual host's execution semantics.
 
-Precedence: **explicit user choices → project instructions → existing file conventions → research-first defaults**. Ask only when a genuine ambiguity changes scientific meaning or significant architecture; otherwise preserve conventions already observed.
+Choose the table idiom in order of precedence. Follow explicit task choices within their scope, then required project style, then the idiom of existing files. For new work, apply the preferred project style, then established conventions, then the tidyverse default. Optional `RESEARCH.md` and `RESEARCH.local.md` settings work without any other plugin. Ask only when a genuine ambiguity changes scientific meaning or significant architecture.
 
 ## Behavior Boundaries
 
@@ -48,7 +48,7 @@ Plugins are independently usable; do not introduce hard dependency chains or clo
 - `references/verification-and-guardrails.md` holds targeted inspection, diagnostic output preservation, and verification practices.
 - `references/package-conflicts.md` gives context-driven attachment/qualification decisions and tested base R options (`exclude`, `conflictRules`), with `{conflicted}` strictly optional.
 - `references/classroom-r-scripts.md` specializes the general code style for scripts and Quarto notebook chunks students actually run.
-- `scripts/review-script.R` checks standalone interactive scripts for review candidates without evaluating user code. The agent resolves exceptions in context.
+- `scripts/review-script.R` checks standalone interactive scripts for review candidates without evaluating user code. Its tidyverse table finding follows the declared project style or the selected review mode. The agent resolves exceptions in context.
 - `scripts/review-bindings.R` reproduces trusted literal package attachments in a fresh R process to check visible names against exports. It never runs the reviewed analysis or rewrites it.
 - `agents/openai.yaml` supplies optional Codex UI metadata. It is not the portability contract.
 

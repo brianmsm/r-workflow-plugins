@@ -1,7 +1,7 @@
 {
   "name": "r-research-projects",
   "version": "0.1.0",
-  "description": "Plan research analyses from study questions and hand off reproducible R projects.",
+  "description": "Set up an R study, choose project preferences, plan analyses and prepare a reproducible handoff.",
   "author": {
     "name": "Brian Norman Peña-Calero"
   },
@@ -17,8 +17,8 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "R Research Projects",
-    "shortDescription": "Plan and hand off R research.",
-    "longDescription": "Turn research questions into defensible analysis plans and help collaborators rerun interactive R projects from documented inputs and environments.",
+    "shortDescription": "Start, plan and hand off R research.",
+    "longDescription": "Capture study decisions and working preferences, turn research questions into defensible plans and help collaborators rerun interactive R projects.",
     "developerName": "Brian Norman Peña-Calero",
     "category": "Productivity",
     "capabilities": [
@@ -27,6 +27,7 @@
       "Reproducibility"
     ],
     "defaultPrompt": [
+      "Help me start an R study and choose how we will work together.",
       "Turn my research questions and study design into an analysis plan.",
       "Check whether a collaborator can rerun this R project from a fresh session."
     ]

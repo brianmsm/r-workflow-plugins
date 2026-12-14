@@ -6,7 +6,7 @@ Use this reference when a researcher needs to **understand, revise, or rerun an 
 
 - [Researcher editability](#organize-by-the-researchers-next-edit) · [Minimal setup](#keep-setup-minimal-and-native) · [Visible analytical steps](#give-each-analytical-step-room) · [Intentional repetition](#copy-and-adapt-is-often-intentional)
 - [Stable helpers](#helpers-stable-mechanism-versus-research-choice) · [Editable figures](#graphs-are-independent-analytical-displays)
-- [Tidyverse defaults](#use-tidyverse-consistently-for-tabular-work) · [Packages](#packages-and-namespace-style) · [Working modes](#modes-and-authoring-surfaces) · [Review](#review-questions)
+- [Table idiom](#choose-the-table-idiom) · [Packages](#packages-and-namespace-style) · [Working modes](#modes-and-authoring-surfaces) · [Review](#review-questions)
 
 ## Organize by the Researcher's Next Edit
 
@@ -132,9 +132,25 @@ ggplot(iris, aes(x = Species, y = Sepal.Length)) +
 
 Do not replace such displays with `make_plot(kind = ..., ...)` unless the researcher actually wants a consistent, automated family of figures. Distinguish shared constants from independent design decisions.
 
-## Use Tidyverse Consistently for Tabular Work
+## Choose the Table Idiom
 
-For new tabular work, default to the available tidyverse readers and direct verbs when they fit the operation. Apply the default coherently across import, transformation and any requested export. Honor the requested or established project idiom and preserve the behavior of existing code when editing.
+Apply the first applicable choice in order.
+
+1. An explicit task request applies within the requested scope. If it overrides a project requirement, identify the conflict and keep the override local to the task. A strict style request applies across the relevant tabular operations and allows native interfaces where method or API semantics require them.
+2. Follow required project style, including `style-policy: require` paired with a declared `table-style`.
+3. Preserve the existing file's idiom in scoped edits, including intentional mixtures.
+4. For new work, use the project's preferred table style, then the established project conventions, then tidyverse where it fits. A `neutral` setting leaves the choice of tools to the individual operation, guided by project conventions and the required semantics.
+
+Project settings are optional and work without other plugins. In the project root, `RESEARCH.md` may include one exact `research-settings-v1` fenced block. `RESEARCH.local.md` in the same directory may supply local values field by field. A shared `style-policy: require` locks the shared style and policy, so surface any conflicting local values. `table-style` accepts `tidyverse`, `base`, `data.table` and `neutral`. `style-policy` defaults to `prefer` when absent. Use `require` with `tidyverse`, `base` or `data.table`. The following block prefers base R in new table work.
+
+````markdown
+```research-settings-v1
+table-style: base
+style-policy: prefer
+```
+````
+
+When using the tidyverse idiom, apply its available readers and direct verbs coherently across import, transformation and any requested export.
 
 | Analytical intent | Tidyverse-preferred starting point |
 | --- | --- |
@@ -145,7 +161,7 @@ For new tabular work, default to the available tidyverse readers and direct verb
 | Uniform repeated work over a collection | `purrr::map()` / `map2()` / `imap()` as fits the inputs; `walk()` for side effects |
 | Ordinary data selection, joins and reshaping | Direct verbs from `dplyr` / `tidyr` in the project’s idiom |
 
-Do not replace independently designed models or editable plots with `map()` solely to reduce repeated calls; uniform batch iteration and distinct analytical decisions are different tasks. Prefer clear, native base R where it is simpler or its behavior is specifically required (e.g., `rowSums()`, `weighted.mean()`, stateful/early-exit loops), and **honor an explicit `for`-loop preference**. If a user expressly asks for consistent/strict tidyverse style, use the applicable tidyverse functions throughout without creating custom adapters for APIs that do not exist. No global "full" or "balanced" toggle is needed: read the actual project preference and explain any material exceptions.
+Keep independently designed models and editable plots local to each analytical decision. Use native numerical functions such as `rowSums()` and `weighted.mean()` and keep explicit loops when requested or needed for state or early exit. Use supported APIs directly and explain material exceptions to the chosen table idiom.
 
 When validation and tabulation share a category set, define it once and reuse it for membership and zero counts. Keep submission-level flags separate from the rule selecting people for analysis. To check editability on a copy, add one allowed category and verify the counts, including empty cells, and all unaffected denominators.
 
