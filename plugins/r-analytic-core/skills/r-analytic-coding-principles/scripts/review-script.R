@@ -412,7 +412,13 @@ resolve_style <- function(directory, explicit) {
     mode <- "tidyverse"
   }
   if (length(explicit)) {
-    if (!is.na(declared) && explicit != mode) {
+    if (is.na(declared) && explicit == "neutral") {
+      message(
+        directory,
+        ": --style=neutral overrides the tidyverse default. ",
+        "Check the task or existing project convention."
+      )
+    } else if (!is.na(declared) && explicit != mode) {
       message(
         directory,
         ": --style=",

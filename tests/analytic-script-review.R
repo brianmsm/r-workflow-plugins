@@ -169,6 +169,10 @@ check_settings <- function(
 }
 
 check_settings(table = TRUE)
+check_settings(
+  c("--style=neutral", path),
+  advisory = "overrides the tidyverse default"
+)
 # A researcher can copy the actual project guide example without editing it.
 guide <- readLines(
   "plugins/r-research-projects/skills/r-research-init/references/project-files.md"
