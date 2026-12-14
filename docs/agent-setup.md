@@ -147,6 +147,8 @@ In OpenCode 2, add a directory to the existing `skills` array in the global `ope
 
 For a hosted setup, use the base URL of a [generated catalog](release-process.md#opencode-skills-catalog) in the same array. Confirm that the URL serves `index.json` and the listed files first. The URL must end in the directory containing the index. Use one source per skill ID.
 
+HTTP installs include the skill's own references, scripts, assets and license. Links to developer tests and validation records outside the skill directory require the matching tagged checkout.
+
 Allow discovery to finish before checking `GET /api/skill` in the active instance. Check a reference and a bundled script using the skill's local directory. The experimental file endpoint can return 404 even when the local resources are readable. See [OpenCode skill sources](https://opencode.ai/docs/skills/) and the [API](https://opencode.ai/docs/build/api).
 
 ## Gemini CLI
