@@ -23,8 +23,8 @@ se_native <- survey::SE(total)
 se_safe <- sqrt(diag(vcov(total)))
 stopifnot(survey::degf(full) == 4, survey::degf(domain) == 2,
           isTRUE(all.equal(as.numeric(se_native), as.numeric(se_safe))))
-unsafe <- tryCatch(se_native[["one"]], error = identity)
-stopifnot(inherits(unsafe, "error"))
+stopifnot(identical(names(se_safe), names(coef(total))),
+          isTRUE(all.equal(se_safe[["one"]], as.numeric(se_native))))
 cat("PASS: survey SE extraction; full/domain df = 4/2\n")
 
 # Actual lavaan table fields, plus a deliberately missing free-parameter SE.
