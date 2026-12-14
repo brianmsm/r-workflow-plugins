@@ -5,85 +5,87 @@ description: "Use to design or revise Quarto reports, scientific talks (conferen
 
 # Quarto Report Design
 
-Make the reader's path from the substantive question through evidence, interpretation, limits and implications clear. This is communication design, not general prose polishing.
-
-For communication design alone, keep the requested medium and current editable artifact. Select the relevant design reference directly. Apply the report profiles to reports, the slide guidance to decks, and the teaching guidance wherever learners encounter the explanation. Use that medium’s authoring and inspection tools for implementation. When revising generated material, establish whether the editable deliverable or its source contains later user edits. Reconcile those edits before regenerating or review a separate candidate if preservation is uncertain.
-
 ## Operating Workflow
 
-1. Infer the **reader task and communication brief** from the request/project: audience, deliverable, public/internal scope, technical depth and local terms. Do not demand an outline or re-ask known preferences.
-2. Select the lightest suitable report profile and, if needed, a secondary technical layer; use a routed profile reference for substantial detail.
-3. Map objectives, questions, claims and recommendations to actual evidence; preserve observational units, populations, source values and denominators.
-4. Organize by the reader's questions, **not** by software steps or editorial history. Introduce an object/comparison before its results; link evidence to interpretation, limits and implication.
-5. Define consequential terms and derived measures where needed. Explain the purpose and limitations of diagnostics and how supplied decision criteria combine; do not invent thresholds or requirements.
-6. Choose tables/figures for their evidentiary role (observed, transformed, diagnostic, didactic or process) and make labels, reference scales and uncertainty truthful and readable.
-7. Keep the argument understandable with optional callouts closed; route supporting calculations, specifications or inventories into oriented technical detail without hiding decision-changing limits.
-8. Before delivery, check central claims, numbers, figures, captions, objectives and linked evidence **against the actual sources**. Distinguish reviewed source from completed render or visual inspection; do not imply checks you did not perform.
-
-## Profile Defaults
-
-- **Executive:** decision, finding, implication, next step; keep extended methods in supporting detail.
-- **Executive-academic:** readable decision-oriented body with scholarly definitions, inferential caution, citations, explicit evidence links and inspectable technical support.
-- **Technical:** assumptions, model behavior, diagnostics and checks needed for analytical review; raw output only when useful to inspect.
-- **Academic:** research questions/hypotheses, methods and findings organized as a supported argument, not a pipeline narrative.
-- **Mixed:** name the primary reader task; present a readable main path with a deliberate secondary layer. For auditable HTML, use inspectable/folded source rather than hiding it by default.
-
-Infer the profile from the task; do not impose a generic report template. Without a clear decision-making signal, an analytical R/Quarto report often calls for an academic-technical blend; confirm before **major** restructuring that changes reader purpose or scientific meaning.
-
-## Cross-Profile Rules
-
-- Lead each major section with its question or point and end with an implication, limitation, decision or transition. Explain the object and comparison before presenting numbers.
-- Use **current-result voice** in public deliverables. Show substantive names first with a traceable mapping to internal identifiers; keep pipeline states, hashes, receipts, editorial chronology and sensitive operational IDs in internal records unless the reader needs them.
-- Define consequential terms at first use; introduce variables before interpreting model results. Explain derived measures through original variables, transformation, missingness, scale and role rather than unexplained new quantities.
-- Preserve **unit, population and denominator** across prose, figures, tables and conclusions; never treat unknown/unclassified cases as absent or classified subtotals as complete population totals. State lower-bound or conditional-percentage scope.
-- Distinguish diagnostic fit, measurement/classification, association and prediction claims. When criteria interact, say which are necessary/sequential/non-compensatory, attribute any mandated rule and distinguish failure from missing evaluation; favorable evidence on one criterion does not cancel another.
-- Keep every central claim linked to supporting evidence. A selective linked reading guide may help long comparisons; neither a full TOC nor a symmetric figure layout justifies creating an unestimated group or result.
-- A **new** derived summary/combined view is permissible only within the authorized analytical scope and when verified from the actual data with method, population, weighting and limits stated. Otherwise display existing estimates faithfully or explain missing evidence; never fabricate statistics for narrative symmetry.
-- Label figures/tables as observed, transformed, diagnostic, didactic or process. For transformed scores and contrasts, show reference, direction, units, neutral/zero value and relevant uncertainty, retaining original values when interpretation depends on them. Keep labels, populations and scales consistent across related displays.
-- Introduce what to notice in each figure/table and connect it to the interpretation afterwards. Avoid raw console output in executive/polished bodies, but keep source code inspectable when the reader's task needs it.
-- Honor user/local terminology, punctuation, reviewer comments, contractual objectives and format constraints. Reduce repeated prose **before** cutting evidence; preserve the supplied argument, claims, limitations, objectives and central displays.
-- For prose-only edits, do not silently change calculations, source chunks, captions, cross-references or generated outputs; when artifacts **are** changed, revisit the associated text and evidence links.
-
-## Code Visibility
-
-Distinguish executable source from raw console output: avoiding console noise does **not** justify hiding the code a researcher needs to inspect. For technical, reproducible, debug-oriented, auditable or mixed HTML, default to folded source (`echo: true`, `code-fold: true`), suppressing routine messages/warnings only when not diagnostically relevant. Reserve global `echo: false` for reader-only executive/academic deliverables or when the same source is exposed elsewhere. Follow explicit visibility requests and do not silently change existing chunk outputs.
+1. Infer what the audience must decide, evaluate or learn from the request and project. Use the stated medium, public or internal scope, depth, local terminology, punctuation, reviewer comments and contractual objectives. Work from known preferences without requiring an outline.
+2. Keep the current editable artifact and use its medium's authoring and inspection tools. Before regenerating, check both source and editable output for later user edits. Reconcile them or review a separate candidate if preservation is uncertain.
+3. For prose-only work, leave calculations, chunks, captions, cross-references and generated outputs unchanged. When the task includes changing an artifact, revisit the affected text and evidence links.
 
 ## User-Supervised Decisions
 
-Infer ordinary choices when evidence and user preferences are clear; avoid repeated approval gates. Seek direction **before** a change that alters the report's purpose, intended audience, substantive claims, scientific meaning or required delivery medium. Examples include:
+Proceed with routine edits, stating any bounded assumption. Cut repeated prose first. Preserve the argument, objectives, claims, limitations and central displays. Seek direction before an unrequested change to any of the following.
 
-- Changing objectives/hypotheses, interpretation, recommendations, observational unit or order of analyses in a way that changes the argument.
-- Removing, merging or substantially shrinking central sections, diagnostics, findings or appendices; relocating information needed for the main decision behind collapsed content.
-- Replacing approved executive/academic/technical depth or creating a separate output version with different claims or audience.
+- **Purpose or delivery** — changing audience, required medium or approved depth, including through a separate version.
+- **Scientific meaning** — changing objectives, hypotheses, observational unit, interpretation, recommendations or an analysis sequence that carries the argument.
+- **Access to central evidence** — removing, merging or substantially shortening central sections, findings, diagnostics or appendices, or putting a decision-critical qualification behind a collapsed control.
 
-Explain a bounded assumption when proceeding with ordinary edits; do not expand the analytical or publication task merely to satisfy a profile convention.
+## Profile Defaults
+
+For a report, use the lightest profile that serves the primary reader. Keep an approved structure. Without a clear decision-making task, an analytical R/Quarto report often needs an academic argument with technical support.
+
+| Reader task | Main path | When to consult the guide |
+| --- | --- | --- |
+| Make a decision (executive) | Decision, finding, implication and next step. Move extended methods to supporting detail. | [Executive structure](references/executive-report-structure.md) for decision reports, linked reading guides, method comparisons, grouped tables, contrasts and transformed metrics. |
+| Decide while assessing scholarly support (executive-academic) | Keep the decision visible alongside definitions, citations, inferential cautions and explicit links to inspectable evidence. | Use the [executive guide](references/executive-report-structure.md) for layering. Add scholarly guidance when the research argument itself needs work. |
+| Assess a research claim (academic) | Organize methods and findings around objectives, questions or hypotheses. | [Academic structure](references/academic-report-structure.md) for research reports, theses, manuscripts and methodological arguments. |
+| Review an analysis (technical) | Expose assumptions, model behavior, diagnostics and consequential checks. | [Technical structure](references/technical-report-structure.md) for review, audit, diagnostic evidence and reproducibility. |
+
+For a mixed report, give the secondary reader a clearly signposted layer. Add another guide only for a distinct need. A profile alone never authorizes extra analysis or publication.
 
 ## References
 
-- For decision-oriented reports, including reading guides, method comparisons, grouped tables, and interpretation of contrasts or transformed metrics, read `references/executive-report-structure.md`.
-- For technical review, audit, reproducibility, and diagnostic reports, read `references/technical-report-structure.md`.
-- For research, thesis, manuscript, methodological, and scholarly reports, read `references/academic-report-structure.md`.
-- For **research talks, methodological/applied conference presentations, seminars, defenses, or teaching slide structure** (titles, audience, argument, depth, timing), read `references/slide-deck-design.md`.
-- For **teaching explanations or learning activities** (examples, misconceptions, controlled contrasts, interpretation), read `references/pedagogical-communication.md`. A **new or substantially restructured teaching deck** involves both progression and layout: read both references **before authoring**. Narrow edits need only the relevant reference; neither is required for an ordinary report.
-- For basic transitional accessibility checks, read `references/accessibility-basic-checklist.md`.
+- For a talk in any medium, [plan for the audience and time](references/slide-deck-design.md#first-decide-the-communication-situation). When [revising a slide](references/slide-deck-design.md#continue-or-revise-an-existing-deck), preserve the surrounding argument. For rehearsal, [check delivery](references/slide-deck-design.md#design-for-delivery-and-failure).
+- For a lesson, handout, example or activity that teaches a distinction, addresses a misconception or develops interpretation, use [teaching explanations and activities](references/pedagogical-communication.md).
+- **Before authoring a new or substantially restructured teaching deck, read both the slide and teaching guides.** For a narrow edit, read only the relevant guide. Ordinary reports need neither.
+- For basic checks of headings, captions, alt text, color, navigation and legibility, use the [transitional accessibility checklist](references/accessibility-basic-checklist.md).
+
+## Cross-Profile Rules
+
+### Build the argument
+
+Organize major report sections around the reader's questions. Open with the point at issue, introduce the object, variables and comparison before the numbers, then tell the reader what to notice in each table or figure. Interpret the evidence and close with the implication, limitation, decision or transition. Keep software steps and editorial history out of the organizing sequence unless the process itself is under review.
+
+Link each central claim or recommendation to the evidence for its objective. For long comparisons, consider a selective linked guide. Introduce supporting calculations, specifications and inventories by explaining what they help the reader check. With optional sections closed, the main argument and every limit that could change the decision must remain clear.
+
+In public outputs, describe the current result using substantive names first. Retain a traceable mapping to internal identifiers. Keep pipeline states, hashes, receipts, editorial history and sensitive operational IDs in internal records unless the reader needs them.
+
+### Protect the meaning of the evidence
+
+- **Scope.** Preserve source values, observational unit, population and denominator across prose, displays and conclusions. Unknown or unclassified cases stay distinct from absence. Label lower bounds and percentages conditional on classification. A classified subtotal cannot stand for the full population.
+- **Measures.** Define consequential terms at first use. For a derived measure, identify the original variables, transformation, handling of missing values, scale and analytical role.
+- **Diagnostics.** Explain why each check matters and what its result can establish. Keep fit, measurement or classification, association and prediction claims distinct. Attribute mandated rules and explain which criteria are necessary, sequential or cannot compensate for one another. Distinguish an unevaluated criterion from a failed one. Never invent thresholds, prerequisites or trade-offs.
+- **Combined views.** Showing existing estimates together does not produce a pooled estimate. Compute a new summary only within authorized scope, verify it against the actual data and state method, population, weighting and limits. Otherwise show the available estimates and explain gaps. Leave unestimated groups out even if the contents or panel layout suggests a complete comparison.
+- **Displays.** Label what each table or figure represents — observations, a transformation, a diagnostic, a teaching illustration or a process. For transformed scores and contrasts, show the reference, direction, units, neutral value and relevant uncertainty. Retain original values when interpretation depends on them. Keep labels, populations and scales consistent and readable across related displays.
+
+## Code Visibility
+
+Separate what readers need to inspect from what they need to see immediately. Keep raw console output out of polished and executive bodies. Retain it when the output itself aids technical inspection. Suppress routine messages and warnings only when they carry no diagnostic evidence.
+
+For technical, reproducible, debugging, auditable or mixed HTML, default to folded, inspectable source. For an HTML-only Quarto document, merge these settings into existing metadata. In a multi-format document, preserve the other targets and their visibility rules.
+
+```yaml
+format:
+  html:
+    code-fold: true
+execute:
+  echo: true
+```
+
+Respect explicit visibility requests and existing chunk outputs. Reserve global `echo: false` for reader-only executive or academic reports, cases where the same source is available elsewhere, or an explicit request to hide it.
 
 ## Boundaries
 
-Apply the following production routes to Quarto projects.
+Keep the evidence sequence and rendered reading experience here. For R figure construction or table formatting, consult `r-research-visualization` or `r-statistical-tables` when available.
 
-Use `quarto-authoring-core` for Quarto Markdown syntax, cell or chunk labels/options, citations, cross-references, captions, equations, callout syntax, or ordinary `.qmd` authoring mechanics.
+| Quarto production task | Skill |
+| --- | --- |
+| QMD syntax, cells, labels, options, citations, cross-references, captions, equations and callouts | `quarto-authoring-core` |
+| `_quarto.yml`, `_metadata.yml`, shared metadata, profiles, parameters, render targets, resources, output directories and project organization | `quarto-project-configuration` |
+| Format YAML, themes, CSS/SCSS, reference documents, templates, includes, extensions and Reveal.js effects | `quarto-format-configuration` |
+| Cache, freeze, long renders, seeds, external computation, precomputed artifacts and pipeline escalation | `quarto-computation-performance` |
+| Render failures, logs, YAML, chunk, LaTeX or Typst errors, missing files, broken links, screenshots, browser inspection and output verification | `quarto-render-troubleshooting` |
+| Bento-native layouts, motion, synchronization and migration | `quarto-bento-workflow` when available |
 
-Use `quarto-project-configuration` for `_quarto.yml`, `_metadata.yml`, shared metadata, profiles, parameters, render targets, resources, output directories, or project-level organization.
+Keep Quarto-Bento audience, narrative and teaching decisions here. Ordinary communication design requires neither Bento nor format tooling. Leave scripts, assets, reusable templates, full accessibility audits, deployment and general academic writing to their own workflows.
 
-Use `quarto-format-configuration` for output-format YAML, HTML/PDF/DOCX/revealjs/PowerPoint/Beamer/Typst settings, themes, CSS/SCSS, reference documents, templates, includes, or extensions.
-
-Use `quarto-computation-performance` for cache, freeze, long renders, externalized computation, seeds, precomputed artifacts, or pipeline escalation.
-
-Use `quarto-render-troubleshooting` for failed renders, logs, YAML errors, cell or chunk errors, LaTeX or Typst errors, missing files, broken links, screenshots, browser inspection, rendered artifact checks, or verification claims.
-
-For Quarto-Bento presentations, keep audience, narrative and pedagogical choices here. Use
-`quarto-bento-workflow` when available for Bento-native layouts, motion, source synchronization
-and migration. Use `quarto-format-configuration` for Reveal.js-specific effects. Neither
-specialized skill is required for ordinary communication design.
-
-Do not use this skill as the primary guide for scripts, assets, reusable templates, full accessibility audits, deployment workflows, or broad academic-writing guidance. If the user asks for those while designing a report, keep the report-design part limited and route the rest to the appropriate skill boundary.
+**Before delivery**, check objectives, central claims, numbers, figures, captions and linked evidence against the actual sources. Report source review, completed rendering and visual inspection separately, claiming only checks performed.

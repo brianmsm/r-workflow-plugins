@@ -36,6 +36,7 @@ Prefer Quarto cell options as comments at the top of executable blocks. This pat
 #| label: fig-passengers
 #| echo: false
 #| fig-cap: "Monthly airline passengers (thousands)."
+#| fig-alt: "Passenger numbers rise from 1949 to 1960, with recurring seasonal peaks that grow larger over time."
 
 plot(AirPassengers, ylab = "Passengers (thousands)")
 ```
@@ -76,6 +77,7 @@ See @fig-passengers for the monthly pattern.
 ```{r}
 #| label: fig-passengers
 #| fig-cap: "Monthly airline passengers (thousands)."
+#| fig-alt: "Passenger numbers rise from 1949 to 1960, with recurring seasonal peaks that grow larger over time."
 plot(AirPassengers, ylab = "Passengers (thousands)")
 ```
 ````

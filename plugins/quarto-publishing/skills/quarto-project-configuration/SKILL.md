@@ -5,52 +5,37 @@ description: Use when designing or reviewing shared Quarto project configuration
 
 # Quarto Project Configuration
 
-Use this skill for the project layer of a Quarto workflow, especially `_quarto.yml`, `_metadata.yml`, shared YAML defaults, project profiles, project type, render targets, parameters, bibliography or citation defaults, and organization across multiple `.qmd` files.
+## Choose the scope
 
-## Operating Principles
+Check whether the documents need a project at all. For shared behavior, match the `project:` block in `_quarto.yml` to the intended type (`default`, `website`, `book` or `manuscript`, for example).
 
-- Treat `_quarto.yml` as the shared project configuration layer, not as a dumping ground for every document preference.
-- Keep document YAML in `.qmd` files when the option is truly local to one document.
-- Move repeated YAML into `_quarto.yml` or directory-level `_metadata.yml` when it improves maintainability.
-- Respect Quarto metadata precedence: document YAML overrides directory metadata, which overrides project metadata.
-- Use `_metadata.yml` for directory-specific defaults, such as defaults for reports, posts, slides, or notebooks in one folder.
-- Use project profiles only when the project genuinely needs alternate configurations, such as development vs production, local vs CI, or different versions of the same project.
-- Treat project-level `execute`, `freeze`, `render`, `output-dir`, `resources`, and `execute-dir` as high-impact settings that require conservative review.
-- Do not assume every computational project uses knitr. Check whether the project uses `jupyter`, `engine: julia`, `.ipynb`, `.py`, `.jl`, `.r`, or `.qmd` files before recommending execution, cache, or environment settings.
-- Keep format-specific styling and output behavior shallow here; defer detailed HTML, PDF, DOCX, revealjs, PowerPoint, Beamer, Typst, CSS, templates, and extension decisions to `quarto-format-configuration`.
-- Prefer minimal, reversible edits and explain why a setting belongs at project, directory, or document level.
+Place each default where it benefits the intended documents. Centralize repeated YAML only when it simplifies maintenance. Prefer a small reversible change and explain which documents inherit it.
 
-## Review Checklist
+| Applies to | Put it in | Example |
+| --- | --- | --- |
+| Whole project | `_quarto.yml` | Shared bibliography, CSL, language, citation or cross-reference defaults |
+| One directory | Its `_metadata.yml` | A table of contents for reports only |
+| One document | Its `.qmd` YAML | An intentional exception for a summary |
 
-When reviewing Quarto project configuration, check:
+Document settings take precedence over directory defaults, then project defaults. Check intentional overrides when moving a setting. For a document that declares `format`, specify its complete intended list of formats. See the [metadata examples](references/quarto-project-configuration.md) when combining layers.
 
-1. The project type is clear, especially for common/core project types such as `default`, `website`, `book`, `manuscript`, or no project.
-2. `_quarto.yml` exists when project-level behavior is needed and its `project:` block is appropriate.
-3. Repeated document YAML is centralized only when centralization improves maintainability.
-4. Directory-specific defaults would be clearer in `_metadata.yml` when they apply to one folder.
-5. Document-level YAML overrides project or directory defaults intentionally.
-6. Render targets are explicit enough without being brittle.
-7. `output-dir`, `resources`, and ignored files are consistent with the repository layout.
-8. Shared bibliography, CSL, language, cross-reference, and citation defaults belong at project level.
-9. Parameters represent legitimate report variation rather than hidden global state.
-10. Profiles are justified, named clearly, and limited to real alternate configurations.
-11. Project-level `execute`, `freeze`, and working-directory settings are safe for collaboration.
-12. Format-specific customization is not being reviewed in depth here when it belongs to `quarto-format-configuration`.
+## Identify what varies
 
-## References
+- **Report inputs.** Use explicit, stable [parameters](references/quarto-project-configuration.md) for values such as region or year. Keep unrelated documents independent of those values.
+- **Build configuration.** Prefer a local option or one-time render argument when sufficient. Use clearly named profiles for recurring alternatives such as development and production. Put needed metadata directly in the profile because Quarto does not resolve `metadata-files` there.
 
-For compact examples for `_quarto.yml`, `_metadata.yml`, metadata precedence, profiles, parameters, render targets, output directories, and project-level `freeze`, read `references/quarto-project-configuration.md` when editing or reviewing concrete project configuration.
+## Check what the build selects and copies
 
-## Anti-Scope
+Keep `project.render` predictable as files change. In a project review or profile change, trace active `project.pre-render` and `project.post-render` commands, including their inputs and outputs. Check `output-dir`, copied resources and ignored files against the repository layout.
 
-Do not redesign `.qmd` prose or authoring syntax unless needed to explain configuration placement.
+**Before sharing a profile build**, check the [selected inputs](references/quarto-project-configuration.md#check-the-selected-inputs). A shorter profile list can retain base targets. On a trusted project with permission to inspect, run `quarto inspect --profile public` from the root, substituting the intended profile. Compare `files.input` and `files.resources` with the approved documents and assets, respectively. Check the default separately if it must remain unchanged.
 
-Do not deeply tune output formats, templates, themes, CSS, LaTeX, Typst, DOCX reference documents, revealjs, PowerPoint, Beamer, or custom formats.
+For audience-specific builds, also check [resources](references/quarto-project-configuration.md#resources) and files left in the output directory from earlier builds. Excluding an internal document from rendering can still leave its old HTML available. If inspection is unavailable or forbidden, identify what remains unverified from YAML alone.
 
-Do not design deployment, hosting, GitHub Pages, Netlify, Posit Connect, CI, or publishing pipelines.
+## Review shared execution settings
 
-Do not use this skill as the primary guide for Quarto extensions, Lua filters, brand extensions, project templates, scripts, assets, or validators. Route those requests to the relevant format, authoring, troubleshooting, or future extension/template scope unless they are only being classified as project-configuration boundaries.
+Check the actual sources (`.qmd`, notebooks and scripts) and engines (knitr, Jupyter or Julia) before recommending execution, cache or environment changes. Check how `execute-dir` affects relative paths and how shared `execute` settings affect collaborators. Use the [project freeze example](references/quarto-project-configuration.md) when considering reuse of earlier results.
 
-Do not solve long-running computation architecture beyond conservative project-level `freeze` guidance.
+## Keep the review at project level
 
-Do not perform deep render troubleshooting after failures.
+Review where format settings belong. Leave styling, templates and output behavior to `quarto-format-configuration`, computation and cache design to `quarto-computation-performance`, and failure diagnosis to `quarto-render-troubleshooting`. Limit prose and syntax discussion to explaining placement. Identify dependencies on extensions, filters, branding, project templates, scripts, assets or validators without implementing them. Leave hosting, deployment and CI pipelines outside the review.

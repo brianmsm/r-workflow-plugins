@@ -4,6 +4,15 @@ All notable changes to `quarto-publishing` will be documented here.
 
 ## [Unreleased]
 
+## [0.2.8] - 2026-12-14
+
+### Changed
+
+- Organize report design around reader tasks and distinguish folded HTML source from hidden code. Preserve other output formats when applying document settings.
+- Clarify how profile-specific resource lists affect the files copied to a public build. Test the public profile with a disposable project.
+- Clarify project script execution even when document computation is disabled.
+- Route requested R figures and tables to optional specialist guidance while retaining report design.
+
 ## [0.2.7] - 2026-12-12
 
 - Show a computed Quarto table with a direct summary and caption. Distinguish an in-cell model inspection from precomputation for a separate report render.

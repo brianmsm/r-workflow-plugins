@@ -1,16 +1,5 @@
 # Quarto Computation Performance Reference
 
-Use these compact patterns when reviewing or editing Quarto workflows with expensive computation. Optimize the Quarto workflow, not the statistical method or general algorithm unless the user explicitly asks.
-
-## Decision Matrix
-
-- Compute directly in `.qmd`: cheap, transparent transformations, small summaries, and examples that should stay close to the narrative.
-- Use cell or chunk cache: repeated expensive executable cells where source-code changes are the main invalidation trigger.
-- Use project freeze: many computational documents or collaborators need stable project renders without rerunning every document.
-- Use precomputed artifacts: model objects, simulation results, large tables, or expensive data prep can be reused across renders when regeneration during render is slow, fragile, or unnecessary.
-- Use external scripts: the analysis has clear steps that should be run, tested, or reviewed independently from publication.
-- Use a pipeline tool: dependencies are multi-step, outputs are reused by several documents, or invalidation needs to be explicit.
-
 ## Cache Basics
 
 Enable cache at document or project level only after checking the execution engine:

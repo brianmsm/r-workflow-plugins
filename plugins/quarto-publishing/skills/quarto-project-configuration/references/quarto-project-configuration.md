@@ -87,6 +87,28 @@ Avoid profiles when a simple document option or one-time render argument is enou
 
 Profile-specific configuration is merged over the top-level `_quarto.yml`. Avoid using `metadata-files` inside profile configuration, because Quarto does not resolve `metadata-files` in profiles; copy the needed metadata directly into the profile file instead.
 
+### Check the selected inputs
+
+When the base project renders `[index.qmd, internal.qmd]`, setting `render: [index.qmd]` in a public profile can still select both documents. If the intended inputs differ by audience, define each list in its respective profile and omit the shared list. Explicitly activate the intended profile. If the base lists must stay shared, exclude known files with quoted patterns.
+
+For example, suppose `_quarto.yml` also sets `project.output-dir: build` and `project.resources: ["data/*.csv"]`. With `data/internal.csv` and `data/public.csv` present, a public profile with `resources: []` still selects both CSVs in Quarto 1.11.9. Exclude the internal document and asset separately.
+
+```yaml
+# _quarto-public.yml
+project:
+  render: ["!internal.qmd"]
+  resources: ["!data/internal.csv"]
+```
+
+On a trusted project where inspection is permitted, compare the selected files from the project root without rendering. With no other profiles active, expect these sets.
+
+| Command | `files.input` | `files.resources` |
+| --- | --- | --- |
+| `quarto inspect` | `index.qmd`, `internal.qmd` | `data/internal.csv`, `data/public.csv` |
+| `quarto inspect --profile public` | `index.qmd` | `data/public.csv` |
+
+The merged configuration can show both a filename and its exclusion. Check previously generated files separately before distribution. See [Quarto profiles](https://quarto.org/docs/projects/profiles.html).
+
 ## Render Targets and Output Directories
 
 Use `project.render` to make project renders predictable:

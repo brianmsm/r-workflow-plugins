@@ -5,8 +5,6 @@ description: Use when Quarto execution cost, safety or recomputation governs dec
 
 # Quarto Computation Performance
 
-Use this skill to reduce unnecessary recomputation and make Quarto workflows safer, faster, and easier to validate.
-
 ## Core Judgment
 
 Decide whether the `.qmd` should compute results directly, consume precomputed artifacts, or sit downstream from an external pipeline.
@@ -34,6 +32,7 @@ A `.qmd` may contain lightweight, transparent computation. Heavy simulations, ex
 - Use document/project-level `execute: freeze` mainly for global project renders; do not present `freeze` as chunk-level cache.
 - Remember that incremental renders of a single document or subdirectory execute code by default, even in projects that use `freeze`.
 - Treat R/knitr, Python/Jupyter, and Julia execution as engine-specific when cache, environments, kernels, or invalidation are part of the task.
+- `--no-execute` suppresses document computation. Configured [project scripts](https://quarto.org/docs/projects/scripts.html) can still run. Inspect the active profile and pre/post-render commands before a render. If execution is forbidden, review source or existing output only.
 - Use render flags such as `--cache`, `--no-cache`, `--cache-refresh`, `--execute`, `--no-execute`, `--execute-param`, `--execute-params`, `--execute-dir`, `--use-freezer`, and `--profile` only when they support targeted validation or a clear workflow.
 - Treat `targets`, `drake`, Make, Arrow, DuckDB, Parquet, `.rds`, `.qs`, and similar tools as workflow choices, not default requirements.
 
@@ -51,4 +50,4 @@ CI, hosting, and release automation are outside the current skill's scope; do no
 
 ## References
 
-For compact decision rules and examples for cache/freeze, artifacts, externalized computation, pipeline escalation, random seeds, and proportional validation, read `references/computation-performance.md` when editing or reviewing concrete computation-heavy Quarto workflows.
+Check the [engine](references/computation-performance.md#engine-aware-execution) before changing caching. For stale output, trace the relevant [cache](references/computation-performance.md#cache-basics), [project freeze](references/computation-performance.md#freeze-basics) or [artifact provenance](references/computation-performance.md#precomputed-artifacts). For stochastic work, verify [seeds](references/computation-performance.md#random-seeds).

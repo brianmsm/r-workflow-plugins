@@ -37,7 +37,8 @@ Choose format-specific Quarto options for the intended delivered artifact.
 ## References
 
 - **Presentations (revealjs, PPTX, Beamer):** read `references/presentations.md` for format choice, options, templates and notes.
-- **Other formats (HTML, LaTeX/Typst PDF, DOCX, books, websites, ePub, extensions):** read `references/quarto-format-configuration.md` for concrete YAML/format questions.
+- For Word styles and `reference-doc`, use [DOCX](references/quarto-format-configuration.md#docx). Set project render targets in `quarto-project-configuration`.
+- For format options, go to [HTML](references/quarto-format-configuration.md#html-output), [LaTeX PDF](references/quarto-format-configuration.md#pdf-via-latex), [Typst PDF](references/quarto-format-configuration.md#pdf-via-typst) or the [format index](references/quarto-format-configuration.md#contents).
 
 Read **both only** when the task genuinely spans both lookup needs; do not load the general format guide merely because a slide deck uses Quarto.
 

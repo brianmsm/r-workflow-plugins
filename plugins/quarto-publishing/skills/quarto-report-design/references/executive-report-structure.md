@@ -1,7 +1,5 @@
 # Executive Report Structure
 
-Use this reference when the report is meant to support decisions, summarize analytical implications, or communicate findings to readers who should not need to inspect technical machinery.
-
 ## Default Structure
 
 Use this as a starting point, not a required outline. Preserve an approved structure when it serves the reader's task.
@@ -15,7 +13,7 @@ Use this as a starting point, not a required outline. Preserve an approved struc
 
 ## Communication Brief
 
-Before drafting, identify the reader's decision or interpretation task, whether the deliverable is public or internal, whether it should describe the current analytical state or a change history, and which local terminology or style constraints apply.
+Name the decision and the evidence that could change it. Distinguish a current assessment from a change history.
 
 For public-facing reports, distinguish:
 

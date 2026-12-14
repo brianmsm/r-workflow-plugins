@@ -5,8 +5,6 @@ description: Use only for direct Quarto .qmd source authoring and review, includ
 
 # Quarto Authoring Core
 
-Use this skill for Quarto `.qmd` authoring and review tasks, especially analytical documents that combine prose, Markdown, citations, cross-references, equations, figures, tables, callouts, and executable code cells.
-
 ## Operating Principles
 
 - Treat the `.qmd` source as the primary artifact.
@@ -49,7 +47,7 @@ When reviewing a `.qmd`, check:
 
 ## References
 
-For compact syntax examples for document YAML, executable cells, cross-references, citations, callouts, engine-aware authoring, and R Markdown interoperability, read `references/qmd-authoring-patterns.md` when editing or reviewing concrete `.qmd` syntax.
+For broken table or figure links, check [cross-references](references/qmd-authoring-patterns.md#cross-references). For a code edit, check [executable cells](references/qmd-authoring-patterns.md#executable-cells). Use the same guide for the specific construct in question, such as [citations](references/qmd-authoring-patterns.md#citations) or [R Markdown interoperability](references/qmd-authoring-patterns.md#r-markdown-interoperability). A prose-only edit can stay local.
 
 ## Anti-Scope
 

@@ -5,22 +5,12 @@ description: "Use to diagnose Quarto render failures or verify rendered HTML, DO
 
 # Quarto Render Troubleshooting
 
-Diagnose and verify Quarto render or artifact defects; a successful render command alone does not establish a sound output.
-
-## Core Role
-
-Start from the observed failure or questionable output, isolate the smallest likely cause, apply a targeted fix when tools are available, and verify only what was actually checked.
-
-Never claim that a render, screenshot, browser path, link, anchor, or output was checked unless it was actually checked.
-
-## First Triage
-
-Classify the observed problem before changing files: **command/environment**, **YAML/metadata**, **execution/data**, **assets/paths**, **format**, or **rendered-output defect**. Identify the actual engine and first meaningful error; local-versus-CI mismatches may change which explanation fits. For failure signatures and diagnostic commands, consult `references/render-troubleshooting.md`.
+Start with the first failing stage and the actual engine. For an execution halt check [object availability and working directory](references/render-troubleshooting.md#execution-errors-and-working-directory). For a completed render with a layout defect, inspect the [delivered artifact](references/render-troubleshooting.md#post-render-verification). If only CI fails, compare [execution environments](references/render-troubleshooting.md#local-vs-ci-differences).
 
 ## Preferred Workflow
 
 1. Inspect the exact user-requested operation, QMD, output format, profile and relevant error/claim.
-2. **Before running Quarto**, check whether the render would execute source code or other side effects. A rendering/verification request permits only its authorized, trusted scope; do not execute untrusted or unapproved computation to test a visual fix. If execution is forbidden, unsafe or unavailable, stay with source/static review and state the limit.
+2. **Before running Quarto**, check whether the render would execute source code or other side effects, including pre/post-render scripts in the active project and profile. A rendering/verification request permits only its authorized, trusted scope; do not execute untrusted or unapproved computation to test a visual fix. If execution is forbidden, unsafe or unavailable, stay with source/static review and state the limit.
 3. Prefer the smallest authorized render or output inspection that can answer the question. Use `quarto check` for engine problems and escalate to logs, `--debug` or `--execute-debug` only when the initial error is insufficient; exact commands are in the reference.
 4. Fix the smallest relevant cause, then repeat only the affected verification under the same permission boundary.
 5. Report source, render, structural, visual and interactive outcomes **separately**, including what was not checked.
@@ -61,7 +51,7 @@ Diagnose the specific failing layer rather than running a universal checklist:
 - **Output engines:** LaTeX/Typst PDF, DOCX sections/tables/captions, presentation navigation, HTML themes and assets.
 - **Rendered fidelity:** anchor targets, citations, Mermaid SVG, lightbox and readable labels/contrast at actual display widths; verify configured browser interactions when warranted.
 
-Use `references/render-troubleshooting.md` for format-specific procedures. Do not create environment checks, caches or wrappers inside the user's QMD as a default response to troubleshooting.
+Do not create environment checks, caches or wrappers inside the user's QMD as a default response to troubleshooting.
 
 ## Boundary Rules
 
@@ -79,6 +69,4 @@ Hosting/CI deployment and comprehensive accessibility audits are outside the cur
 
 Use **"verified" only for actions performed**. A successful `quarto render` does not establish readable figures, resolved links or working interactive controls. Distinguish source/static, rendered, structural, visual and interactive evidence; explicitly name any untested format or medium rather than implying it passed.
 
-## References
-
-For compact diagnosis patterns for render failures, YAML errors, execution errors, paths/assets, LaTeX/Typst failures, citations, cross-references, HTML verification, and local-vs-CI differences, read `references/render-troubleshooting.md` when fixing or verifying concrete Quarto render/output problems.
+For other failure signatures, use the [diagnostic index](references/render-troubleshooting.md#contents).
