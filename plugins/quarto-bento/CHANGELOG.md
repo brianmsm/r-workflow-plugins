@@ -4,6 +4,12 @@ Versions belong to this **agent plugin**, independently of the Quarto-Bento appl
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-12-14
+
+### Changed
+
+- Point deck creation, component edits, selective synchronization and stale-revision recovery to the relevant workflow sections.
+
 ## [0.2.2] - 2026-12-12
 
 - Explain why the table example generates 120 rows to test scrolling and page continuation.

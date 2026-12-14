@@ -13,12 +13,13 @@ explicitly owns a visual field. Generated `*.bento.html` is output, not saved de
 - If activated for ordinary Reveal.js/PPTX/Beamer, unrelated HTML copies, or notes-only summaries,
   handle that work **without Bento state operations**. Incidental mentions of Bento do not establish a
   Bento task.
-- **Read only the reference needed:** [agent-api.md](references/agent-api.md) for JSON snapshots,
-  checked patching and selected-source schemas;
-  [sync-and-recovery.md](references/sync-and-recovery.md) for execution effects, Apply lifecycle, HTML
-  visibility, Studio, capture and recovery;
-  [authoring-components.md](references/authoring-components.md) for QMD/component syntax, reusable
-  theme/slot designs, computed layouts, scroll output and bounded inline widgets.
+- For a new deck, start with [source setup](references/authoring-components.md#a-new-presentation).
+  For an existing deck, check [component limits](references/authoring-components.md#content-limits-that-affect-editing)
+  and [field ownership](references/authoring-components.md#reusable-design-and-explicit-ownership).
+- For JSON edits, check the [snapshot](references/agent-api.md#snapshot-before-mutation) and [patch envelope](references/agent-api.md#patch-envelope).
+  Check [operation effects](references/sync-and-recovery.md#operation-effects) before preview, Apply or render.
+  For one source change use the [selective sync contract](references/agent-api.md#selectively-synchronize-authored-changes-011)
+  (pinned CLI 0.1.1 contract, check the installed schema). On a stale revision, follow [recovery](references/sync-and-recovery.md#refusals-and-safe-recovery).
 
 ## Required Invariants
 
@@ -32,7 +33,7 @@ explicitly owns a visual field. Generated `*.bento.html` is output, not saved de
    `.qbento-design` patches need source authorization; supporting technical identities may already be
    within scope. If an edit exceeds permission, **STOP before Apply**. Do not rewrite the plan or
    invent `--no-annotations`; follow
-   [agent-api.md](references/agent-api.md#selectively-synchronize-authored-changes-011).
+   [the checked plan](references/agent-api.md#selectively-synchronize-authored-changes-011).
 3. **MUST gate HTML publication separately.** Selected QMD sync does **not** filter saved native text
    from generated HTML. Compare the **whole saved deck and pending work** with allowed/forbidden
    output. If excluded text may not be published, stop without discarding it; clarify unclear
