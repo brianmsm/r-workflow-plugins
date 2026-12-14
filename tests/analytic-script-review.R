@@ -365,6 +365,15 @@ check_settings(table = TRUE)
 check_settings(c(paste0("--project=", scripts), path))
 unlink(shared)
 check_settings()
+# A local-only study inside a larger repository is still discoverable.
+for (boundary in file.path(project, c(".git", "team.Rproj", "_quarto.yml"))) {
+  writeLines("gitdir: ../.git/worktrees/team", boundary)
+  check_settings()
+  check_settings(c(paste0("--project=", project), path), table = TRUE)
+  settings("table-style: tidyverse", "style-policy: require")
+  check_settings(table = TRUE)
+  unlink(c(shared, boundary))
+}
 settings("table-style: base")
 unlink(nested_local)
 writeLines("# A nested project", file.path(scripts, "RESEARCH.md"))

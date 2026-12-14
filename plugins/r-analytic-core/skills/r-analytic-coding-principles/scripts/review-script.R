@@ -270,20 +270,10 @@ has_git_marker <- function(directory) {
 
 find_project <- function(path) {
   directory <- dirname(normalizePath(path, mustWork = TRUE))
-  markers <- c("RESEARCH.md", "_quarto.yml")
   personal_root <- NULL
   repeat {
-    r_projects <- list.files(
-      directory,
-      pattern = "[.]Rproj$",
-      all.files = TRUE,
-      full.names = TRUE
-    )
-    if (
-      any(file_test("-f", file.path(directory, markers))) ||
-        any(file_test("-f", r_projects)) ||
-        has_git_marker(directory)
-    ) {
+    # A nested personal note cannot silently bypass a shared requirement.
+    if (file_test("-f", file.path(directory, "RESEARCH.md"))) {
       return(directory)
     }
     if (
@@ -293,7 +283,18 @@ find_project <- function(path) {
       personal_root <- directory
     }
     parent <- dirname(directory)
-    if (parent == directory) {
+    r_projects <- list.files(
+      directory,
+      pattern = "[.]Rproj$",
+      all.files = TRUE,
+      full.names = TRUE
+    )
+    if (
+      parent == directory ||
+        file_test("-f", file.path(directory, "_quarto.yml")) ||
+        any(file_test("-f", r_projects)) ||
+        has_git_marker(directory)
+    ) {
       return(if (is.null(personal_root)) directory else personal_root)
     }
     directory <- parent
