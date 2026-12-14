@@ -53,4 +53,8 @@ codex plugin add r-applied-analysis@r-workflow-plugins
 claude plugin install --scope user r-applied-analysis@r-workflow-plugins
 ```
 
-For Antigravity CLI, install a local directory extracted from `r-applied-analysis-v0.2.0` with `agy plugin install <directory>`. See the [agent setup guide](https://github.com/brianmsm/r-workflow-plugins/blob/r-applied-analysis-v0.1.0/docs/agent-setup.md) for registration, exact tag extraction and native invocation.
+Install with Antigravity CLI from the tagged directory. See [agent setup](https://github.com/brianmsm/r-workflow-plugins/blob/main/docs/agent-setup.md#antigravity-cli) for updates and verification.
+
+```sh
+agy plugin install https://github.com/brianmsm/r-workflow-plugins/tree/r-applied-analysis-v0.2.0/plugins/r-applied-analysis
+```

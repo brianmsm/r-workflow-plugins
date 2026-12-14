@@ -2,6 +2,8 @@
 
 Plugins contain shared `skills/<skill>/SKILL.md` instructions and only the adapters required by their supported hosts. Versions and tag pins are authoritative in plugin manifests and the public catalogs; see the [plugin map](../README.md) and [release process](release-process.md).
 
+Choose a setup for [Codex](#codex), [Claude Code](#claude-code), [Antigravity CLI](#antigravity-cli), [Oh My Pi](#oh-my-pi), [GitHub Copilot CLI](#github-copilot-cli), [Grok Build](#grok-build), [Pi](#pi) or [OpenCode](#opencode). Existing [Gemini CLI](#gemini-cli) installations can still load individual skills.
+
 ## Codex
 
 Register the catalog once, then refresh it before installing new releases:
@@ -46,31 +48,117 @@ Reference: [Claude Code marketplaces](https://code.claude.com/docs/en/plugin-mar
 
 ## Antigravity CLI
 
-Six plugins include `.antigravity-plugin/plugin.json` — `r-data-wrangling`, `r-applied-analysis`, `r-psychometrics`, `r-simulation-methods`, `r-meta-analysis` and `r-research-outputs`. They share the same skill bodies and resource files as Codex and Claude. The original four adapters were tested with `agy 1.4.10`. Manifest validation and live host behavior are separate checks.
-
-The CLI accepts a local plugin directory. To install an exact release from an existing Git clone without changing its working branch, extract only the committed plugin payload into a new directory:
+Use Antigravity CLI for new Google setups. Copy the link address for a tagged directory into `agy plugin install`. This example installs psychometrics and lists its version and enabled skills.
 
 ```sh
-stage=$(mktemp -d)
-git archive r-data-wrangling-v0.2.0 plugins/r-data-wrangling | tar -x -C "$stage"
-agy plugin validate "$stage/plugins/r-data-wrangling" --strict
-agy plugin install "$stage/plugins/r-data-wrangling"
+agy plugin install https://github.com/brianmsm/r-workflow-plugins/tree/r-psychometrics-v0.3.0/plugins/r-psychometrics
 agy plugin list --json
 ```
 
-Repeat with the corresponding plugin name/tag for the other three releases. Retain the staged directory if needed for provenance; do not package ignored simulation output from a working directory. Use the installation location reported by `agy plugin list --json`; do not assume that a workspace test directory or a historical profile layout is the global install root. Global installation was verified with CLI 1.4.10, not with the IDE interface.
+| Plugin | Tagged GitHub directory |
+| --- | --- |
+| `quarto-bento` | [quarto-bento-v0.2.3](https://github.com/brianmsm/r-workflow-plugins/tree/quarto-bento-v0.2.3/plugins/quarto-bento) |
+| `quarto-publishing` | [quarto-publishing-v0.2.8](https://github.com/brianmsm/r-workflow-plugins/tree/quarto-publishing-v0.2.8/plugins/quarto-publishing) |
+| `r-analytic-core` | [r-analytic-core-v0.2.0](https://github.com/brianmsm/r-workflow-plugins/tree/r-analytic-core-v0.2.0/plugins/r-analytic-core) |
+| `r-applied-analysis` | [r-applied-analysis-v0.2.0](https://github.com/brianmsm/r-workflow-plugins/tree/r-applied-analysis-v0.2.0/plugins/r-applied-analysis) |
+| `r-data-wrangling` | [r-data-wrangling-v0.2.0](https://github.com/brianmsm/r-workflow-plugins/tree/r-data-wrangling-v0.2.0/plugins/r-data-wrangling) |
+| `r-meta-analysis` | [r-meta-analysis-v0.1.0](https://github.com/brianmsm/r-workflow-plugins/tree/r-meta-analysis-v0.1.0/plugins/r-meta-analysis) |
+| `r-package-development` | [r-package-development-v0.1.0](https://github.com/brianmsm/r-workflow-plugins/tree/r-package-development-v0.1.0/plugins/r-package-development) |
+| `r-psychometrics` | [r-psychometrics-v0.3.0](https://github.com/brianmsm/r-workflow-plugins/tree/r-psychometrics-v0.3.0/plugins/r-psychometrics) |
+| `r-research-outputs` | [r-research-outputs-v0.1.0](https://github.com/brianmsm/r-workflow-plugins/tree/r-research-outputs-v0.1.0/plugins/r-research-outputs) |
+| `r-research-projects` | [r-research-projects-v0.1.0](https://github.com/brianmsm/r-workflow-plugins/tree/r-research-projects-v0.1.0/plugins/r-research-projects) |
+| `r-simulation-methods` | [r-simulation-methods-v0.2.0](https://github.com/brianmsm/r-workflow-plugins/tree/r-simulation-methods-v0.2.0/plugins/r-simulation-methods) |
+| `rmarkdown-workflows` | [rmarkdown-workflows-v0.1.0](https://github.com/brianmsm/r-workflow-plugins/tree/rmarkdown-workflows-v0.1.0/plugins/rmarkdown-workflows) |
 
-Antigravity's named remote marketplace syntax currently targets its official marketplace, not this repository's Codex/Claude catalog alias. Do not assume `plugin@r-workflow-plugins` is supported. Installation from a pinned local extraction avoids ambiguity about a monorepo URL or Git subdirectory.
+The CLI reads native `.antigravity-plugin/plugin.json` manifests for data wrangling, applied analysis, psychometrics, simulation, meta-analysis and research outputs. It converts the other six from their Claude Code manifests during installation. A strict check of an unconverted Claude directory can fail before conversion. Use the installed inventory to verify the result. The repository name is not a registered Antigravity marketplace alias.
 
-Invoke `/r-applied-analysis:r-survey-analysis` for a packaged skill. A workspace-local test can instead place full plugins in `.agents/plugins/`. Individual complete skill folders can be placed in `.agents/skills/`, but this tests standalone skill loading rather than native plugin installation.
+To update one plugin, install its new tagged URL and check the version. Invoke a packaged skill with its plugin name, for example `/r-applied-analysis:r-survey-analysis`. For an offline install from a clone with tags, extract only the chosen plugin into a fresh directory.
 
-References: [plugin authoring](https://antigravity.google/docs/build-plugins/), [CLI plugin installation](https://antigravity.google/docs/plugins?tab=cli), and [marketplace contract](https://antigravity.google/docs/marketplace).
+```sh
+stage=$(mktemp -d)
+git archive r-psychometrics-v0.3.0 plugins/r-psychometrics | tar -x -C "$stage"
+agy plugin install "$stage/plugins/r-psychometrics"
+agy plugin list --json
+```
 
-## Gemini CLI and Other Hosts
+See [Antigravity plugin installation](https://antigravity.google/docs/marketplace/) and [plugin authoring](https://antigravity.google/docs/build-plugins/). The checks here cover the CLI. IDE discovery can differ.
 
-No `gemini-extension.json` adapter is distributed. A host's support for standalone Agent Skills is not proof that it installs the full plugin. The Antigravity CLI evaluation does not certify Gemini CLI, another model or another version.
+## Oh My Pi, GitHub Copilot CLI and Grok Build
 
-Keep a skill's complete folder, including conditional references and assets. Local resource links in the new research skills stay inside that folder; optional developer-evidence links point to public tagged source. Do not create separate copies of the same instructions for each agent or make a sibling plugin an implicit dependency.
+These clients can use the existing GitHub marketplace. Pick one block, skip registration if already configured, and review the source before confirming installation. Change the plugin name before `@` to select another release from the catalog.
+
+### Oh My Pi
+
+```sh
+omp plugin marketplace add brianmsm/r-workflow-plugins
+omp plugin install r-psychometrics@r-workflow-plugins
+omp plugin list --json
+```
+
+Use `omp render-system` in a clean project to check which skills the agent sees. Its output can include private project instructions. See the [OMP plugin manager](https://github.com/can1357/oh-my-pi/blob/main/docs/plugin-manager-installer-plumbing.md).
+
+### GitHub Copilot CLI
+
+```sh
+copilot plugin marketplace add brianmsm/r-workflow-plugins
+copilot plugin install r-psychometrics@r-workflow-plugins
+copilot plugin list
+copilot skill list
+```
+
+See the [Copilot CLI plugin reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference).
+
+### Grok Build
+
+```sh
+grok plugin marketplace add brianmsm/r-workflow-plugins
+grok plugin install r-psychometrics@r-workflow-plugins
+grok plugin details r-psychometrics
+```
+
+Use `grok inspect --json` locally to check discovery. The output may include project configuration.
+
+## Pi
+
+From a trusted checkout, choose **one** installation scope. This command loads one plugin.
+
+```sh
+pi install ./plugins/r-psychometrics
+```
+
+To load all skills, run this from a checkout containing the root [Pi manifest](../package.json).
+
+```sh
+pi install .
+pi list
+```
+
+Pi keeps local packages linked to their source directories. Keep the checkout available. Run `/reload` after updating it and try `/skill:r-cfa-sem`. The whole set follows one repository revision. For independently pinned installs, use separate directories extracted from the relevant tags. Avoid installing the same skill twice. See [Pi packages](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/packages.md).
+
+## OpenCode
+
+In OpenCode 2, add a directory to the existing `skills` array in the global `opencode.json`. Replace the example with an absolute path to a trusted checkout. A directory ending in `plugins/r-psychometrics/skills` limits discovery to that plugin.
+
+```json
+{
+  "skills": ["/absolute/path/to/r-workflow-plugins/plugins"]
+}
+```
+
+For a hosted setup, use the base URL of a [generated catalog](release-process.md#opencode-skills-catalog) in the same array. Confirm that the URL serves `index.json` and the listed files first. The URL must end in the directory containing the index. Use one source per skill ID.
+
+Allow discovery to finish before checking `GET /api/skill` in the active instance. Check a reference and a bundled script using the skill's local directory. The experimental file endpoint can return 404 even when the local resources are readable. See [OpenCode skill sources](https://opencode.ai/docs/skills/) and the [API](https://opencode.ai/docs/build/api).
+
+## Gemini CLI
+
+For existing Gemini CLI installations, the compatibility path is to install each plugin's skills directory from a trusted checkout. For new setups or migration, use [Antigravity CLI](#antigravity-cli) and Google's [migration guide](https://antigravity.google/docs/cli/gcli-migration/).
+
+```sh
+gemini skills install ./plugins/r-psychometrics/skills
+gemini skills list
+```
+
+Repeat for each desired plugin. The top-level `plugins/` directory is too high for this installer. Gemini copies individual skill folders, including their resources. This repository does not ship a native `gemini-extension.json`. See [Gemini CLI skills](https://geminicli.com/docs/cli/skills/).
 
 ## Verification Boundaries
 

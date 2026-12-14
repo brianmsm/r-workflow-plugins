@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "pi": {
+    "skills": ["plugins/*/skills"]
+  }
+}
