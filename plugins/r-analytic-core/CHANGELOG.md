@@ -4,6 +4,7 @@ All notable changes to `r-analytic-core` will be documented here. Versions and t
 
 ## [Unreleased]
 
+- Use the documented call on the supplied data. Keep checks for hypothetical failures separate from interactive scripts and preserve required workflow safeguards.
 - Honor optional project table preferences and scoped task overrides in standalone script review. Keep neutral review available for base R, `data.table` and deliberately mixed scripts.
 
 ## [0.2.0] - 2026-12-14

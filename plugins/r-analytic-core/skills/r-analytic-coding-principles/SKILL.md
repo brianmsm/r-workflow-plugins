@@ -35,9 +35,9 @@ performance::model_performance(fit)
 
 ## Use the simplest call that works on these data
 
-Try the ordinary call on the supplied inputs first. Keep required inputs and options that change the method, meaning or execution, including explicit settings taught or essential for replication. Briefly explain consequential defaults.
+Start with the documented package call on the supplied data. Check that its inputs, defaults and returned quantity match the question. When they do, trust that behavior and deliver the call directly. Omit arguments that repeat defaults unless teaching a setting or pinning it for replication. Explain consequential defaults briefly.
 
-**Use documented interfaces throughout, including verification.** Check class methods and specialist helpers before rebuilding a quantity or display. Once a result matches the target, use it directly. Never recalculate it for reassurance. Reserve independent arithmetic for an explicit audit, teaching, a different estimand or a concrete discrepancy. Select named terms, groups or documented components. If access is unclear, [check the public interface](references/verification-and-guardrails.md#read-results-through-the-public-interface). Never rely on private slots, undocumented attributes or fields, package internals or parsed console output.
+**Use documented interfaces throughout, including verification.** Check class methods and specialist helpers before rebuilding a quantity or display. Reserve independent arithmetic for an audit, teaching, a different estimand or a concrete limitation. Select named terms, groups or documented components. If access is unclear, [check the public interface](references/verification-and-guardrails.md#read-results-through-the-public-interface). Never rely on private slots, undocumented attributes or fields, package internals or parsed console output.
 
 **Default to tidyverse throughout new table work.** Follow explicit task requests first, then required [project settings](references/research-first-coding-style.md#choose-the-table-idiom). Preserve the idiom of edited code. For new work, project preferences and then established conventions override the default. A base `data.frame` input, a simulation fixture or your own draft does not establish a project convention. Keep semantics, analytical calls and required API types intact.
 
@@ -52,14 +52,14 @@ Attach a frequently used package once with `library(pkg)` on its own line. For o
 
 ## Verify separately and deliver the decision
 
-Check inputs, warnings, assumptions, fit and returned values in the verification session. Investigate failures. Decide what the reader needs to reproduce, assess or change a conclusion.
+An ordinary research script analyzes the supplied data. Check inputs, warnings, assumptions, fit and returned values in the verification session. Investigate failures there. For each check, decide what the reader needs to reproduce, assess or change a conclusion.
 
 | What does the check decide? | What belongs in the script? |
 | --- | --- |
-| Did the call work on these inputs? | Leave technical probes in verification. Never protect a verified interactive call with hypothetical `if`, `stop()`, `stopifnot()`, `tryCatch()` or substitute results. |
+| Did the inputs and call pass inspection? | Keep probes and cross-checks in verification. Never turn a passed check into an `if`, `stop()`, `stopifnot()` or `tryCatch()` in the analysis. A failure only on invented inputs is no reason to replace, wrap or duplicate a working call. |
 | Which observations or responses count, or how does an adaptive method proceed? | Preserve the conditions that implement the rule and make the sample and exclusions recoverable. |
 | Can the reader judge the result? | Follow the method's diagnostic guidance. Supply any missing count, plot or [diagnostic evidence](references/verification-and-guardrails.md#where-diagnostic-evidence-belongs) beside the decision and explain what to inspect. If a necessary diagnostic cannot run, preserve its call and flag the unresolved decision. |
-| Must the workflow reject incoming data? | Keep required validation and rejection rules for explicit or established workflows. A problem in this dataset alone creates no future rule. |
+| Must the workflow handle future inputs? | Keep validation, rejection and recovery rules required by the requested or established workflow. A problem in this dataset alone creates no future rule. |
 
 Resolve **“if appropriate”** on the supplied data. Explain the basis beside the direct calculation and leave changing estimates in the output. If unsupported, explain why and comment out any useful future call. If approval or evidence is pending, defer only the affected step.
 
