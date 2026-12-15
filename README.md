@@ -27,7 +27,7 @@ See the [architecture](docs/architecture.md) for boundaries, and the [Research M
 
 ## Starting a study
 
-In the development checkout, ask “Help me start an R research project” or invoke [`r-research-init`](plugins/r-research-projects/skills/r-research-init/SKILL.md) where supported. Choose guided work, efficient code, results only or custom settings. The agent can save a readable study brief and remember project or personal preferences. You can also go straight to an analysis. The setup skill is pending release.
+In the development checkout, ask “Help me start an R research project” or invoke [`r-research-init`](plugins/r-research-projects/skills/r-research-init/SKILL.md) where supported. Choose guided work, efficient code, results only or custom settings. The agent can save a readable study brief and remember project or personal preferences. You can also [ask agents to use R Analytic Core](plugins/r-research-projects/README.md#choose-where-to-use-r-analytic-core) in one study or across projects, or go straight to an analysis. The setup skill is pending release.
 
 ## Installation
 

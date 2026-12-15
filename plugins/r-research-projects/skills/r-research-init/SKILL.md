@@ -1,13 +1,13 @@
 ---
 name: r-research-init
-description: Start or organize an R research project, choose how to collaborate, or save or revise project preferences and a study brief. Use for explicit setup or clear kickoff intent. Skip for a concrete analysis, debugging, planning alone or a routine continuation.
+description: Start an R research project, save or revise its brief and preferences, or configure automatic use of R Analytic Core in AGENTS.md or personal instructions across projects. Use for explicit setup or clear kickoff intent. Skip routine analysis, debugging and planning alone.
 ---
 
 # Start a research project
 
-Inspect the intended project root, applicable instructions, existing brief, protocol and a few representative files first. Check Git with `git rev-parse --show-toplevel` before claiming the study is in a repository or choosing Git visibility. A visible `.git` entry can be an empty sandbox mount. Distinguish a parent repository, an ordinary folder and a failed check. Keep edits in the study root.
+Go straight to the requested change. For Core activation alone, use the [instruction file guide](references/project-files.md#activate-core) and skip the study interview and brief. Installing the plugin makes it available. A reminder tells agents when to use it. For an analysis, use existing decisions and get on with it.
 
-A request to change one preference goes straight to that change. When the request is just to do an analysis, use existing decisions and get on with it.
+For study setup inspect the intended root, applicable instructions, existing brief, protocol and a few representative files. Check Git with `git rev-parse --show-toplevel` before choosing Git visibility. A visible `.git` entry can be an empty sandbox mount. Distinguish a parent repository, an ordinary folder and a failed check. Keep edits in the study root unless the user explicitly selects personal instructions for named clients.
 
 ## Offer one short path
 
@@ -27,6 +27,12 @@ Profiles fill gaps. Keep an existing table choice or engine unless the user spec
 "Fast" may mean a short conversation. Clarify only if it matters. With no preference, preserve existing behavior and default to readable tidyverse table work. Never change an estimator, hide a limitation or decide a consequential unresolved question on the strength of a profile.
 
 For customization or a concrete environment need, [offer the relevant choices](references/options.md). Allow direct changes in ordinary language at any time. For example, “Keep explaining each step, but use base R for tables in this study.” For an explicit reset, remove the chosen override and its dependent policy and explain what will apply instead.
+
+## Choose where to apply R coding guidance
+
+At kickoff include Core in the saving question, even in a preview. For example, “Where should agents use Core to write and check readable R code? This project (recommended for teams), all my projects in selected apps, keep current instructions, or ask for it manually.” Offer only applicable choices.
+
+Respect prior choices. Saving a brief, selecting a profile or changing a preference alone leaves Core activation unchanged. Keep local-only setup local.
 
 ## Save the outcome
 

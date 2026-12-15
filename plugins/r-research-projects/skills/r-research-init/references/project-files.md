@@ -1,6 +1,30 @@
 # A brief that survives the conversation
 
-## Choose the destination before editing
+## Activate Core
+
+Use the chosen scope. A preview follows the same scope and preservation rules without writing. For **keep existing** or **manual**, add nothing. Manual use means the user can request `r-analytic-coding-principles` directly. Other discovery mechanisms may still select it. Remove a saved reminder only on an explicit request, preserving the brief link and other instructions.
+
+For **this project**, propose one rule in the study root's `AGENTS.md`. For **all my projects**, establish which clients the user wants and identify their active personal instruction files. Explain that these affect other workspaces. Edit only the authorized destinations. Never put study links, local paths or research preferences in a global rule.
+
+| Client | Personal instructions | Project discovery |
+| --- | --- | --- |
+| [Codex](https://developers.openai.com/codex/guides/agents-md) | `$CODEX_HOME/AGENTS.md`, normally `~/.codex/AGENTS.md` | Check for a nonempty `AGENTS.override.md` at each scope. It takes precedence there. Flag a shadowed destination or a truncated instruction chain. |
+| [Claude Code](https://code.claude.com/docs/en/memory) | `~/.claude/CLAUDE.md` | A project or ancestor `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` can displace `AGENTS.md`. Check active settings and imports. If needed, offer a relative `@AGENTS.md` import from a same-directory `CLAUDE.md`. Explain that this loads the whole file. |
+| [Antigravity](https://antigravity.google/docs/rules/) | Reuse an active global rules file or propose `~/.gemini/AGENTS.md` | Check both `GEMINI.md` and `AGENTS.md` for equivalent rules. |
+
+Check the client's active configuration. For personal files, check whether other clients point to the same target, including clients outside the request. Show the resolved file and known scope. Never propose or perform link changes, copies or shadowing overrides as part of Core setup. Avoid repeated or circular imports.
+
+**If the target is broader than requested, stop at the rule text.** Offer a project rule or ask whether to include all clients sharing the file. Only with explicit agreement to the full scope may you edit that regular file once, preserving the links. Obtain agreement before editing any alternative destination.
+
+Read applicable instructions first. Reuse an equivalent rule at the intended scope. A personal rule alone cannot cover teammates. Resolve conflicting instructions before changing that part. For a new rule copy this paragraph verbatim, including `ALWAYS`, once outside code blocks and unrelated sections. Keep it separate from any study link.
+
+```markdown
+ALWAYS apply `r-analytic-coding-principles` when available before writing, editing or reviewing analytical or teaching R code, including R chunks in Quarto or R Markdown. This also applies alongside specialist skills. Skip it for prose, non-R tasks and package internals. Read its SKILL.md before coding if it is not already in context.
+```
+
+Activation alone needs no research files, settings keys, hooks or installation. If Core is unavailable, explain that the saved rule takes effect only where the skill is visible. Verify the [final instructions](#verify-the-change) and distinguish a saved rule from confirmed loading in a fresh session.
+
+## Choose the brief destination before editing
 
 Use the active study root. Read both files if present. A shared `RESEARCH.md` holds agreed study decisions and team defaults. `RESEARCH.local.md` holds only personal differences or a wholly local brief. A session exception changes neither. An existing protocol stays authoritative. Link to it instead of copying it. If a candidate filename already serves another purpose, ask before integrating it.
 
@@ -56,9 +80,9 @@ Read personal settings over shared ones by key. A shared required style locks bo
 
 When resetting a table override, remove both `table-style` and `style-policy` in that file. For an explicit neutral choice keep `table-style: neutral` and drop the dependent policy. Otherwise a leftover `require` could make an inherited preference mandatory. Leave other keys and the other file alone. Check the effective style and policy after the change.
 
-## Link once and verify
+## Link the brief once
 
-For shared or ordinary project files, tell the user before creating `AGENTS.md` if missing. Otherwise append only a missing pointer at the correct scope. Example wording for a shared brief follows.
+For a shared or ordinary project brief, tell the user before creating `AGENTS.md` if missing. Add a missing pointer at the correct scope independently of the Core choice. Example wording for a shared brief follows.
 
 ```markdown
 For research tasks read [the study brief](RESEARCH.md) and apply any personal
@@ -68,4 +92,6 @@ precedence over personal defaults.
 
 Keep exceptions about **how agents must work** in `AGENTS.md` and decisions about **the study and its preferences** in the brief. If an equivalent pointer exists, reuse it. Respect existing instruction scope and hosts that use other entry points. A local-only setup relies on explicit file discovery by the agent. Do not promise automatic loading by every host.
 
-Re-read before patching. Keep unrelated bytes, user prose, unknown fields and links intact. Do not follow a link outside the study to write. For duplicate keys or blocks, unknown versions, malformed settings or contradictory directions, show the conflict and resolve it before editing that part. Apply only the requested change. Re-read the result and check the diff, effective preferences, link target and Git visibility. Repeating the same setup should produce no changes. For an approved instruction cleanup, propose specific cuts using the quick-inspection test and preserve non-obvious constraints.
+## Verify the change
+
+Re-read before patching. Keep unrelated bytes, user prose, unknown fields and links intact. Use regular files at the agreed destinations. Stop on linked or uncertain targets. For duplicate keys or blocks, unknown versions, malformed settings or contradictory directions, show the conflict and resolve it before editing that part. Apply only the requested change. Re-read the result and check the diff, effective instructions, preferences, link targets and Git visibility where applicable. Repeating the same setup should produce no changes. For an approved instruction cleanup, propose specific cuts using the quick-inspection test and preserve non-obvious constraints.

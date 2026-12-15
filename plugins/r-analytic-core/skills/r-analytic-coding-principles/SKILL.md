@@ -15,7 +15,7 @@ Check the study root for `RESEARCH.md` and personal overrides in `RESEARCH.local
 - **Learners will run the code.** Check predecessor lessons and follow the [classroom conventions](references/classroom-r-scripts.md).
 - **Documents.** Preserve required setup, raw YAML, chunk labels, options, visibility, prose and citations. Use publishing guidance for placement.
 
-Use domain guidance for statistical decisions and package-development guidance for APIs. These coding defaults work independently.
+Use domain guidance for statistical decisions and package-development guidance for APIs. These coding defaults work independently. For requests to configure Core for one or all projects, consult `r-research-init` when available. Distinguish installing Core from adding a standing instruction to use it.
 
 ## Start with the question the reader wants answered
 
