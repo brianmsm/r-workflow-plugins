@@ -52,12 +52,7 @@ items_complete <- items_scored |>
 # Use one process for repeatable bootstrap draws with psych.
 previous <- options(mc.cores = 1)
 set.seed(20302)
-alpha_fit <- psych::alpha(
-  items_complete,
-  check.keys = FALSE,
-  delete = FALSE,
-  n.iter = 200
-)
+alpha_fit <- psych::alpha(items_complete, n.iter = 200)
 options(previous)
 
 alpha_fit$total$raw_alpha
@@ -69,7 +64,15 @@ The 200 bootstrap resamples keep the example runnable. In psych 2.6.9 on Linux, 
 
 All-missing respondents remain missing scores. Counts are reported before complete-case selection, so item and score denominators can be reconstructed. Complete-case analysis can be biased under realistic missingness; do not present this convenient synthetic choice as a solution to missing-data inference. Pairwise covariance estimates may use different respondents and need not form a positive-definite matrix.
 
-Investigate constant items and impossible values before estimating alpha. `check.keys = FALSE` keeps the key already applied. The model input is already complete, so its covariance uses the same rows under the default calculation. `delete = FALSE` preserves the item set. Use `alpha.drop` separately when item deletion is a specific diagnostic question. Alpha computed from polychoric correlations concerns underlying responses, while alpha for the numeric category scores concerns that observed scoring rule.
+In psych 2.6.9 the ordinary call keeps the supplied directions without further arguments. Investigate unexpected negative associations against the manual. Alpha computed from polychoric correlations concerns underlying responses, while alpha for the numeric category scores concerns that observed scoring rule.
+
+## When an item does not vary
+
+Check the coding, skips and selection of scoring rows. A concentration at one response with some variation is different from zero variance. Report the restriction and its implications for this sample. Keep the declared items unless a change is justified.
+
+With a constant item, `alpha()` warns and by default drops it from the coefficient but still counts it in the returned scores. Identify the item. If the reduced set is appropriate, name that set and compute its score and coefficient consistently. Otherwise defer the affected estimate and report the other scales. Never label the reduced coefficient as the original scale's alpha.
+
+Setting `delete = FALSE` prevents automatic removal but cannot make a correlation with a constant item defined. In psych 2.6.9 the call can fail. The covariance formula for raw alpha can still yield a number when the sum varies. Retaining a constant changes the item count in that formula without adding variation. This alone does not justify a reliability interpretation. With zero variance of the sum, raw alpha is undefined.
 
 ## Follow up an item or interval concern
 

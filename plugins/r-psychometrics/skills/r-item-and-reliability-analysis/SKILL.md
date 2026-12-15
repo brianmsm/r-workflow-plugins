@@ -14,21 +14,21 @@ For item inspection or scoring, work within each intended score or subscale.
 1. Identify the population, intended use and sampling unit. Compare response labels and counts with the declared categories before recoding. Resolve impossible values explicitly and distinguish omissions from structural skips.
 2. Keep the raw responses. In a scored copy, reverse only the items named in the instrument key, using the declared endpoints even when the sample lacks an extreme category. Investigate unexpected correlations without changing the key to fit the sample.
 3. Apply the instrument's missing-item rule. If unspecified, state the rationale for any proposed rule. Keep each item's valid response count, the number eligible for a score and the number with complete responses distinct. Inspect missingness, category counts and floor or ceiling concentrations before restricting rows. Interpret corrected item-rest associations within the intended score alongside item content and key direction.
-4. Identify the rows contributing to each coefficient. Match eligibility when estimating consistency for the scored sample. With partial scores, pairwise covariances can still use different respondents. Check for constant items on the actual analysis rows.
+4. Identify the rows contributing to each coefficient. Match eligibility when estimating consistency for the scored sample. With partial scores, pairwise covariances can still use different respondents. If an item is [constant on those rows](references/items-and-consistency.md#when-an-item-does-not-vary), resolve the item set before interpreting the coefficient.
 
 ## Choose the Reliability Target
 
 ### Classical internal consistency
 
-Use `psych::alpha()` for a justified classical coefficient. For a justified alpha on a complete set of rows, let `items_complete` contain only the keyed items for this score. Verify the installed psych version's no-reversal setting. Keep the specified item set.
+For a justified alpha on the original sum, use `psych::alpha()` directly, even for a single estimate. Here `items_complete` contains only the keyed items for one score on its complete scoring rows. Verify that every item varies there and that the fitted item set and directions match the key.
 
 ```r
-alpha_fit <- psych::alpha(items_complete, check.keys = FALSE, delete = FALSE)
+alpha_fit <- psych::alpha(items_complete)
 alpha_fit$total$raw_alpha
 alpha_fit$item.stats[, c("n", "r.drop")]
 ```
 
-Use raw alpha for the original sum. Standardized alpha targets a sum of standardized items. For a deletion question, examine alpha-if-deleted alongside item content and the item-rest association. Never drop items just to raise alpha.
+Standardized alpha targets a sum of standardized items. For a deletion question, examine alpha-if-deleted alongside item content and the item-rest association. Never drop items just to raise alpha.
 
 Explain whether essential tau equivalence and uncorrelated errors are plausible for a reliability interpretation. Check a long scale with high alpha for redundancy. Neither a high value nor a cutoff establishes dimensionality, validity or fitness for use.
 
@@ -44,7 +44,7 @@ If the structure is unknown, use `r-exploratory-factor-analysis`. For a specifie
 
 ## Keep the Analysis Inspectable
 
-Keep keying, scoring and estimation separately editable. Show the justified calculation with the diagnostics that affect interpretation. Leave a display-only call unassigned. Save a fit for reuse, including interval extraction. Prefer native uncertainty output when it supplies the target interval.
+For research scripts, apply `r-analytic-coding-principles` when available. Keep keying, scoring and estimation separately editable. Show the calculation with the diagnostics that affect interpretation. Leave a display-only call unassigned. Save a fit for reuse, including interval extraction. Prefer native uncertainty output when it supplies the target interval.
 
 Report the population and sample, items, scoring metric, missing-data handling, usable N per coefficient, estimate, uncertainty method, assumptions and limitations. A point estimate cannot establish individual precision. Account for measurement error in factor scores and prorated totals.
 

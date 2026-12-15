@@ -136,24 +136,46 @@ keyed <- data.frame(
 )
 eligible <- keyed[complete.cases(keyed), ]
 stopifnot(var(keyed$q4) > 0, var(eligible$q4) == 0)
-alpha_example <- parse(text = reference_code(file.path(
-  plugin_root, "skills/r-item-and-reliability-analysis/SKILL.md"
-)))[[1L]][[3L]]
-stopifnot(identical(alpha_example$delete, FALSE),
-          identical(alpha_example$check.keys, FALSE))
-fixed <- tryCatch(
-  suppressWarnings(eval(alpha_example, list(items_complete = eligible))),
-  error = identity
-)
-reduced <- suppressWarnings(psych::alpha(eligible, check.keys = FALSE, delete = TRUE))
 raw_coefficient <- function(x) {
   k <- ncol(x)
   k / (k - 1) * (1 - sum(diag(cov(x))) / var(rowSums(x)))
 }
+
+# Exercise the documented point estimate, including a rare response and a
+# negative association that does not authorize changing the declared key.
+point_code <- parse(text = reference_code(file.path(
+  plugin_root, "skills/r-item-and-reliability-analysis/SKILL.md"
+)))
+rare <- item$items_complete
+rare$q6 <- 4L
+rare$q6[which.max(rare$q1)] <- 5L
+negative <- item$items_complete
+negative$q3 <- 6L - negative$q3
+for (inputs in list(item$items_complete, rare, negative)) {
+  example <- list2env(list(items_complete = inputs))
+  suppressWarnings(eval(point_code, example))
+  stopifnot(identical(rownames(example$alpha_fit$item.stats), names(inputs)))
+  expect_near(example$alpha_fit$total$raw_alpha, raw_coefficient(inputs),
+              "point example preserves the supplied directions and item set")
+}
+
+# The constant case is outside the point example's preconditions.
+warnings_seen <- character()
+reduced <- withCallingHandlers(psych::alpha(eligible), warning = function(w) {
+  warnings_seen <<- c(warnings_seen, conditionMessage(w))
+  invokeRestart("muffleWarning")
+})
+stopifnot(any(grepl("q4", warnings_seen)),
+          identical(rownames(reduced$item.stats), names(eligible)[1:3]))
+expect_near(reduced$scores, rowMeans(eligible), "default scores retain the constant")
 expect_near(reduced$total$raw_alpha, raw_coefficient(eligible[1:3]),
             "automatic deletion changes the item set")
 stopifnot(!isTRUE(all.equal(reduced$total$raw_alpha, raw_coefficient(eligible))))
 # A version that supports constant items must still use all four items.
+fixed <- tryCatch(
+  suppressWarnings(psych::alpha(eligible, delete = FALSE)),
+  error = identity
+)
 if (inherits(fixed, "error")) {
   stopifnot(grepl("correlation matrix|constant|variance", conditionMessage(fixed),
                   ignore.case = TRUE))
