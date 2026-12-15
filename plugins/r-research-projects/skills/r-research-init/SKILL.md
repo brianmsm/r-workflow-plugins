@@ -1,6 +1,6 @@
 ---
 name: r-research-init
-description: Start an R research project, save or revise its brief and preferences, or configure automatic use of R Analytic Core in AGENTS.md or personal instructions across projects. Use for explicit setup or clear kickoff intent. Skip routine analysis, debugging and planning alone.
+description: Start an R research project, save or revise its brief and preferences, or configure automatic use of R Analytic Core in project or personal instructions (AGENTS.md, CLAUDE.md, GEMINI.md). Skip routine analysis, debugging and planning alone.
 ---
 
 # Start a research project
@@ -30,13 +30,15 @@ For customization or a concrete environment need, [offer the relevant choices](r
 
 ## Choose where to apply R coding guidance
 
-At kickoff include Core in the saving question, even in a preview. For example, “Where should agents use Core to write and check readable R code? This project (recommended for teams), all my projects in selected apps, keep current instructions, or ask for it manually.” Offer only applicable choices.
+At kickoff include Core in the saving question, even in a preview. For example, “Use Core to write and check R code in this project? You can also choose all projects, keep current instructions or ask for Core manually.” Recommend project scope for team work.
+
+Honor named clients first. Otherwise suggest the current one and let the user change it. Name the proposed file and any wider effect in the same question. Skip a separate client menu when the choice is clear. [Check what each client loads](references/project-files.md#choose-instruction-files) before changing instructions.
 
 Respect prior choices. Saving a brief, selecting a profile or changing a preference alone leaves Core activation unchanged. Keep local-only setup local.
 
 ## Save the outcome
 
-Separate team agreements from personal choices even in a preview. Propose a short shared `RESEARCH.md` and one pointer in `AGENTS.md` for team decisions. Keep individual preferences such as “hide code for me” in `RESEARCH.local.md` unless explicitly agreed for the whole team. In Git, verify that the personal file is untracked and ignored before saving it.
+Separate team agreements from personal choices even in a preview. Propose a short shared `RESEARCH.md` linked from the chosen project instructions. Keep individual preferences such as “hide code for me” in `RESEARCH.local.md` unless explicitly agreed for the whole team. In Git, verify that the personal file is untracked and ignored before saving it.
 
 Explain which files would change and who could see them. In Git offer **shared** for team decisions, **local only** or **skip saving**. Outside Git, offer ordinary project files without initializing Git. Bundle this choice with intake when possible. A request for advice or a preview alone leaves files untouched.
 

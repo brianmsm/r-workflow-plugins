@@ -4,17 +4,7 @@
 
 Use the chosen scope. A preview follows the same scope and preservation rules without writing. For **keep existing** or **manual**, add nothing. Manual use means the user can request `r-analytic-coding-principles` directly. Other discovery mechanisms may still select it. Remove a saved reminder only on an explicit request, preserving the brief link and other instructions.
 
-For **this project**, propose one rule in the study root's `AGENTS.md`. For **all my projects**, establish which clients the user wants and identify their active personal instruction files. Explain that these affect other workspaces. Edit only the authorized destinations. Never put study links, local paths or research preferences in a global rule.
-
-| Client | Personal instructions | Project discovery |
-| --- | --- | --- |
-| [Codex](https://developers.openai.com/codex/guides/agents-md) | `$CODEX_HOME/AGENTS.md`, normally `~/.codex/AGENTS.md` | Check for a nonempty `AGENTS.override.md` at each scope. It takes precedence there. Flag a shadowed destination or a truncated instruction chain. |
-| [Claude Code](https://code.claude.com/docs/en/memory) | `~/.claude/CLAUDE.md` | A project or ancestor `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` can displace `AGENTS.md`. Check active settings and imports. If needed, offer a relative `@AGENTS.md` import from a same-directory `CLAUDE.md`. Explain that this loads the whole file. |
-| [Antigravity](https://antigravity.google/docs/rules/) | Reuse an active global rules file or propose `~/.gemini/AGENTS.md` | Check both `GEMINI.md` and `AGENTS.md` for equivalent rules. |
-
-Check the client's active configuration. For personal files, check whether other clients point to the same target, including clients outside the request. Show the resolved file and known scope. Never propose or perform link changes, copies or shadowing overrides as part of Core setup. Avoid repeated or circular imports.
-
-**If the target is broader than requested, stop at the rule text.** Offer a project rule or ask whether to include all clients sharing the file. Only with explicit agreement to the full scope may you edit that regular file once, preserving the links. Obtain agreement before editing any alternative destination.
+[Choose instruction files](#choose-instruction-files) for this project or for all projects in the selected clients. Never put study links, local paths or research preferences in a global rule.
 
 Read applicable instructions first. Reuse an equivalent rule at the intended scope. A personal rule alone cannot cover teammates. Resolve conflicting instructions before changing that part. For a new rule copy this paragraph verbatim, including `ALWAYS`, once outside code blocks and unrelated sections. Keep it separate from any study link.
 
@@ -24,12 +14,42 @@ ALWAYS apply `r-analytic-coding-principles` when available before writing, editi
 
 Activation alone needs no research files, settings keys, hooks or installation. If Core is unavailable, explain that the saved rule takes effect only where the skill is visible. Verify the [final instructions](#verify-the-change) and distinguish a saved rule from confirmed loading in a fresh session.
 
+## Choose instruction files
+
+Use the requested clients. Otherwise propose the active one. If it is unknown, suggest `AGENTS.md` for a shared project or ask which app to use. File presence alone never selects every client. For “Gemini”, distinguish Antigravity from Gemini CLI when it changes the destination.
+
+### This project
+
+Check the effective files, settings and imports from the study root and working directory. Reuse an entry point the client reads. For a new shared setup prefer `AGENTS.md` where supported. With separate entry points, add the short rule or brief pointer only where missing. Never duplicate either in files the same client loads together.
+
+| Client | Where to put a project instruction |
+| --- | --- |
+| [Codex](https://developers.openai.com/codex/guides/agents-md) | Use `AGENTS.md`. A nonempty `AGENTS.override.md` takes precedence in its directory. Flag a shadowed destination or a truncated chain. Check configured fallbacks. |
+| [Claude Code](https://code.claude.com/docs/en/memory) | Reuse the active `CLAUDE.md` or `.claude/CLAUDE.md`. Check ancestor files, `CLAUDE.local.md`, imports and Project instructions. Use `AGENTS.md` directly when loaded. Never put shared decisions in a personal file. |
+| [Antigravity CLI](https://antigravity.google/docs/rules/) | Both `AGENTS.md` and `GEMINI.md` can load. Prefer the existing shared file for multi-client work. Reuse `GEMINI.md` for Google-only work if appropriate. |
+| [Gemini CLI](https://geminicli.com/docs/cli/gemini-md/) | Respect `context.fileName` and imports. The default is `GEMINI.md`. |
+
+For example, with all three files present and default discovery, Codex and Antigravity can share `AGENTS.md`. Include Claude Code by adding only the requested text to `CLAUDE.md` if it does not already load that rule. Leave `GEMINI.md` alone. Offer a same-directory `@AGENTS.md` import in Claude Code only if the user wants the **whole** file shared. Check for cycles and conflicting instructions first.
+
+For an explicitly exclusive request, check other readers too. If a file would reach additional clients, offer an isolated rule where supported (such as `.claude/rules/r-analytic-core.md` for Claude Code) or pause at a preview. Never create an override that masks other guidance.
+
+### All my projects
+
+Check active configuration and resolve personal paths before proposing edits. Explain the effect across workspaces. Typical destinations follow.
+
+- Codex uses `$CODEX_HOME/AGENTS.md` (normally `~/.codex/AGENTS.md`), subject to the same override precedence.
+- Claude Code uses `~/.claude/CLAUDE.md`. For an independent personal rule, use `~/.claude/rules/r-analytic-core.md` without a paths filter.
+- Antigravity CLI can load both filenames from `~/.gemini/` and `~/.gemini/config/`. An independent rule in `~/.gemini/config/rules/r-analytic-core.md` needs YAML frontmatter with `trigger: always_on`.
+- Gemini CLI normally uses `~/.gemini/GEMINI.md`, which Antigravity may also read.
+
+Check whether unselected clients share the same target. If so, show the resolved path and known readers. Prefer a verified independent destination for the selected client. Otherwise show the rule and offer project scope or ask whether to include all readers. Only edit a shared regular target once with explicit agreement to its full scope. Preserve links. Never split, redirect, copy or shadow shared instructions. Confirm any alternative destination before writing.
+
 ## Choose the brief destination before editing
 
 Use the active study root. Read both files if present. A shared `RESEARCH.md` holds agreed study decisions and team defaults. `RESEARCH.local.md` holds only personal differences or a wholly local brief. A session exception changes neither. An existing protocol stays authoritative. Link to it instead of copying it. If a candidate filename already serves another purpose, ask before integrating it.
 
 - **Shared.** Use project files suitable for version control. Check tracked and ignored state. Report unexpected exclusions. Saving does not stage, commit, push or change repository settings.
-- **Local only.** Leave shared files including `AGENTS.md` untouched. Check the personal destination below. Without Git, warn that copying the folder or adding Git later can share local files.
+- **Local only.** Leave all shared instructions and briefs untouched. Check the personal destination below. Without Git, warn that copying the folder or adding Git later can share local files.
 - **No save.** Give the decisions in chat. Do not initialize tools, create files or edit ignore rules.
 
 ### Before saving personal preferences
@@ -82,7 +102,7 @@ When resetting a table override, remove both `table-style` and `style-policy` in
 
 ## Link the brief once
 
-For a shared or ordinary project brief, tell the user before creating `AGENTS.md` if missing. Add a missing pointer at the correct scope independently of the Core choice. Example wording for a shared brief follows.
+For a shared or ordinary brief, [choose project instructions](#choose-instruction-files) independently of the Core choice. Tell the user before creating an instruction file. Link once per effective instruction chain. Adjust relative paths for nested files. Example wording for a shared brief follows.
 
 ```markdown
 For research tasks read [the study brief](RESEARCH.md) and apply any personal
@@ -90,7 +110,7 @@ overrides in `RESEARCH.local.md` if present. Shared required styles take
 precedence over personal defaults.
 ```
 
-Keep exceptions about **how agents must work** in `AGENTS.md` and decisions about **the study and its preferences** in the brief. If an equivalent pointer exists, reuse it. Respect existing instruction scope and hosts that use other entry points. A local-only setup relies on explicit file discovery by the agent. Do not promise automatic loading by every host.
+Keep exceptions about **how agents must work** in project instructions and decisions about **the study and its preferences** in the brief. If an equivalent pointer exists, reuse it. Respect existing instruction scope and hosts that use other entry points. A local-only setup relies on explicit file discovery by the agent. Do not promise automatic loading by every host.
 
 ## Verify the change
 

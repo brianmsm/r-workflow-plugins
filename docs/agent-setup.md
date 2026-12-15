@@ -4,6 +4,23 @@ Plugins contain shared `skills/<skill>/SKILL.md` instructions and only the adapt
 
 Choose a setup for [Codex](#codex), [Claude Code](#claude-code), [Antigravity CLI](#antigravity-cli), [Oh My Pi](#oh-my-pi), [GitHub Copilot CLI](#github-copilot-cli), [Grok Build](#grok-build), [Pi](#pi) or [OpenCode](#opencode). Existing [Gemini CLI](#gemini-cli) installations can still load individual skills.
 
+## Choose where to use Core
+
+Installing `r-analytic-core` makes its skill available. To try it once, ask “Use R Analytic Core to review this script.” For ongoing use, ask the agent to preview the [Core instruction](../plugins/r-research-projects/skills/r-research-init/references/project-files.md#activate-core) in the file your app reads. Check the change in a fresh session. The guided setup skill `r-research-init` is available in the development checkout.
+
+**For one project**, start with the app you are using. Name other apps if they should also pick up the rule. For example, “Use Core in this project with Codex and Claude Code. Keep all other instructions as they are.”
+
+| App | Project instructions | Personal instructions across projects |
+| --- | --- | --- |
+| [Codex](https://developers.openai.com/codex/guides/agents-md) | `AGENTS.md`. A nonempty `AGENTS.override.md` wins in the same directory. | `$CODEX_HOME/AGENTS.md`, normally `~/.codex/AGENTS.md`, with the same override rule. |
+| [Claude Code](https://code.claude.com/docs/en/memory) | Usually `CLAUDE.md` when present. Check `/memory` for direct or imported `AGENTS.md` instructions. | `~/.claude/CLAUDE.md` or a separate `~/.claude/rules/r-analytic-core.md`. |
+| [Antigravity CLI](https://antigravity.google/docs/rules/) | Both `AGENTS.md` and `GEMINI.md` can apply. Use the rule once. | Check both names under `~/.gemini/` and `~/.gemini/config/`. A separate file under `~/.gemini/config/rules/` needs a YAML header with `trigger: always_on`. |
+| [Gemini CLI](https://geminicli.com/docs/cli/gemini-md/) | Normally `GEMINI.md`. Check `context.fileName` for custom names. | Normally `~/.gemini/GEMINI.md`. Antigravity can also load it. |
+
+If all three project files exist, Codex and Antigravity can share the rule in `AGENTS.md`. For Claude Code, add just the rule to `CLAUDE.md` if needed. Importing `@AGENTS.md` there shares **all** its instructions. Skip the import if Claude already loads both files.
+
+**For personal use**, check the resolved paths. Two app-specific filenames can be links to the same file. A change there reaches every reader. For an exclusive preference, use an independent file the app already supports or keep the rule at project scope. Leave existing links intact.
+
 ## Codex
 
 Register the catalog once, then refresh it before installing new releases:

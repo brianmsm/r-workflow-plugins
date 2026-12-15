@@ -16,13 +16,13 @@ Use specialist skills for model-specific decisions, complex sampling, missing da
 
 Ask “Help me start a study of workshop attendance. Walk me through decisions, but use base R for tables.” Choose guided work, efficient code, results only or custom settings. You can skip the interview, mix choices or change one later. For example, “From now on, show code only when I ask. Keep this preference local.”
 
-The agent can write a short `RESEARCH.md` and link to it from `AGENTS.md`. The [file guide](skills/r-research-init/references/project-files.md) shows the optional machine-readable settings and how local overrides work. A personal file named `RESEARCH.local.md` needs Git exclusion before it can be treated as local in a repository. The name alone provides no privacy.
+The agent can write a short `RESEARCH.md` and link to it from your project's instructions. The [file guide](skills/r-research-init/references/project-files.md) shows the optional machine-readable settings and how local overrides work. A personal file named `RESEARCH.local.md` needs Git exclusion before it can be treated as local in a repository. The name alone provides no privacy.
 
 Ask about [environment options](skills/r-research-init/references/options.md) when collaboration, package versions, system dependencies or live R objects matter. Setup does not require Git, a container, an editor integration or a particular R package.
 
 ## Choose where to use R Analytic Core
 
-Ask “Use R Analytic Core for this project” to add a short instruction to the study's `AGENTS.md`. This is the recommended scope for a team. Agents that can access `r-analytic-coding-principles` will be prompted to consult it for analytical and teaching R code, including R chunks in documents. The reminder works independently of the study brief and table style.
+Ask “Use R Analytic Core for this project.” Setup suggests the current app's [active instruction file](skills/r-research-init/references/project-files.md#choose-instruction-files). You can name other apps in the same request. The rule asks agents to consult `r-analytic-coding-principles` when available for analytical and teaching R code, including R chunks in documents. It works independently of the study brief and table style.
 
 For personal use, name the clients you want, for example “Use `r-research-init` to preview a Core reminder across my projects in Codex and Claude Code.” You can also keep your current rules or ask for Core manually. To undo a reminder, specify which one to remove. A local study preference stays in that study.
 

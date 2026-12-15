@@ -5,7 +5,7 @@
 ### Added
 
 - Add `r-research-init` for optional research setup, adjustable collaboration profiles and a human-readable brief with shared or personal preferences.
-- Let users request a scoped R Analytic Core reminder during setup or independently, with project and personal options that preserve existing instructions.
+- Let users request a Core reminder during setup or independently. Suggest the current app, respect explicit app selections and reuse active project or personal instructions without duplicating imported rules.
 
 ## [0.1.0] - 2026-12-14
 
