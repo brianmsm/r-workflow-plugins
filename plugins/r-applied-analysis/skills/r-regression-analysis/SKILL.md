@@ -5,6 +5,8 @@ description: "Use to specify, diagnose and interpret ordinary linear, binary log
 
 # Regression Analysis
 
+For a research script, use `r-analytic-coding-principles` when available to decide which checks belong in the delivered code.
+
 ## Specify the analysis
 
 1. Identify the observational unit and the target of description, association, prediction or causal inference. Specify the requested coefficient, contrast or prediction and the population it describes. A successful fit cannot establish causal identification.
@@ -14,7 +16,7 @@ description: "Use to specify, diagnose and interpret ordinary linear, binary log
 
 ## Fit model by model
 
-Keep each sample, formula, consequential settings and useful console output beside its fitting call. Follow the requested or established preparation style (including base R or data.table). Default to tidyverse for tables and ggplot2 for editable displays. Consult `r-analytic-coding-principles` for script style when available.
+Keep each sample, formula, consequential settings and useful console output beside its fitting call. Follow the requested or established preparation style (including base R or data.table). Default to tidyverse for tables and ggplot2 for editable displays.
 
 For observed moderation, fit an explicit interaction. Check support at each chosen moderator value within the groups being compared. Carry the chosen coefficient covariance into the intervals.
 

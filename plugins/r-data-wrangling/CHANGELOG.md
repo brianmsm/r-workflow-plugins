@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Point audit scripts to the shared guidance on separating verification from findings the reader needs.
 - Route local transformations to supporting examples when a decision about eligibility, grouping, joins or repeated measures remains open.
 - Adapt imports and transformations to project table style. Add bounded Parquet and SQL workflows, with checks for unsupported translations, missing keys and unintended changes to source objects.
 

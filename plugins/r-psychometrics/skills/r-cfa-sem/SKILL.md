@@ -5,6 +5,8 @@ description: "Use when diagramming, specifying, fitting, diagnosing or comparing
 
 # CFA and Basic SEM
 
+For a research script, use `r-analytic-coding-principles` when available to decide which checks belong in the delivered code.
+
 For single-group CFA and single-level path or latent models, start from the supplied hypotheses, syntax, data or fit. The study design determines covariate choice and whether paths support causal claims. Even perfect fit in a saturated path model provides no test of those assumptions.
 
 - **Drawing, reading or auditing a model?** Use the [path diagram guide](references/path-diagrams.md). Hypotheses or syntax suffice for a conceptual or specification diagram. Reserve numerical labels for fitted results.
@@ -42,4 +44,4 @@ Retain editable code and native fits. Report estimation choices, estimates, unce
 - **Coefficients.** Match [SEs and intervals](references/reporting-and-comparisons.md#match-parameter-metric-and-uncertainty) to raw, `std.lv`, `std.all` or `std.nox` estimates. The overview's SEs ordinarily apply to raw estimates. For standardized uncertainty use `standardizedSolution(fit, output = "text")` where supported. For focused tables try `psymetrics::model_estimates()` or `psymetrics::compare_model_estimates()`. Check off-diagonal `~~` rows against the native metric. Correct raw covariances labeled “Correlation” in the presentation without modifying psymetrics 0.5.0 ([issue #55](https://github.com/brianmsm/psymetrics/issues/55)).
 - **Comparisons.** Show `psymetrics::compare_model_fit()` directly for descriptive fit. It establishes neither equality nor invariance. Before a [native difference test](references/reporting-and-comparisons.md#separate-descriptive-and-inferential-comparison), identify the nesting constraints and verify admissibility, identical cases, variables and categories, compatible estimation, identification and correction. Use the adjusted result from `lavTestLRT()` when required. Never subtract scaled chi-squares. WLSMV lacks ordinary likelihood AIC/BIC.
 
-Use a path diagram for structure. To compare loadings or paths, plot estimates with matching intervals on a common metric and distinguish fixed markers from estimated terms. For an indirect effect, pass the product and its own limits to `r-research-visualization`. For exact parameters and fit, give `r-statistical-tables` the estimator, fit family and interval method. Publishing handles layout. These workflows and `r-analytic-coding-principles` for script organization are optional.
+Use a path diagram for structure. To compare loadings or paths, plot estimates with matching intervals on a common metric and distinguish fixed markers from estimated terms. For an indirect effect, pass the product and its own limits to `r-research-visualization`. For exact parameters and fit, give `r-statistical-tables` the estimator, fit family and interval method. Publishing handles layout.

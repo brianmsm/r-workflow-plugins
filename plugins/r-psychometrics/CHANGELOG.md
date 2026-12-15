@@ -4,6 +4,7 @@
 
 ### Changed
 
+- Route research scripts for reliability and CFA/SEM to the shared guidance on which checks to show.
 - Simplify the ordinary alpha call and distinguish constant items in the scoring sample from restricted responses. Check the coefficient's item set against the declared score.
 - Match measurement displays to identification, score definitions and the uncertainty of the reported quantity.
 

@@ -5,6 +5,8 @@ description: "Use when auditing an existing research dataset in R for documented
 
 # R Data Quality Audit
 
+For a research script, use `r-analytic-coding-principles` when available to decide which checks belong in the delivered code.
+
 ## Define what the audit can establish
 
 - Name the row unit, expected key, and units used for reporting and decisions. For repeated surveys, a row may be a submission, the expected key may be participant and wave, and an item finding concerns a cell. Report each count with its own unit and denominator. An absent scheduled visit requires a roster or schedule to establish.

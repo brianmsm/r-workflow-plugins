@@ -5,6 +5,8 @@ description: "Use when testing anchored binary differential item functioning (DI
 
 # Item and Reliability Analysis
 
+For a research script, use `r-analytic-coding-principles` when available to decide which checks belong in the delivered code.
+
 ## Establish the Measurement Task
 
 For anchored two-group binary DIF, start with [establishing a shared scale and testing candidate items](references/anchored-dif.md). Marginal group differences alone cannot establish DIF.
@@ -44,7 +46,7 @@ If the structure is unknown, use `r-exploratory-factor-analysis`. For a specifie
 
 ## Keep the Analysis Inspectable
 
-For research scripts, apply `r-analytic-coding-principles` when available. Keep keying, scoring and estimation separately editable. Show the calculation with the diagnostics that affect interpretation. Leave a display-only call unassigned. Save a fit for reuse, including interval extraction. Prefer native uncertainty output when it supplies the target interval.
+Keep keying, scoring and estimation separately editable. Show the calculation with the diagnostics that affect interpretation. Leave a display-only call unassigned. Save a fit for reuse, including interval extraction. Prefer native uncertainty output when it supplies the target interval.
 
 Report the population and sample, items, scoring metric, missing-data handling, usable N per coefficient, estimate, uncertainty method, assumptions and limitations. A point estimate cannot establish individual precision. Account for measurement error in factor scores and prorated totals.
 

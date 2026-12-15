@@ -5,6 +5,8 @@ description: "Use for Gaussian linear mixed models and binary logistic random-in
 
 # Mixed Models
 
+For a research script, use `r-analytic-coding-principles` when available to decide which checks belong in the delivered code.
+
 ## Specify the question and dependence
 
 Start with the outcome, target contrast or prediction and units at each level. If probability sampling governs inference, use `r-survey-analysis` for weights, PSUs and strata. A random intercept cannot replace the design. Both `lmer()` and `glmer()` treat `weights` as prior weights.

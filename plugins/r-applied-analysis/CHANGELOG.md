@@ -4,6 +4,7 @@
 
 ### Changed
 
+- Bring the shared guidance on checks in research scripts into regression and mixed-model workflows.
 - Connect model targets to interpretation and figures, including a checked unequal-cohort marginal means example. Respect project choices for table preparation.
 
 ## [0.2.0] - 2026-12-14
