@@ -45,7 +45,7 @@ Ask what an agent would do differently without the passage. Omit textbook defini
 
 Put the decision needed for the ordinary case in the owning `SKILL.md`. Include a short verified call when it prevents a likely mistake or illustrates a preferred method. If the choice of method matters, state the preference beside the example. Before cutting that instruction, test whether the example alone leads to the same choice.
 
-If most uses would require the same reference, bring the shared step into the main file. Keep conditional variants, worked examples and troubleshooting behind links that name the observable reason to open them. Remove a separate reference if it has no distinct use left.
+If most uses would require the same reference, bring the shared step into the main file. Link to a variant or worked example when a decision remains open. For troubleshooting, keep the observable cue in the main file and the remedy in the reference. Check that mentioning a possible failure does not turn its remedy into the ordinary workflow. Remove a separate reference if it has no distinct use left.
 
 Use practitioner feedback and field failures to identify gaps. Verify specialist guidance against primary sources and runnable examples where possible. Keep a passage when it resolves a consequential ambiguity, prevents a plausible mistake or encodes a project preference. If two passages serve the same decision, keep the clearest one at the point of use.
 
@@ -66,7 +66,9 @@ When testing whether a skill or passage changes behavior, compare matched tasks 
 
 Before tuning, separate development examples from unseen transfer cases. Freeze prompts, fixtures, expected outcomes and the scoring rules. Include tasks where the specialist guidance should stay inactive. Run all conditions on the same reserved cases after edits are frozen. Once a result informs an edit, move that case to development and reserve a fresh one. Repeat matched trials before generalizing.
 
-Verify numerical results, file selection and rendered artifacts independently. Use blind review for clarity and usefulness. File access and short follow-up interviews help investigate missed instructions but do not establish which passage caused an outcome. Keep raw trials outside distributed plugins.
+Start with the goal and facts a user would supply. Compare spontaneous and named invocation separately from requests that prescribe a procedure. Verify numerical results, file selection and rendered artifacts independently. Use blind review for clarity and usefulness.
+
+For surprising choices, freeze the delivery before a brief follow-up interview. Ask which requirement, observation or instruction supported the choice and what was precautionary. Compare the reply with actual reads, test inputs and delivered code. Treat the explanation as a hypothesis to test in fresh trials. Keep raw trials outside distributed plugins.
 
 Give total line count no weight. Assess readability in the requested idiom, including when a tidyverse pipeline takes more lines than base R. Trace one record to its denominator and change one rule on a copy. Check that the intended outputs change and unrelated results remain stable. Remove duplicated decisions and unused scaffolding while preserving informative intermediate objects.
 

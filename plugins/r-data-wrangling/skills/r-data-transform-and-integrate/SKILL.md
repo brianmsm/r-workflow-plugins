@@ -50,12 +50,12 @@ State the new unit, eligible observations, handling of repeats, denominator, sup
 
 ## Conditional References
 
-Open only the relevant guidance.
+For local tables with known keys, codes and eligibility, use the rules above directly. Exact duplicate removal, filtering specified periods and counting valid rows need no further reading. Open a reference for a remaining decision or a worked example.
 
 - For [eligibility with unknown status](references/recoding-and-aggregation.md#keep-or-exclude-rows), including older dplyr versions, or [recodes with unexpected values, cut points or level ordering](references/recoding-and-aggregation.md#visible-recodes), check the corresponding rule.
-- For [changes of unit, weighted denominators or all-missing groups](references/recoding-and-aggregation.md#aggregation-changes-the-unit), check which records enter the result.
-- Consult [joins and binding](references/joins-and-binding.md) for conflicting keys, match counts with missing fields, native constraints or differing input dictionaries.
-- Consult [repeated observations](references/repeated-observations.md) for long/wide examples, multi-measure names, duplicate cells, schedule completion or gaps that could change a calendar result.
+- For [unclear denominators, weights or unresolved all-missing groups](references/recoding-and-aggregation.md#aggregation-changes-the-unit), check which records enter the result.
+- Consult [joins and binding](references/joins-and-binding.md) for conflicting keys, match counts with missing fields, native constraints beyond those above or differing input dictionaries.
+- Consult [repeated observations](references/repeated-observations.md) for reshaping, duplicate cells, schedule completion or gaps that could change a calendar result.
 
 ## Verify and Hand Off
 
