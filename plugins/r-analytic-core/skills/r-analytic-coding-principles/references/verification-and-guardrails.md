@@ -131,6 +131,8 @@ A call via `Rscript` usually starts a different process and may not share live o
 
 Ask what the condition decides. A scoring rule decides which responses contribute to a score. A guard decides whether to run a call or accept its result. For a supplied dataset, verify the latter outside the source, including checks written as assertions, fallback values or conditional exports.
 
+An example can verify the code without establishing a condition on the actual records. If a method can drop a component and still return an estimate, check the components on the eligible rows before reporting it under the original label. When the actual inputs are unavailable, preserve that one decision in the script or defer the estimate. A native error that already prevents the substitution needs no wrapper.
+
 For example, after resolving a repeated key, inspect the retained rows and their counts in R. Show the repeated records and the agreed transformation in the script. Even when the original file contained duplicates, a stop on a future duplicate requires a separate instruction to reject incoming files.
 
 Keep targeted validation in a requested validator, a documented intake procedure or an existing production workflow. Check the actual invariant at the point of risk. A native join constraint can express a required cardinality. A catch-all fallback can conceal errors outside that contract.
