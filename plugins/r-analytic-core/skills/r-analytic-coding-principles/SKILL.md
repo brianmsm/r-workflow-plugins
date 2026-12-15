@@ -52,14 +52,16 @@ Attach a frequently used package once with `library(pkg)` on its own line. For o
 
 ## Verify separately and deliver the decision
 
-An ordinary research script analyzes the supplied data. Check inputs, warnings, assumptions, fit and returned values in the verification session. Investigate failures there. For each check, decide what the reader needs to reproduce, assess or change a conclusion.
+For a one-off analysis, write the direct calculation for the data as described. If only a sample or mock data are available, test on that example and tell the reader which assumptions remain unverified. Keep those assumptions out of runtime guards.
+
+Check inputs, warnings, assumptions, fit and returned values in the verification session. Investigate failures there. Keep evidence the reader needs to reproduce, assess or change a conclusion.
 
 | What does the check decide? | What belongs in the script? |
 | --- | --- |
 | Did the inputs and call pass inspection? | Keep probes and cross-checks in verification. Never turn a passed check into an `if`, `stop()`, `stopifnot()` or `tryCatch()` in the analysis. A failure only on invented inputs is no reason to replace, wrap or duplicate a working call. |
 | Which observations or responses count, or how does an adaptive method proceed? | Preserve the conditions that implement the rule and make the sample and exclusions recoverable. |
 | Can the reader judge the result? | Follow the method's diagnostic guidance. Supply any missing count, plot or [diagnostic evidence](references/verification-and-guardrails.md#where-diagnostic-evidence-belongs) beside the decision and explain what to inspect. If a necessary diagnostic cannot run, preserve its call and flag the unresolved decision. |
-| Must the workflow handle future inputs? | Keep validation, rejection and recovery rules required by the requested or established workflow. A problem in this dataset alone creates no future rule. |
+| Does the workflow require validation of new inputs? | Keep validation, rejection and recovery rules required by the requested or established workflow. A problem in this dataset alone creates no future rule. |
 
 Resolve **“if appropriate”** on the supplied data. Explain the basis beside the direct calculation and leave changing estimates in the output. If unsupported, explain why and comment out any useful future call. If approval or evidence is pending, defer only the affected step.
 
