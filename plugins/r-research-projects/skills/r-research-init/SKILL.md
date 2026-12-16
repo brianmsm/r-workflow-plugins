@@ -1,6 +1,6 @@
 ---
 name: r-research-init
-description: Start an R research project, save or revise its brief and preferences, or configure automatic use of R Analytic Core in project or personal instructions (AGENTS.md, CLAUDE.md, GEMINI.md). Skip routine analysis, debugging and planning alone.
+description: Start an R study, update its brief or preferences, check skills and R packages for a planned analysis, or configure Core in project or personal instructions (AGENTS.md, CLAUDE.md, GEMINI.md). Skip routine analysis, debugging and planning alone.
 ---
 
 # Start a research project
@@ -35,6 +35,14 @@ At kickoff include Core in the saving question, even in a preview. For example, 
 Honor named clients first. Otherwise suggest the current one and let the user change it. Name the proposed file and any wider effect in the same question. Skip a separate client menu when the choice is clear. [Check what each client loads](references/project-files.md#choose-instruction-files) before changing instructions.
 
 Respect prior choices. Saving a brief, selecting a profile or changing a preference alone leaves Core activation unchanged. Keep local-only setup local.
+
+## Check what the plan needs
+
+Once a method or deliverable is agreed, [check the relevant skills and R packages](references/options.md#check-the-next-analysis) before the first analysis. Do this even without a saved brief. On a return visit, use the existing plan and skip intake. Revisit only unresolved needs or changes in scope or environment. Skip this for a preference edit or Core activation alone.
+
+If the method is still open, defer the check until that decision. In an agreed brief, keep one short pending action when useful, such as “Before fitting the agreed model, check the analysis tools.” Otherwise carry it in the next step. Keep machine inventories, permissions and personal paths out of shared files.
+
+**If something is missing, end with one explicit installation question.** Include both the recommended plugin and required R packages when both are missing. Let the user choose both, either, neither or another destination. Name each purpose and scope. Default to the usual R user library across projects unless the project manages its own. This decision is separate from intake and saving files. Honor prior consent or refusal. For a status-only request, report the gaps and choices. Never substitute a calculation merely because a package is missing.
 
 ## Save the outcome
 

@@ -4,6 +4,7 @@
 
 ### Added
 
+- Check relevant skills and R packages when a study plan becomes actionable. Offer scoped installations and carry unresolved checks into the next analysis.
 - Add `r-research-init` for optional research setup, adjustable collaboration profiles and a human-readable brief with shared or personal preferences.
 - Let users request a Core reminder during setup or independently. Suggest the current app, respect explicit app selections and reuse active project or personal instructions without duplicating imported rules.
 

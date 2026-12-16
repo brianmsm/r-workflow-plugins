@@ -19,4 +19,6 @@ Use the protocol, existing study brief (such as `RESEARCH.md`) and data dictiona
 - Mark what was prespecified, what changed or was added after seeing outcomes, and what remains pending. Record what was known at the time and the reason and consequence of any deviation. When a pending choice would change the target or primary analysis, finish independent planning or authorized checks and leave the dependent choice open.
 - State what would make a planned result infeasible and what narrower question could still be answered. Keep concrete handoffs to specialist methods when needed. A short plan, table or annotated script can capture these decisions in the project's existing format.
 
+When an agreed plan moves to execution, use the readiness check in `r-research-init` if available, without repeating setup. For a planning-only handoff, leave one action in the plan such as “Before fitting, check the CFA skill and load lavaan in the analysis environment.” Report temporary gaps in chat. Keep local inventories, library paths and permissions out of the plan. Planning alone never authorizes installation.
+
 Read [the worked example](references/question-to-analysis.md) when a user needs to see how the question changes the target, analysis and diagnostic evidence.

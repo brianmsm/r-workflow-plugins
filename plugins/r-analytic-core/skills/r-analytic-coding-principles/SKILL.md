@@ -9,6 +9,10 @@ Write for a researcher running and changing one block at a time. Favor a sequenc
 
 Check the study root for `RESEARCH.md` and personal overrides in `RESEARCH.local.md` when present. Apply agreed preferences within the request. With `guidance: guided`, explain steps and consult on material choices. With `concise`, give decisions and outcomes. With `code: hide`, omit code from the reply while keeping the work reproducible and limitations visible.
 
+**Before using a package**, check loadability in the intended R environment outside the script. If the study has a pending tool check, use `r-research-init` when available without repeating intake.
+
+**If a required package is missing, ask directly.** Include the decision in the reply if still open. For example, “May I install lavaan for the CFA in your usual R user library across projects? Yes, skip or choose another library?” Use the project library for managed work. Honor prior approval or refusal. [Resolve missing dependencies](references/research-first-coding-style.md#missing-packages) before changing the approach. Never replace a supported call with a workaround solely because its package is missing, even to report a number in chat.
+
 ## When editing or teaching
 
 - **Existing work.** Inspect surrounding source and downstream uses before editing. Keep the change local. Preserve substantive intermediate objects and diagnostics even if nothing consumes them later. Ask before removing substantive work. Identify the formulas, method settings, seeds, joins, case selection, missingness rules, levels and output fields to [compare after editing](references/verification-and-guardrails.md#verify-analytical-equivalence-after-edits).

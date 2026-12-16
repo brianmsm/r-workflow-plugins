@@ -20,6 +20,12 @@ The agent can write a short `RESEARCH.md` and link to it from your project's ins
 
 Ask about [environment options](skills/r-research-init/references/options.md) when collaboration, package versions, system dependencies or live R objects matter. Setup does not require Git, a container, an editor integration or a particular R package.
 
+## Check what you need before analysis
+
+Once you choose an analysis, setup can [check relevant skills and R packages](skills/r-research-init/references/options.md#check-the-next-analysis). If the method is undecided, leave that check for the next step. To resume, ask “Use `r-research-init` to check what we need for the analysis in our study brief.”
+
+Choose which missing plugins or packages to install, or skip both. R packages normally go into your personal library for reuse across projects. An existing managed environment such as `renv` keeps its own library and version policy.
+
 ## Choose where to use R Analytic Core
 
 Ask “Use R Analytic Core for this project.” Setup suggests the current app's [active instruction file](skills/r-research-init/references/project-files.md#choose-instruction-files). You can name other apps in the same request. The rule asks agents to consult `r-analytic-coding-principles` when available for analytical and teaching R code, including R chunks in documents. It works independently of the study brief and table style.

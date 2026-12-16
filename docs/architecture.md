@@ -39,6 +39,8 @@ An explicit kickoff can establish a [study brief and scoped preferences](../plug
 
 The setup skill can add a [short Core reminder](../plugins/r-research-projects/skills/r-research-init/references/project-files.md#activate-core) to project instructions or, by explicit choice, to personal instructions for selected clients. Keep this independent of the study brief and its settings. Core owns the coding guidance. Specialist skills remain usable independently. Setup requires no hooks and leaves existing activation behavior intact unless the user chooses a change.
 
+Once the plan identifies an analysis or deliverable, setup [checks the next step's requirements](../plugins/r-research-projects/skills/r-research-init/references/options.md#check-the-next-analysis). Planning can leave this check pending for execution. Distinguish optional agent guidance from R packages needed to run the chosen method. Core also handles missing packages during ordinary analysis. Respect the active environment and request approval for uncovered installations. Keep machine checks and installation commands outside analytical scripts.
+
 Use the explicit request within its scope, then required project style. Preserve an existing file's idiom for local edits. For new work follow preferred style, then established conventions, then readable tidyverse steps. Keep the table dialect, execution engine, storage format and visibility of code in a reply independent. Adapt examples at the data boundary. Verify row identity, missingness, grouping and the fitted sample before interpreting differences. Keep one canonical method example and put engine-specific exceptions in data preparation guidance.
 
 ### What belongs in a skill

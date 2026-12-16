@@ -46,6 +46,14 @@ Start with a short purpose if useful, then attach frequently used packages and r
 
 Omit package checks, automatic installation, `renv::restore()`, library-path discovery, OS or locale probes, `setwd()`, file searches and generic preflight wrappers in an ordinary script. Investigate actual errors in the inspection session. Preserve setup the project relies on. For first-time students, a commented installation hint may help.
 
+### Missing packages
+
+Check only packages needed by the chosen calls in the intended R environment. Reuse a recent successful load. In a verification session, `requireNamespace("pkg", quietly = TRUE)` checks loadability. If it fails, inspect the load error and library paths. A missing dependency, incompatible version, wrong interpreter or blocked R process needs a different remedy from an absent package.
+
+For an ordinary project ask, for example, “The average slopes need marginaleffects. Install it and its required dependencies for your R user account across projects, skip it or choose another library?” Use the active user's regular library for this R version. Check `.libPaths()` and `R_LIBS_USER` before selecting the destination. Never assume the first entry is personal or write to a system library by default. In a managed project follow its existing environment and lockfile. For `renv`, use `r-research-project-handoff` if available.
+
+After approval, install only agreed packages and required dependencies from the intended source outside the analysis. Recheck loading and the intended call in the same project environment. If blocked or declined, keep the supported code and identify the unverified result. Continue independent work. Ask before switching methods or computing a substitute result, including one reported only in chat.
+
 ## Give Each Analytical Step Room
 
 Use a familiar call with the fewest explicit arguments that preserve the required behavior. Inspect effective defaults on the actual inputs. For example, when a CSV reader preserves the needed identifiers and codes, import first and put the classification beside the result it supports.

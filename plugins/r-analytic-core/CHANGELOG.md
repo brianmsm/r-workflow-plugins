@@ -4,6 +4,7 @@ All notable changes to `r-analytic-core` will be documented here. Versions and t
 
 ## [Unreleased]
 
+- Offer to install missing R packages in the intended environment before substituting a calculation. Keep dependency checks and installation out of analytical scripts.
 - Direct requests for ongoing Core use to the optional research setup skill.
 - Use the documented call on the described data. When only examples are available, report unverified assumptions and protect against returning a different quantity under the requested label. Preserve validation required by recurring workflows.
 - Honor optional project table preferences and scoped task overrides in standalone script review. Keep neutral review available for base R, `data.table` and deliberately mixed scripts.
