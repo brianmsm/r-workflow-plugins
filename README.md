@@ -1,62 +1,59 @@
 # R Workflow Plugins
 
-Give your coding agent guidance for writing R scripts, analyzing data and publishing results. Start with **R Analytic Core** for readable, interactive code. Add the [plugins](#plugin-map) that match your work.
+Give your coding agent guidance for writing R scripts, analyzing data and publishing results. Explore the [plugin map](#plugin-map) or copy a request below.
 
 ## Installation
 
-Copy this request into your agent. Replace the plugin names if you need a different combination.
+**Full installation (recommended)**
 
 ```text
-Install r-analytic-core and r-research-projects from GitHub repo
-brianmsm/r-workflow-plugins for this app. Add the marketplace if missing.
-For apps without that marketplace, follow docs/agent-setup.md in the repo.
-Verify both plugins and preview Core setup for this project without editing it.
+Install all published plugins from brianmsm/r-workflow-plugins for this app.
+Register the marketplace if needed or follow docs/agent-setup.md in the repo.
+Skip existing installations, verify availability and report any gaps.
+Then offer to configure R Analytic Core for this project.
 ```
 
-Prefer the terminal? Pick your app below. Skip marketplace registration if already registered.
-
 <details>
-<summary>Codex</summary>
+<summary>Minimal installation · R coding and study planning</summary>
 
-```sh
-codex plugin marketplace add brianmsm/r-workflow-plugins
-codex plugin add r-analytic-core@r-workflow-plugins
-codex plugin add r-research-projects@r-workflow-plugins
-codex plugin list
+```text
+Install only r-analytic-core and r-research-projects from
+brianmsm/r-workflow-plugins for this app. Register the marketplace if needed
+or follow docs/agent-setup.md in the repo. Verify both plugins.
 ```
 
 </details>
 
 <details>
-<summary>Claude Code</summary>
+<summary>Guided installation · choose plugins with a short interview</summary>
 
-```sh
-claude plugin marketplace add brianmsm/r-workflow-plugins
-claude plugin install r-analytic-core@r-workflow-plugins
-claude plugin install r-research-projects@r-workflow-plugins
-claude plugin list
+```text
+Ask me up to three short questions about my research and deliverables.
+Recommend the smallest useful set from brianmsm/r-workflow-plugins and
+explain why. Once I agree, install and verify it for this app using
+the repository's docs/agent-setup.md.
 ```
 
 </details>
+
+[Terminal instructions and supported apps](docs/agent-setup.md) · [How updates work](docs/agent-setup.md#updates)
 
 <details>
-<summary>Antigravity CLI</summary>
+<summary>Optional update request · if your app has not already updated the plugins</summary>
 
-```sh
-agy plugin install https://github.com/brianmsm/r-workflow-plugins/tree/r-analytic-core-v0.2.0/plugins/r-analytic-core
-agy plugin install https://github.com/brianmsm/r-workflow-plugins/tree/r-research-projects-v0.1.0/plugins/r-research-projects
-agy plugin list --json
+```text
+Update outdated plugins I already use from brianmsm/r-workflow-plugins
+to their latest published releases. Verify the versions and list any
+new plugins separately.
 ```
 
 </details>
-
-See the [setup guide](docs/agent-setup.md) for other apps, updates and verification.
 
 ## Starting a study
 
 Open a fresh session and try “Help me plan an R study of workshop attendance and final grades.” For an existing script, try “Use R Analytic Core to simplify this script and verify the results.”
 
-**In development** · [`r-research-init`](plugins/r-research-projects/README.md#start-or-adjust-a-project) can save a study brief, adapt your working style and [configure Core](docs/agent-setup.md#choose-where-to-use-core). The published research plugin includes planning and handoff. The setup skill is pending release.
+**In development** · [`r-research-init`](plugins/r-research-projects/README.md#start-or-adjust-a-project) can save a study brief, [configure Core](docs/agent-setup.md#choose-where-to-use-core) and check which skills and R packages your plan needs. It asks before installing anything missing. The published research plugin includes planning and handoff.
 
 ## Plugin map
 

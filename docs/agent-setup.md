@@ -4,6 +4,21 @@ Plugins contain shared `skills/<skill>/SKILL.md` instructions and only the adapt
 
 Choose a setup for [Codex](#codex), [Claude Code](#claude-code), [Antigravity CLI](#antigravity-cli), [Oh My Pi](#oh-my-pi), [GitHub Copilot CLI](#github-copilot-cli), [Grok Build](#grok-build), [Pi](#pi) or [OpenCode](#opencode). Existing [Gemini CLI](#gemini-cli) installations can still load individual skills.
 
+## Pick an installation
+
+For the full set, use the [published catalog](../README.md#plugin-map) as a checklist. Register the marketplace once where supported, then install each missing plugin for the selected app. For the minimal set, choose `r-analytic-core` and `r-research-projects`. For a guided choice, start with the study goal, planned analyses and deliverables. Reuse answers already given. Recommend only plugins with a concrete role and confirm the selection.
+
+The commands below illustrate individual plugins. Use the same method for the rest. Check the installed versions and which skills a new session can actually see. Report disabled, unavailable or incompatible entries separately. Keep existing preferences and avoid duplicate sources. R packages are separate dependencies.
+
+## Updates
+
+If installed versions match the published tags, skip the update. A marketplace refresh can change what's available. Verify the installed versions separately and leave new plugins optional.
+
+- **Codex.** Use the [marketplace commands](https://developers.openai.com/codex/cli/reference/) below to refresh the catalog and check the plugin list. Use the client's update action for any stale installation.
+- **Claude Code.** [Automatic updates](https://code.claude.com/docs/en/plugins/install) depend on the marketplace setting. Third-party marketplaces added through the CLI default to off. Check the Marketplaces tab in `/plugin`. To update one installed plugin manually after a refresh, use `claude plugin update r-psychometrics@r-workflow-plugins` with its name.
+- **Antigravity CLI.** For a [tagged directory](#antigravity-cli), use the new release URL and verify the installed version.
+- **Other clients.** Follow the original installation method. A linked checkout, a copied skill and a marketplace installation can follow different versions.
+
 ## Choose where to use Core
 
 Installing `r-analytic-core` makes its skill available. To try it once, ask “Use R Analytic Core to review this script.” For ongoing use, ask the agent to preview the [Core instruction](../plugins/r-research-projects/skills/r-research-init/references/project-files.md#activate-core) in the file your app reads. Check the change in a fresh session. The guided setup skill `r-research-init` is available in the development checkout.
@@ -23,19 +38,17 @@ If all three project files exist, Codex and Antigravity can share the rule in `A
 
 ## Codex
 
-Register the catalog once, then refresh it before installing new releases:
+For the minimal installation, register the catalog once and refresh it before installing new releases.
 
 ```sh
 codex plugin marketplace add brianmsm/r-workflow-plugins
 codex plugin marketplace upgrade r-workflow-plugins
-codex plugin add r-data-wrangling@r-workflow-plugins
-codex plugin add r-applied-analysis@r-workflow-plugins
-codex plugin add r-psychometrics@r-workflow-plugins
-codex plugin add r-simulation-methods@r-workflow-plugins
+codex plugin add r-analytic-core@r-workflow-plugins
+codex plugin add r-research-projects@r-workflow-plugins
 codex plugin list
 ```
 
-Skip registration if that marketplace already exists. Plugin skills are exposed through native discovery; an explicit request can name the qualified skill, such as `$r-psychometrics:r-cfa-sem`. Natural-language selection is host/model-dependent. The Codex adapter is `.codex-plugin/plugin.json`; the catalog is `.agents/plugins/marketplace.json`.
+Skip registration if that marketplace already exists. Plugin skills are exposed through native discovery; an explicit request can name the qualified skill, such as `$r-analytic-core:r-analytic-coding-principles`. Natural-language selection is host/model-dependent. The Codex adapter is `.codex-plugin/plugin.json`; the catalog is `.agents/plugins/marketplace.json`.
 
 The catalog uses Git subdirectories pinned to independent plugin tags. Adding a working clone as a marketplace does not override those source pins. Use a separate temporary local-path catalog for development, never change public pins to test a working tree.
 
@@ -43,19 +56,17 @@ Reference: [OpenAI plugin documentation](https://developers.openai.com/codex/plu
 
 ## Claude Code
 
-Use the existing registered marketplace or register it once:
+For the minimal installation, reuse the existing marketplace or register it once.
 
 ```sh
 claude plugin marketplace add brianmsm/r-workflow-plugins
 claude plugin marketplace update r-workflow-plugins
-claude plugin install --scope user r-data-wrangling@r-workflow-plugins
-claude plugin install --scope user r-applied-analysis@r-workflow-plugins
-claude plugin install --scope user r-psychometrics@r-workflow-plugins
-claude plugin install --scope user r-simulation-methods@r-workflow-plugins
+claude plugin install --scope user r-analytic-core@r-workflow-plugins
+claude plugin install --scope user r-research-projects@r-workflow-plugins
 claude plugin list --json
 ```
 
-Use a fresh session after installation. Invoke `/r-psychometrics:r-cfa-sem`, for example. For source-only development, `claude --plugin-dir ./plugins/r-psychometrics` loads that directory for the current session without installing it globally.
+Use a fresh session after installation. Try `/r-analytic-core:r-analytic-coding-principles`. For source-only development, `claude --plugin-dir ./plugins/r-psychometrics` loads that directory for the current session without installing it globally.
 
 The adapter is `.claude-plugin/plugin.json`; the catalog is `.claude-plugin/marketplace.json`. The pinned source ref determines the fetched code; the plugin manifest records its displayed version. Do not duplicate plugin versions at marketplace level.
 
