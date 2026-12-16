@@ -24,7 +24,7 @@ Ask about [environment options](skills/r-research-init/references/options.md) wh
 
 Once you choose an analysis, setup can [check relevant skills and R packages](skills/r-research-init/references/options.md#check-the-next-analysis). If the method is undecided, leave that check for the next step. To resume, ask “Use `r-research-init` to check what we need for the analysis in our study brief.”
 
-Choose which missing plugins or packages to install, or skip both. R packages normally go into your personal library for reuse across projects. An existing managed environment such as `renv` keeps its own library and version policy.
+Choose which missing plugins or packages to install, or skip both. By default, the agent passes only package names to `install.packages()`, preserving your configured repositories and library settings. An existing managed environment such as `renv` keeps its own library and version policy.
 
 ## Choose where to use R Analytic Core
 

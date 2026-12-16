@@ -50,9 +50,11 @@ Omit package checks, automatic installation, `renv::restore()`, library-path dis
 
 Check only packages needed by the chosen calls in the intended R environment. Reuse a recent successful load. In a verification session, `requireNamespace("pkg", quietly = TRUE)` checks loadability. If it fails, inspect the load error and library paths. A missing dependency, incompatible version, wrong interpreter or blocked R process needs a different remedy from an absent package.
 
-For an ordinary project ask, for example, “The average slopes need marginaleffects. Install it and its required dependencies for your R user account across projects, skip it or choose another library?” Use the active user's regular library for this R version. Check `.libPaths()` and `R_LIBS_USER` before selecting the destination. Never assume the first entry is personal or write to a system library by default. In a managed project follow its existing environment and lockfile. For `renv`, use `r-research-project-handoff` if available.
+After approval, run `install.packages(c("lavaan", "semTools"))` for those missing packages outside the analysis. Use the intended session with its normal startup files. Avoid `--vanilla` for installation because it skips profiles. Leave `repos`, `type`, `lib` and dependency selection at their configured defaults. Never silently replace an institutional repository or switch to source builds.
 
-After approval, install only agreed packages and required dependencies from the intended source outside the analysis. Recheck loading and the intended call in the same project environment. If blocked or declined, keep the supported code and identify the unverified result. Continue independent work. Ask before switching methods or computing a substitute result, including one reported only in chat.
+Follow an explicit destination or an existing project manager first. For `renv`, use `r-research-project-handoff` if available. If a known shared destination exceeds consent, pause before writing. Otherwise investigate library paths and repository settings only when a warning, error or failed load warrants it. Ask before changing the source or installation scope.
+
+Recheck loading and the intended call in the same project environment. If blocked or declined, keep the supported code and identify the unverified result. Continue independent work. Ask before switching methods or computing a substitute result, including one reported only in chat.
 
 ## Give Each Analytical Step Room
 

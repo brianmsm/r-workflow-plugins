@@ -42,7 +42,7 @@ Once a method or deliverable is agreed, [check the relevant skills and R package
 
 If the method is still open, defer the check until that decision. In an agreed brief, keep one short pending action when useful, such as “Before fitting the agreed model, check the analysis tools.” Otherwise carry it in the next step. Keep machine inventories, permissions and personal paths out of shared files.
 
-**If something is missing, end with one explicit installation question.** Include both the recommended plugin and required R packages when both are missing. Let the user choose both, either, neither or another destination. Name each purpose and scope. Default to the usual R user library across projects unless the project manages its own. This decision is separate from intake and saving files. Honor prior consent or refusal. For a status-only request, report the gaps and choices. Never substitute a calculation merely because a package is missing.
+**If something is missing, end with one explicit installation question.** Include both the recommended plugin and required R packages when both are missing. Let the user choose both, either, neither or another destination. Name each purpose and scope. After approval, use `install.packages()` with package names alone in the normally configured R session. Preserve repository, binary and library defaults. Respect managed environments. This decision is separate from intake and saving files. Honor prior consent or refusal. For a status-only request, report the gaps and choices. Never substitute a calculation merely because a package is missing.
 
 ## Save the outcome
 

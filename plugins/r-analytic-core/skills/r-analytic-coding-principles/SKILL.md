@@ -11,7 +11,7 @@ Check the study root for `RESEARCH.md` and personal overrides in `RESEARCH.local
 
 **Before using a package**, check loadability in the intended R environment outside the script. If the study has a pending tool check, use `r-research-init` when available without repeating intake.
 
-**If a required package is missing, ask directly.** Include the decision in the reply if still open. For example, “May I install lavaan for the CFA in your usual R user library across projects? Yes, skip or choose another library?” Use the project library for managed work. Honor prior approval or refusal. [Resolve missing dependencies](references/research-first-coding-style.md#missing-packages) before changing the approach. Never replace a supported call with a workaround solely because its package is missing, even to report a number in chat.
+**If a required package is missing, ask directly.** Include the decision in the reply if still open. For example, “May I install lavaan for the CFA using your usual R settings? Yes, skip or choose another library?” Honor prior approval or refusal. For approved installs in ordinary projects, use `install.packages()` with package names alone in the normally configured R session. Preserve repository, binary and library defaults. Respect managed environments. [Resolve missing dependencies](references/research-first-coding-style.md#missing-packages) before changing the approach. Never replace a supported call with a workaround solely because its package is missing, even to report a number in chat.
 
 ## When editing or teaching
 
