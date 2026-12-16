@@ -68,7 +68,7 @@ Open a fresh session and try “Help me plan an R study of workshop attendance a
 | Synthesize independent or nested effects | [`r-meta-analysis`](plugins/r-meta-analysis/) | v0.1.0 |
 | Create statistical figures and tables | [`r-research-outputs`](plugins/r-research-outputs/) | v0.1.0 |
 | Write reports and slides with Quarto | [`quarto-publishing`](plugins/quarto-publishing/) | v0.2.8 |
-| Build a Bento application | [`quarto-bento`](plugins/quarto-bento/) | v0.2.3 |
+| Build a [Bento-Quarto presentation](https://github.com/brianmsm/quarto-bento) | [`quarto-bento`](plugins/quarto-bento/) | v0.2.3 |
 | Maintain or render R Markdown documents | [`rmarkdown-workflows`](plugins/rmarkdown-workflows/) | v0.1.0 |
 | Develop, check or release an R package | [`r-package-development`](plugins/r-package-development/) | v0.1.0 |
 
