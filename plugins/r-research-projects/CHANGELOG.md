@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-17
+
 ### Added
 
 - Check relevant skills and R packages when a study plan becomes actionable. Offer scoped installations and carry unresolved checks into the next analysis. Preserve configured R installation defaults.

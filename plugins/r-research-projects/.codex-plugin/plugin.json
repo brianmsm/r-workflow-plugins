@@ -1,6 +1,6 @@
 {
   "name": "r-research-projects",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Set up an R study, choose project preferences, plan analyses and prepare a reproducible handoff.",
   "author": {
     "name": "Brian Norman Peña-Calero"

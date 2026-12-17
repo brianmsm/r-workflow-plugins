@@ -1,8 +1,8 @@
 # R Research Projects
 
-**Release 0.1.0** · `r-research-projects-v0.1.0`
+**Release 0.2.0** · `r-research-projects-v0.2.0`
 
-Three independent skills in source. The published release includes planning and handoff. Project setup is available in the development checkout.
+Use setup, planning and handoff independently or combine them as a study progresses.
 
 | Skill | Use it to |
 | --- | --- |
@@ -13,6 +13,8 @@ Three independent skills in source. The published release includes planning and 
 Use specialist skills for model-specific decisions, complex sampling, missing data or measurement. Keep the project's interactive scripts and use its existing environment and publishing conventions. A plan or handoff can be useful with individually sourced scripts and a short README.
 
 ## Start or adjust a project
+
+With the plugin installed, use `$r-research-projects:r-research-init` in Codex or `/r-research-projects:r-research-init` in Claude Code. The standalone Codex skill uses `$r-research-init`. Natural-language discovery depends on the host.
 
 Ask “Help me start a study of workshop attendance. Walk me through decisions, but use base R for tables.” Choose guided work, efficient code, results only or custom settings. You can skip the interview, mix choices or change one later. For example, “From now on, show code only when I ask. Keep this preference local.”
 
@@ -41,8 +43,6 @@ Use a separate local-path Codex marketplace as described in the [repository agen
 ```bash
 claude --plugin-dir ./plugins/r-research-projects
 ```
-
-With the development source loaded, use `$r-research-projects:r-research-init` in Codex or `/r-research-projects:r-research-init` in Claude Code. Natural-language discovery depends on the host. For planning or handoff alone ask “Map these study questions and measurements to an analysis plan” or “Write the handoff so a collaborator can rerun this R project.”
 
 ## Verification
 
