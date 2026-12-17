@@ -12,6 +12,10 @@ The architecture document describes the mature target design of the plugin. This
 
 The roadmap should not replace the architecture document. Instead, it operationalizes it.
 
+## Current development
+
+[Report setup](../skills/quarto-report-init/SKILL.md) can be requested independently of drafting. Test guided starts, scoped preference changes and direct edits separately. Keep the application of the brief in `quarto-report-design`.
+
 ## General Development Strategy
 
 The plugin should be developed through repeated cycles:
@@ -39,6 +43,7 @@ The mature architecture is defined in `architecture.md` and includes the followi
 8. `quarto-publishing-deployment`
 9. `quarto-accessibility-quality`
 10. `quarto-render-troubleshooting`
+11. `quarto-report-init`
 
 This roadmap assumes that not all of these skills must exist as independent skills in the first release.
 
@@ -718,6 +723,7 @@ A mature `v1.0.0` may include all target architecture skills:
 8. `quarto-publishing-deployment`
 9. `quarto-accessibility-quality`
 10. `quarto-render-troubleshooting`
+11. `quarto-report-init`
 
 However, `v1.0.0` does not require every possible future specialized skill. Stability matters more than maximal coverage.
 

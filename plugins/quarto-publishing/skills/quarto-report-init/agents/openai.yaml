@@ -1,0 +1,6 @@
+interface:
+  display_name: "Quarto Report Init"
+  short_description: "Set up a report or change editorial preferences."
+  default_prompt: "Use $quarto-report-init to help me choose the audience, purpose and delivery of a Quarto report before drafting."
+policy:
+  allow_implicit_invocation: true

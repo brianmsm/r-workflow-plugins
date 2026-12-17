@@ -1,6 +1,6 @@
 interface:
   display_name: "Quarto Report Design"
-  short_description: "Start or revise Quarto reports, talks and teaching slides."
-  default_prompt: "Use $quarto-report-design to plan or review this report for its readers. Use existing decisions and help me resolve any open choices about evidence, structure and delivery."
+  short_description: "Design or revise Quarto reports, talks and teaching slides."
+  default_prompt: "Use $quarto-report-design to plan or review this report for its readers. Check the structure, evidence and interpretation against the brief."
 policy:
   allow_implicit_invocation: true

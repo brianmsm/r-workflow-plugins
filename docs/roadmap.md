@@ -4,7 +4,7 @@ This is the **global plugin map and development horizon**, not a release schedul
 
 ## Source map
 
-The twelve plugins contain 33 skills in source. The catalog versions below contain 32. Project setup is pending release. See each linked README for scope and the changelog for changes by release.
+The twelve plugins contain 34 skills in source. The catalog versions below contain 32. Study setup and Quarto report setup are pending release. See each linked README for scope and the changelog for changes by release.
 
 | Plugin | Scope | Skills | Catalog version |
 | --- | --- | ---: | --- |
@@ -18,7 +18,7 @@ The twelve plugins contain 33 skills in source. The catalog versions below conta
 | [`r-meta-analysis`](../plugins/r-meta-analysis/) | Independent and nested study effects | 1 | 0.1.0 |
 | [`r-package-development`](../plugins/r-package-development/) | Package engineering, checks and release preparation | 1 | 0.1.0 |
 | [`rmarkdown-workflows`](../plugins/rmarkdown-workflows/) | Classic R Markdown maintenance and rendering | 1 | 0.1.0 |
-| [`quarto-publishing`](../plugins/quarto-publishing/) | Authoring, report and slide design, configuration, computation and render checks | 6 | 0.2.8 |
+| [`quarto-publishing`](../plugins/quarto-publishing/) | Report setup, authoring, design, configuration, computation and render checks | 7 | 0.2.8 |
 | [`quarto-bento`](../plugins/quarto-bento/) | Bento application workflow, composition and recovery | 1 | 0.2.3 |
 
 ### Cross-Plugin Boundaries

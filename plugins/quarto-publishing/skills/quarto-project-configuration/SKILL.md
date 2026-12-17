@@ -7,7 +7,7 @@ description: Use when designing or reviewing shared Quarto project configuration
 
 ## Choose the scope
 
-For help choosing how to set up a new report, start with `quarto-report-design` before creating files. A standalone report may need only document YAML. For shared behavior, match the `project:` block in `_quarto.yml` to the intended type (`default`, `website`, `book` or `manuscript`, for example).
+For help choosing how to set up a new report, start with `quarto-report-init` when available before creating files. A standalone report may need only document YAML. For shared behavior, match the `project:` block in `_quarto.yml` to the intended type (`default`, `website`, `book` or `manuscript`, for example).
 
 Place each default where it benefits the intended documents. Centralize repeated YAML only when it simplifies maintenance. Prefer a small reversible change and explain which documents inherit it.
 

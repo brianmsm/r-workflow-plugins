@@ -53,6 +53,7 @@ The target architecture of the plugin should include the following skills:
 8. `quarto-publishing-deployment`
 9. `quarto-accessibility-quality`
 10. `quarto-render-troubleshooting`
+11. `quarto-report-init`
 
 This represents the intended mature structure of the plugin. Early versions may implement only a subset of these skills and temporarily keep some future skills as references inside broader skills.
 
@@ -315,7 +316,7 @@ Rationale:
 
 ### Purpose
 
-Structure Quarto reports for their audience and purpose. Offer [guided report setup](../skills/quarto-report-design/SKILL.md#start-a-report) when requested or when an unresolved choice changes the deliverable. Keep editorial choices independent of project configuration and chat preferences.
+Structure Quarto reports for their audience and purpose. Apply the agreed brief during drafting and revision. Route guided setup and changes to saved preferences to `quarto-report-init`.
 
 Scientific presentation and pedagogical design also apply independently of the authoring engine, including native decks, handouts and web lessons. Preserve the requested medium and use its own tools for production and verification.
 
@@ -732,6 +733,12 @@ When tools are not available, the agent should be explicit about limitations and
 * `browser-review.md`
 * `ci-render-failures.md`
 
+## Skill 11: `quarto-report-init`
+
+Use [guided report setup](../skills/quarto-report-init/SKILL.md) to agree on the reader, purpose and delivery before drafting or to manage editorial preferences. Reuse the applicable brief. Keep a single report's choices local unless the user asks to save them at a wider scope. Separate the report brief from chat preferences, study setup and Quarto build settings.
+
+Direct drafting, routine revisions and explicit YAML changes can proceed independently.
+
 ## Additional Dimensions to Include in the Plugin
 
 The plugin should also account for the following dimensions. Some belong inside the skills above as references, while others may become future skills if they become large enough.
@@ -1027,6 +1034,11 @@ plugins/quarto-publishing/
     │   │   └── openai.yaml
     │   └── references/
     │
+    ├── quarto-report-init/
+    │   ├── SKILL.md
+    │   └── agents/
+    │       └── openai.yaml
+    │
     ├── quarto-report-design/
     │   ├── SKILL.md
     │   ├── agents/
@@ -1097,5 +1109,6 @@ The core skills should be:
 8. `quarto-publishing-deployment`
 9. `quarto-accessibility-quality`
 10. `quarto-render-troubleshooting`
+11. `quarto-report-init`
 
 This architecture is broad enough to cover the mature scope of the plugin, while still allowing early versions to implement only the most essential skills and keep advanced topics as references until they justify becoming independent skills.

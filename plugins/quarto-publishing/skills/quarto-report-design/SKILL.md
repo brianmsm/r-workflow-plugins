@@ -1,6 +1,6 @@
 ---
 name: quarto-report-design
-description: "Start, design or revise Quarto reports. Guide choices about audience, evidence, narrative, technical depth and delivery. Also use for scientific talks (conferences, seminars, defenses) and teaching explanations or activities across formats, including native slides, handouts and web lessons. Excludes routine QMD syntax, format/project YAML, rendering and unrelated prose editing."
+description: "Design or revise Quarto reports. Structure evidence and interpretation for the intended readers. Also use for scientific talks (conferences, seminars, defenses) and teaching explanations or activities across formats, including native slides, handouts and web lessons. Excludes routine QMD syntax, format/project YAML, rendering and unrelated prose editing."
 ---
 
 # Quarto Report Design
@@ -19,17 +19,11 @@ Proceed with routine edits, stating any bounded assumption. Cut repeated prose f
 - **Scientific meaning** — changing objectives, hypotheses, observational unit, interpretation, recommendations or an analysis sequence that carries the argument.
 - **Access to central evidence** — removing, merging or substantially shortening central sections, findings, diagnostics or appendices, or putting a decision-critical qualification behind a collapsed control.
 
-## Start a report
+## Report brief
 
-Use the request, agreed brief (including `RESEARCH.md` when present), templates and output settings. In `research-settings-v1`, `guidance` and `code` govern chat replies only. Choose document depth and code visibility from the report brief. Skip intake for revisions and clear briefs. If the user delegates choices, state reasonable defaults and proceed.
+Check the applicable brief (including `RESEARCH.md` when present). Respect requirements and flag conflicts. Use report-specific choices before series, project and personal defaults. Derive depth and code visibility from the report brief. The `guidance` and `code` fields in `research-settings-v1` apply only to chat.
 
-**“Help me set up a report” starts a conversation.** When the user wants guidance or a consequential choice remains open, recommend a path and ask only what is missing in one short round in the user's language. Offer defaults, customization or a free answer. End with the choices and wait for the reply before creating files or rendering. Skip YAML and outlines unless requested.
-
-- **Reader and purpose.** Ask what the reader needs to do. Offer the relevant paths below in plain language, such as deciding, assessing a study, doing both or auditing the analysis.
-- **Delivery.** If it affects the work, offer a reading format such as HTML, editable Word or fixed-layout PDF. Respect required templates and multiple targets.
-- **Customize on request.** Offer control over emphasis, evidence sources, code visibility, supporting detail and visual conventions. Keep settled choices.
-
-Apply choices to this report. When asked to create a file or draft, proceed once the essentials are clear. Save recurring preferences only on request. A reader profile does not require a Quarto build profile or study setup.
+For guided setup or changes to saved report preferences, use `quarto-report-init` when available. Skip intake for revisions and clear briefs. When choices are delegated, state reasonable defaults and proceed.
 
 ## Profile Defaults
 

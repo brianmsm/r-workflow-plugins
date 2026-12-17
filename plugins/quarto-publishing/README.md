@@ -8,19 +8,27 @@ Because this plugin lives in `r-workflow-plugins`, examples may emphasize R/knit
 
 This plugin is not focused on classic R Markdown. R Markdown should appear only when migrating to Quarto, comparing behavior, or maintaining interoperability with Quarto projects.
 
-**Agent plugin version:** `0.2.8` in the Codex and Claude manifests. Public distribution uses the independent `quarto-publishing-v0.2.8` tag and marketplace pins, not the version field alone. Six skills remain implemented, including conditional pedagogical and presentation-design references; the architecture's additional proposals are not automatically available. Reveal.js motion belongs to format configuration, not Bento.
+**Agent plugin version:** `0.2.8` in the Codex and Claude manifests. Public distribution uses the independent `quarto-publishing-v0.2.8` tag and marketplace pins, not the version field alone. The release includes six skills. This checkout also includes the report setup skill. Reveal.js motion belongs to format configuration.
 
 ## Start a report
 
-For guided setup, ask your agent in your own language.
+In the development checkout, ask for [guided setup](skills/quarto-report-init/SKILL.md) in your own language.
 
 > Help me set up a Quarto report about course completion. Recommend a reader profile and delivery format. Let me customize the choices before drafting.
+
+In Codex, type `$` and select **Quarto Report Init**. For an explicit text invocation, use `$quarto-publishing:quarto-report-init` with the plugin or `$quarto-report-init` with a standalone skill. If both appear, select the intended copy.
+
+Choices apply to this report by default. To reuse a preference, specify its scope.
+
+> Save this in `RESEARCH.md` for monthly reports only. Open with a recommendation for the director and keep the methods and limitations in the body.
+
+You can change or reset one preference without repeating setup. For a personal default across projects, confirm the client and where to save it. A standalone report needs no study setup.
 
 If you already know the audience and deliverable, ask directly.
 
 > Use the study results to draft an HTML report for the research committee and the director. Keep the methods and uncertainty visible. Send me a short reply.
 
-The [report design skill](skills/quarto-report-design/SKILL.md#start-a-report) uses existing decisions and asks only about consequential gaps. The choices apply to this report. You can also ask to reuse them for a series. A standalone report needs no study setup.
+The [report design skill](skills/quarto-report-design/SKILL.md) applies the brief when drafting or revising. A short chat reply can accompany a detailed report.
 
 ## Implemented Structure
 
@@ -33,6 +41,7 @@ The [report design skill](skills/quarto-report-design/SKILL.md#start-a-report) u
 - `skills/quarto-authoring-core/SKILL.md`: Quarto `.qmd` authoring and review skill.
 - `skills/quarto-project-configuration/SKILL.md`: Quarto project configuration review skill.
 - `skills/quarto-format-configuration/SKILL.md`: Quarto output format configuration review skill.
+- `skills/quarto-report-init/SKILL.md` for guided setup and editorial preferences.
 - `skills/quarto-report-design/SKILL.md`: Quarto report structure, scientific presentations and pedagogical design across delivery formats.
 - `skills/quarto-computation-performance/SKILL.md`: Quarto computation, cache, freeze, and long-render strategy skill.
 - `skills/quarto-render-troubleshooting/SKILL.md`: Quarto render failure and output verification troubleshooting skill.
