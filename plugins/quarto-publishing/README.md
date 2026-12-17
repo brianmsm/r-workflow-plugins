@@ -24,6 +24,12 @@ Choices apply to this report by default. To reuse a preference, specify its scop
 
 You can change or reset one preference without repeating setup. For a personal default across projects, confirm the client and where to save it. A standalone report needs no study setup.
 
+To combine a reader profile with an installed style skill, ask for it explicitly. Naming the recipient alone leaves the usual setup unchanged.
+
+> Help me set up a report for researchers and directors. Use my foundation's style skill for headings and captions only. Keep the report in HTML.
+
+The choice applies to this report. If you ask to reuse the skill, the agent records its name and scope. Collaborators need access to the skill itself.
+
 If you already know the audience and deliverable, ask directly.
 
 > Use the study results to draft an HTML report for the research committee and the director. Keep the methods and uncertainty visible. Send me a short reply.

@@ -4,6 +4,10 @@ All notable changes to `quarto-publishing` will be documented here.
 
 ## [Unreleased]
 
+### Added
+
+- Apply an explicitly requested style skill alongside the report's reader profile. Save its name and scope only when the user requests reuse.
+
 ## [0.3.0] - 2026-12-17
 
 ### Added
