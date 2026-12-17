@@ -1,6 +1,6 @@
 # R Meta-analysis
 
-**Release 0.1.0** · `r-meta-analysis-v0.1.0`
+**Release 0.1.1** · `r-meta-analysis-v0.1.1`
 
 [R Meta-analysis](skills/r-meta-analysis/SKILL.md) synthesizes comparable study estimates with known sampling variances. It covers independent effects and a nested example with independent sampling errors. It does not automate searching, screening or risk-of-bias assessment.
 
