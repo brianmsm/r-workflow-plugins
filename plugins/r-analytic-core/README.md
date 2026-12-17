@@ -2,7 +2,7 @@
 
 `r-analytic-core` provides **research-first coding conventions** for AI agents that create, review, or revise analytical R code. The default is code that a researcher can inspect and change **model by model, section by section, and figure by figure**—not a prematurely automated production pipeline.
 
-**Agent plugin version:** `v0.2.0`, independently tagged as `r-analytic-core-v0.2.0`. Public distribution follows the marketplace's pinned tag, not the manifest field alone. This release adds script and binding checks for interactive analyses.
+**Agent plugin version:** `v0.3.0`, independently tagged as `r-analytic-core-v0.3.0`. Public distribution follows the marketplace's pinned tag, not the manifest field alone. Script review honors project preferences and task-specific overrides.
 
 ## Implemented Skill
 
@@ -26,7 +26,7 @@ The agent runs [a read-only check](skills/r-analytic-coding-principles/scripts/r
 - Use plain calls after `library()` for frequently used, unambiguous functions; keep one-off calls qualified. For important overlapping packages, use a deliberate conflict policy (such as `library(MASS, exclude = "select")`) rather than assuming `library()` order resolves collisions.
 - Start with the smallest verified native call. Explain any setting that protects a meaningful distinction. Use visible, named steps when they make the analysis easier for a researcher new to R to follow.
 - Follow the task's table idiom, required project style and existing file conventions. For new work, apply project preferences and conventions before the tidyverse default. Keep simple native calls for analytical methods.
-- Write research scripts for sequential, interactive execution. Check inputs and model behavior in a separate inspection session. Show the audit findings and the agreed calculation directly. Reserve execution guards for explicitly requested validation or an established automation contract.
+- Write research scripts for sequential, interactive execution. Check inputs and model behavior in a separate inspection session. Show the audit findings and the agreed calculation directly. Keep focused checks when an unverified input could change the requested estimate or the workflow requires validation.
 - Keep shared setup small and place local analysis near the question or result it supports.
 - Respect the chosen style and reproducibility requirements of the project, including intentionally automated pipelines when they are the actual task.
 
@@ -36,7 +36,7 @@ After installing this plugin in a supported agent, a short request can encourage
 
 > Use the research-first R coding style to revise `analysis.R` model by model. Keep each specification next to its fit and results without changing analytical decisions.
 
-A Spanish-language prompt tested in native Codex was: *"Usa el estilo de codificación para investigación en R"*, followed by the concrete task and file. Natural-language selection remains **opportunistic**, not guaranteed. For deterministic intent when the host supports explicit skills, use `$r-analytic-coding-principles`. The plugin must be installed and visible to the agent in either case. No `AGENTS.md` routing rule is required or added by this plugin.
+A Spanish-language prompt tested in native Codex was: *"Usa el estilo de codificación para investigación en R"*, followed by the concrete task and file. Natural-language selection remains **opportunistic**, not guaranteed. In Codex, use `$r-analytic-core:r-analytic-coding-principles` with the plugin or `$r-analytic-coding-principles` with a standalone skill. No `AGENTS.md` routing rule is required or added by this plugin.
 
 ## Install the Released Plugin
 
@@ -47,7 +47,7 @@ codex plugin marketplace add brianmsm/r-workflow-plugins
 codex plugin add r-analytic-core@r-workflow-plugins
 ```
 
-For editing R analysis in the research-first style, invoke `$r-analytic-coding-principles` or describe that intent naturally in the task. Natural-language activation is opportunistic rather than guaranteed.
+For editing R analysis in the research-first style, invoke `$r-analytic-core:r-analytic-coding-principles` or describe that intent naturally in the task. Natural-language activation is opportunistic rather than guaranteed.
 
 ### Claude Code
 
@@ -68,7 +68,7 @@ For direct local Claude Code testing from the monorepo root:
 claude --plugin-dir ./plugins/r-analytic-core
 ```
 
-For **unreleased Codex development**, use a separate local marketplace entry pointing to `./plugins/r-analytic-core`, rather than overriding the tag-pinned public marketplace source. The public catalog installs its currently pinned release; verify that its `source.ref` matches `r-analytic-core-v0.2.0` after publication. See the repository [agent setup](../../docs/agent-setup.md).
+For **unreleased Codex development**, use a separate local marketplace entry pointing to `./plugins/r-analytic-core`, rather than overriding the tag-pinned public marketplace source. The public catalog installs its currently pinned release; verify that its `source.ref` matches `r-analytic-core-v0.3.0` after publication. See the repository [agent setup](../../docs/agent-setup.md).
 
 The first `0.1.0` release passed its [scoped behavioral gate](docs/pilot-findings.md), including two independent post-fix test waves. The `0.1.1` instruction changes passed structural and synthetic R/Quarto checks but have **not** undergone a new independent agent-behavior wave. See the [validation cases](docs/validation-cases.md); public distribution requires the tag and matching marketplace pin to be available remotely.
 

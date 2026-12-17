@@ -4,11 +4,18 @@ All notable changes to `r-analytic-core` will be documented here. Versions and t
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-17
+
+### Added
+
+- Review standalone scripts against project table preferences and scoped overrides. Use neutral review for base R, `data.table` and deliberately mixed scripts.
+
+### Changed
+
 - Share objects during continuous exploration and make separately resumed stages read their own inputs.
 - Offer to install missing R packages in the intended environment before substituting a calculation. Keep dependency checks and installation out of analytical scripts. Preserve configured R installation defaults.
-- Direct requests for ongoing Core use to the optional research setup skill.
+- Route requests for ongoing Core use to the optional research setup skill.
 - Use the documented call on the described data. When only examples are available, report unverified assumptions and protect against returning a different quantity under the requested label. Preserve validation required by recurring workflows.
-- Honor optional project table preferences and scoped task overrides in standalone script review. Keep neutral review available for base R, `data.table` and deliberately mixed scripts.
 
 ## [0.2.0] - 2026-12-14
 
