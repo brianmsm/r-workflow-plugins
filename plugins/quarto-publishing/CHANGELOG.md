@@ -4,6 +4,8 @@ All notable changes to `quarto-publishing` will be documented here.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-17
+
 ### Added
 
 - Add `quarto-report-init` for guided report setup and explicit changes to editorial preferences. Reuse an existing brief and keep one-off decisions local to the report.

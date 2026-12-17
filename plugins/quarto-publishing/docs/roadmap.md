@@ -12,7 +12,7 @@ The architecture document describes the mature target design of the plugin. This
 
 The roadmap should not replace the architecture document. Instead, it operationalizes it.
 
-## Current development
+## Report setup in `v0.3.0`
 
 [Report setup](../skills/quarto-report-init/SKILL.md) can be requested independently of drafting. Test guided starts, scoped preference changes and direct edits separately. Keep the application of the brief in `quarto-report-design`.
 
@@ -359,9 +359,9 @@ Patch versions should not introduce major skill restructuring.
 
 Expand the most useful folded workflows conservatively, preferring references and handoff calibration inside existing skills unless testing shows that a topic deserves independent activation.
 
-### Current Conservative `v0.2.0` Direction
+### Presentation workflow in `v0.2.0`
 
-Current `v0.2.0` development expands practical Quarto presentation workflow support through existing skills: presentation format guidance, slide-deck design guidance, presentation-output verification, and natural broad plugin invocation through existing handoffs. Keep `quarto-publishing-router`, `quarto-revealjs`, and `quarto-slide-decks` deferred until further evidence shows they would reduce confusion rather than add fragmentation.
+Version `v0.2.0` expanded practical Quarto presentation workflow support through existing skills: presentation format guidance, slide-deck design guidance, presentation-output verification, and natural broad plugin invocation through existing handoffs. Keep `quarto-publishing-router`, `quarto-revealjs`, and `quarto-slide-decks` deferred until further evidence shows they would reduce confusion rather than add fragmentation.
 
 ### Deferred Candidate Independent Skills
 
@@ -426,7 +426,7 @@ When these skills are created:
 
 ### Expected Outcome
 
-By the end of the current `v0.2.0`, the plugin should better handle Quarto presentation workflows without adding a router, revealjs-specific skill, or slide-deck-specific skill. Multi-output workflows and legacy R Markdown migration remain future expansion candidates until broader evidence justifies independent skills.
+The plugin supports Quarto presentation workflows without adding a router, revealjs-specific skill, or slide-deck-specific skill. Multi-output workflows and legacy R Markdown migration remain future expansion candidates until broader evidence justifies independent skills.
 
 ## Phase 5: Second Testing Cycle
 
@@ -501,7 +501,7 @@ Subsequent field testing and a real Quarto reproduction justified one bounded ex
 
 The plugin should now support typical presentation workflows through existing skills, while continuing to collect evidence for later multi-format and migration workflow splits.
 
-## Phase 7: Publishing, Deployment, and Accessibility Expansion, `v0.3.0`
+## Phase 7: Future Publishing, Deployment, and Accessibility Expansion
 
 ### Goal
 
@@ -571,7 +571,7 @@ For `quarto-accessibility-quality`, create references such as:
 
 ### Expected Outcome
 
-By the end of `v0.3.0`, the plugin should support not only document creation, but also publication readiness and delivery.
+This phase would add publication readiness and delivery workflows when demand justifies independent skills.
 
 ## Phase 8: Tooling and Reusable Assets, `v0.4.0`
 
@@ -832,20 +832,15 @@ Deferred future candidates:
 
 ### `v0.2.x`
 
-Stabilization of multi-format and migration workflows.
+Refinements to report design, teaching, presentation and rendering workflows.
 
 ### `v0.3.0`
 
-Second expansion.
-
-Likely new skills:
-
-* `quarto-publishing-deployment`
-* `quarto-accessibility-quality`
+Guided report setup and scoped editorial preferences through `quarto-report-init`.
 
 ### `v0.3.x`
 
-Stabilization of deployment and accessibility workflows.
+Refine report setup, preference handling and handoffs to report design. Deployment and accessibility remain candidates for future expansion.
 
 ### `v0.4.0`
 
