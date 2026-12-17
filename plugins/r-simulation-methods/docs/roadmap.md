@@ -16,7 +16,7 @@ This is an incremental capability map, not a release announcement.
 
 The first study is an implementation and validation example. A substantive simulation requires a domain-specific DGP, estimator assumptions and a sufficient precision budget.
 
-## Implemented in Development
+## Synthetic data and planning
 
 - Reproducible teaching data and fixtures for mixed variables, exact and random moments, and ordinal latent indicators.
 - Precision and power planning, with a two-sample t benchmark, a known-SD interval and a pilot for one latent association.
