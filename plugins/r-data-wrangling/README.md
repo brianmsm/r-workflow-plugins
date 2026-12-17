@@ -2,7 +2,7 @@
 
 Prepare research tables while keeping identifiers, variable meanings, missingness and units of observation explicit. This plugin provides editable R procedures, not an R package or pipeline framework.
 
-**Latest release: 0.2.0.** The [changelog](CHANGELOG.md) distinguishes working-tree additions from that release. Independently versioned as `r-data-wrangling-v0.2.0`, with Codex, Claude Code and Antigravity CLI adapters. Native discovery and sampled behavior are documented in the [release evidence](https://github.com/brianmsm/r-workflow-plugins/blob/r-data-wrangling-v0.1.0/docs/research-methods-release-evidence.md); this is not a guarantee that arbitrary generated code is correct.
+**Latest release: 0.3.0.** The [changelog](CHANGELOG.md) distinguishes working-tree additions from that release. Independently versioned as `r-data-wrangling-v0.3.0`, with Codex, Claude Code and Antigravity CLI adapters. Native discovery and sampled behavior are documented in the [release evidence](https://github.com/brianmsm/r-workflow-plugins/blob/r-data-wrangling-v0.1.0/docs/research-methods-release-evidence.md); this is not a guarantee that arbitrary generated code is correct.
 
 ## Implemented Skills
 
@@ -58,5 +58,5 @@ claude plugin install --scope user r-data-wrangling@r-workflow-plugins
 Install with Antigravity CLI from the tagged directory. See [agent setup](https://github.com/brianmsm/r-workflow-plugins/blob/main/docs/agent-setup.md#antigravity-cli) for updates and verification.
 
 ```sh
-agy plugin install https://github.com/brianmsm/r-workflow-plugins/tree/r-data-wrangling-v0.2.0/plugins/r-data-wrangling
+agy plugin install https://github.com/brianmsm/r-workflow-plugins/tree/r-data-wrangling-v0.3.0/plugins/r-data-wrangling
 ```

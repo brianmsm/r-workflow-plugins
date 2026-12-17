@@ -2,9 +2,17 @@
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-17
+
+### Added
+
+- Query Parquet datasets with Arrow and DuckDB. Check translation support and keep the result small enough to collect.
+
+### Changed
+
 - Point audit scripts to the shared guidance on separating verification from findings the reader needs.
 - Route local transformations to supporting examples when a decision about eligibility, grouping, joins or repeated measures remains open.
-- Adapt imports and transformations to project table style. Add bounded Parquet and SQL workflows, with checks for unsupported translations, missing keys and unintended changes to source objects.
+- Adapt imports and transformations to the project table style. Check missing keys and unintended changes to source objects.
 
 ## [0.2.0] - 2026-12-14
 
