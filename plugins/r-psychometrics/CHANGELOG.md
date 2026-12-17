@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-17
+
 ### Changed
 
 - Route research scripts for reliability and CFA/SEM to the shared guidance on which checks to show.

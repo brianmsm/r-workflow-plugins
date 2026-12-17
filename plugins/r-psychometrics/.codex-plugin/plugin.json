@@ -1,6 +1,6 @@
 {
   "name": "r-psychometrics",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Analyze items, reliability, EFA, CFA, SEM, measurement invariance and unidimensional IRT with native R models.",
   "author": {
     "name": "Brian Norman Peña-Calero"

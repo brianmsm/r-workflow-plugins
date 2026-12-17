@@ -2,7 +2,7 @@
 
 Edit and verify R workflows for item diagnostics, reliability, factor analysis, SEM, measurement invariance and unidimensional IRT.
 
-**Release: 0.3.0.** Independently versioned as `r-psychometrics-v0.3.0`, with Codex, Claude Code and Antigravity CLI adapters. Native discovery and sampled behavior are documented in the [release evidence](https://github.com/brianmsm/r-workflow-plugins/blob/r-psychometrics-v0.1.0/docs/research-methods-release-evidence.md); this is not a guarantee that arbitrary generated code is correct.
+**Release: 0.3.1.** Independently versioned as `r-psychometrics-v0.3.1`, with Codex, Claude Code and Antigravity CLI adapters. Native discovery and sampled behavior are documented in the [release evidence](https://github.com/brianmsm/r-workflow-plugins/blob/r-psychometrics-v0.1.0/docs/research-methods-release-evidence.md); this is not a guarantee that arbitrary generated code is correct.
 
 ## Implemented skills
 
@@ -14,7 +14,7 @@ Edit and verify R workflows for item diagnostics, reliability, factor analysis, 
 | [r-measurement-invariance](skills/r-measurement-invariance/SKILL.md) | Compare measurement across independent groups | Continuous MLR and ordered WLSMV examples with partial constraints |
 | [r-irt](skills/r-irt/SKILL.md) | Calibrate and score a single trait | Rasch, 2PL, graded and partial-credit models |
 
-Invoke a skill explicitly, for example `$r-cfa-sem`, or request its task in ordinary language. Host-specific namespacing and discovery depend on the agent. These instructions can operate independently; `r-analytic-coding-principles` is an optional companion, not an installation dependency.
+In Codex, invoke `$r-psychometrics:r-cfa-sem` with the plugin or `$r-cfa-sem` with a standalone skill. You can also request the task in ordinary language. Host-specific namespacing and discovery depend on the agent. These instructions can operate independently; `r-analytic-coding-principles` is an optional companion, not an installation dependency.
 
 ## Working principles
 
@@ -59,5 +59,5 @@ claude plugin install --scope user r-psychometrics@r-workflow-plugins
 Install with Antigravity CLI from the tagged directory. See [agent setup](https://github.com/brianmsm/r-workflow-plugins/blob/main/docs/agent-setup.md#antigravity-cli) for updates and verification.
 
 ```sh
-agy plugin install https://github.com/brianmsm/r-workflow-plugins/tree/r-psychometrics-v0.3.0/plugins/r-psychometrics
+agy plugin install https://github.com/brianmsm/r-workflow-plugins/tree/r-psychometrics-v0.3.1/plugins/r-psychometrics
 ```
