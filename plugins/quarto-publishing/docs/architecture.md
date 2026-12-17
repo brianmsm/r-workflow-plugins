@@ -346,7 +346,7 @@ Structure Quarto reports for their audience and purpose. Scientific presentation
 * Whether the output is meant for decision-making, technical review, academic evaluation, teaching, or reproducibility.
 * Whether the current structure matches the audience.
 * Whether public-facing language is separated from necessary technical terminology and internal operational identifiers.
-* Whether an executive-academic report keeps an executive body while preserving academic definitions, citations, cautions, and evidence routes.
+* Whether a mixed report preserves the academic or technical argument, methods, evidence and interpretation while helping decision makers find the implications.
 * Whether technical details should be in the main text, appendix, collapsible sections, or supplementary files.
 * Whether the report needs an executive summary.
 * Whether results are overexplained or underexplained.

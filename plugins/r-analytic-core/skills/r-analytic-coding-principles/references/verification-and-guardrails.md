@@ -51,7 +51,7 @@ Exit 1 calls for review of same or manual results. Exit 0 means no such candidat
 
 ## Replay the unchanged script
 
-Agent session only. For a trusted analytical script, use the intended working directory and a fresh R process. Set `path` to the script. Keep the same session for dependent scripts. This [source option](https://stat.ethz.ch/R-manual/R-devel/library/base/html/source.html) displays visible top-level results, including ggplots.
+Agent session only. For a trusted analytical script, use the intended working directory and a fresh R process. Set `path` to the script. Keep one session for continuous work. Replay a separately resumable stage on its own with its declared inputs and intended startup settings. This [source option](https://stat.ethz.ch/R-manual/R-devel/library/base/html/source.html) displays visible top-level results, including ggplots.
 
 ```r
 preview <- tempfile(fileext = ".pdf")

@@ -6,6 +6,8 @@ All notable changes to `quarto-publishing` will be documented here.
 
 ### Changed
 
+- Keep the academic or technical structure of mixed reports and use executive guidance to clarify decisions, evidence and limitations.
+- Check visible DOCX content across page breaks and distinguish clipping and unintended gaps from intentional pagination.
 - Trace rendered model comparisons back to the same evidence used for narrative and displays.
 
 ## [0.2.8] - 2026-12-14

@@ -25,7 +25,7 @@ Apply this distinction across prose, headings, captions, tables, legends, alt te
 
 ## Executive-Academic Pattern
 
-Treat executive-academic as a layered profile, not an accumulation of executive and technical content:
+For an executive-academic or academic-executive report, retain the [academic structure](academic-report-structure.md), descriptive section headings and central evidence. Use the following reading aids within that structure.
 
 - Keep the body focused on the question, evidence, interpretation, limitation, and implication.
 - Preserve academic precision through definitions, citations, inferential cautions, and explicit statements of what evidence does and does not support.

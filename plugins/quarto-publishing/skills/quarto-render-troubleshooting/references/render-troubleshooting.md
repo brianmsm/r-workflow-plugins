@@ -228,6 +228,8 @@ For DOCX output, distinguish "Quarto produced a `.docx` file" from "the Word art
 - package/XML checks when visual tools are insufficient
 - Word, LibreOffice, or OnlyOffice behavior when the user reports application-specific prompts or layout differences
 
+XML and extracted PDF text can include clipped content. Inspect the pages around a break for missing rows, wrapped lines, captions and any notes. Check fixed row heights for clipping. For unexpected gaps, trace forced breaks and chains of paragraphs or rows kept together through styles and post-processing. Preserve deliberate section openings and legitimate table continuations.
+
 Do not over-attribute DOCX repair prompts or application differences without evidence. If the cause is unclear, state the uncertainty and preserve source-of-truth files.
 
 ## PDF Verification
