@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-17
+
 ### Changed
 
 - Preserve verified profile, contrast and interval identities in figures and tables.

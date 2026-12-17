@@ -1,6 +1,6 @@
 {
   "name": "r-research-outputs",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Create and review editable research figures and statistical tables in R from observations or existing estimates.",
   "author": {
     "name": "Brian Norman Peña-Calero"
