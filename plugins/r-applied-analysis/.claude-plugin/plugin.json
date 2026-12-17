@@ -1,6 +1,6 @@
 {
   "name": "r-applied-analysis",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Describe and compare data, fit ordinary and mixed regressions, handle missingness and analyze probability samples in R.",
   "author": {
     "name": "Brian Norman Peña-Calero"

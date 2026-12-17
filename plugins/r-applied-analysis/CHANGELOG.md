@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-17
+
 ### Changed
 
 - Bring the shared guidance on checks in research scripts into regression and mixed-model workflows.

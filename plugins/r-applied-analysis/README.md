@@ -2,7 +2,7 @@
 
 Portable, research-editable R instructions for descriptive/comparative analysis, ordinary and mixed regression, missing data and complex-survey inference.
 
-**Release: 0.2.0.** Independently versioned as `r-applied-analysis-v0.2.0`, with Codex, Claude Code and Antigravity CLI adapters. Native discovery and sampled behavior are documented in the [release evidence](https://github.com/brianmsm/r-workflow-plugins/blob/r-applied-analysis-v0.1.0/docs/research-methods-release-evidence.md); this is not a guarantee that arbitrary generated code is correct.
+**Release: 0.2.1.** Independently versioned as `r-applied-analysis-v0.2.1`, with Codex, Claude Code and Antigravity CLI adapters. Native discovery and sampled behavior are documented in the [release evidence](https://github.com/brianmsm/r-workflow-plugins/blob/r-applied-analysis-v0.1.0/docs/research-methods-release-evidence.md); this is not a guarantee that arbitrary generated code is correct.
 
 ## Implemented skills
 
@@ -56,5 +56,5 @@ claude plugin install --scope user r-applied-analysis@r-workflow-plugins
 Install with Antigravity CLI from the tagged directory. See [agent setup](https://github.com/brianmsm/r-workflow-plugins/blob/main/docs/agent-setup.md#antigravity-cli) for updates and verification.
 
 ```sh
-agy plugin install https://github.com/brianmsm/r-workflow-plugins/tree/r-applied-analysis-v0.2.0/plugins/r-applied-analysis
+agy plugin install https://github.com/brianmsm/r-workflow-plugins/tree/r-applied-analysis-v0.2.1/plugins/r-applied-analysis
 ```
