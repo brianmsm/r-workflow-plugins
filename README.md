@@ -49,29 +49,32 @@ new plugins separately.
 
 </details>
 
-## Starting a study
+## Starting a study or report
 
-Open a fresh session and try “Help me plan an R study of workshop attendance and final grades.” For an existing script, try “Use R Analytic Core to simplify this script and verify the results.”
+Open a fresh session and try one of these requests.
 
-**In development** · [`r-research-init`](plugins/r-research-projects/README.md#start-or-adjust-a-project) can save a study brief, [configure Core](docs/agent-setup.md#choose-where-to-use-core) and check which skills and R packages your plan needs. It asks before installing anything missing. The published research plugin includes planning and handoff.
+- [Start a study](plugins/r-research-projects/README.md#start-or-adjust-a-project) with “Help me set up an R study of workshop attendance and final grades.” The agent can save a brief, [configure Core](docs/agent-setup.md#choose-where-to-use-core) and check which skills and R packages the plan needs. It asks before installing anything missing.
+- [Start a Quarto report](plugins/quarto-publishing/README.md#start-a-report) with “Help me choose the audience and format for my report on workshop results.” Choices apply to this report unless you ask to reuse them.
+
+For an existing script, try “Use R Analytic Core to simplify this script and verify the results.”
 
 ## Plugin map
 
 | I want to… | Plugin | Release |
 | --- | --- | --- |
-| Write or review analytical and teaching code | [`r-analytic-core`](plugins/r-analytic-core/) | v0.2.0 |
-| Plan a study or hand it over for reproduction | [`r-research-projects`](plugins/r-research-projects/) | v0.1.0 |
-| Import, audit, transform or combine data | [`r-data-wrangling`](plugins/r-data-wrangling/) | v0.2.0 |
-| Analyze surveys, missing data, regression or mixed models | [`r-applied-analysis`](plugins/r-applied-analysis/) | v0.2.0 |
-| Assess reliability, EFA, CFA/SEM, invariance or IRT | [`r-psychometrics`](plugins/r-psychometrics/) | v0.3.0 |
-| Simulate data, plan power or run Monte Carlo studies | [`r-simulation-methods`](plugins/r-simulation-methods/) | v0.2.0 |
-| Synthesize independent or nested effects | [`r-meta-analysis`](plugins/r-meta-analysis/) | v0.1.0 |
-| Create statistical figures and tables | [`r-research-outputs`](plugins/r-research-outputs/) | v0.1.0 |
-| Write reports and slides with Quarto | [`quarto-publishing`](plugins/quarto-publishing/) | v0.2.8 |
+| Write or review analytical and teaching code | [`r-analytic-core`](plugins/r-analytic-core/) | v0.3.0 |
+| Set up, plan or hand off a study | [`r-research-projects`](plugins/r-research-projects/) | v0.2.0 |
+| Import, audit, transform or combine data | [`r-data-wrangling`](plugins/r-data-wrangling/) | v0.3.0 |
+| Analyze surveys, missing data, regression or mixed models | [`r-applied-analysis`](plugins/r-applied-analysis/) | v0.2.1 |
+| Assess reliability, EFA, CFA/SEM, invariance or IRT | [`r-psychometrics`](plugins/r-psychometrics/) | v0.3.1 |
+| Simulate data, plan power or run Monte Carlo studies | [`r-simulation-methods`](plugins/r-simulation-methods/) | v0.2.1 |
+| Synthesize independent or nested effects | [`r-meta-analysis`](plugins/r-meta-analysis/) | v0.1.1 |
+| Create statistical figures and tables | [`r-research-outputs`](plugins/r-research-outputs/) | v0.1.1 |
+| Set up reports and write documents and slides with Quarto | [`quarto-publishing`](plugins/quarto-publishing/) | v0.3.0 |
 | Build a [Bento-Quarto presentation](https://github.com/brianmsm/quarto-bento) | [`quarto-bento`](plugins/quarto-bento/) | v0.2.3 |
 | Maintain or render R Markdown documents | [`rmarkdown-workflows`](plugins/rmarkdown-workflows/) | v0.1.0 |
 | Develop, check or release an R package | [`r-package-development`](plugins/r-package-development/) | v0.1.0 |
 
-Each plugin has its own release tag. The catalogs publish 32 skills across 12 plugins. The [source map](docs/roadmap.md) includes one additional skill in development.
+Each plugin has its own release tag. The [catalogs](docs/roadmap.md#source-map) publish 34 skills across 12 plugins.
 
 [Architecture](docs/architecture.md) · [Contributing](AGENTS.md) · [Release process](docs/release-process.md) · [Integration tests](docs/research-methods-integration-evidence.md) · [Release evidence](docs/research-methods-release-evidence.md)

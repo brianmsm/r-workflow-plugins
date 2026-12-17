@@ -11,9 +11,9 @@
         "source": "git-subdir",
         "url": "https://github.com/brianmsm/r-workflow-plugins.git",
         "path": "plugins/quarto-publishing",
-        "ref": "quarto-publishing-v0.2.8"
+        "ref": "quarto-publishing-v0.3.0"
       },
-      "description": "Quarto-first publishing workflows for analytical, academic, technical, and reproducible outputs, plus scientific presentation and teaching design across formats.",
+      "description": "Set up, write and review Quarto reports, configure projects and formats, troubleshoot rendering and design scientific or teaching presentations.",
       "author": {
         "name": "Brian Norman Peña-Calero"
       },
@@ -36,7 +36,7 @@
         "source": "git-subdir",
         "url": "https://github.com/brianmsm/r-workflow-plugins.git",
         "path": "plugins/r-analytic-core",
-        "ref": "r-analytic-core-v0.2.0"
+        "ref": "r-analytic-core-v0.3.0"
       },
       "description": "Research-first R coding conventions for transparent, locally editable analysis and proportionate verification.",
       "author": {
@@ -83,9 +83,9 @@
         "source": "git-subdir",
         "url": "https://github.com/brianmsm/r-workflow-plugins.git",
         "path": "plugins/r-data-wrangling",
-        "ref": "r-data-wrangling-v0.2.0"
+        "ref": "r-data-wrangling-v0.3.0"
       },
-      "description": "Import, audit, transform and integrate research data with editable tidyverse-first R code.",
+      "description": "Import, audit, transform and integrate research data with editable R code, including bounded queries on large tables.",
       "author": {
         "name": "Brian Norman Peña-Calero"
       },
@@ -107,7 +107,7 @@
         "source": "git-subdir",
         "url": "https://github.com/brianmsm/r-workflow-plugins.git",
         "path": "plugins/r-applied-analysis",
-        "ref": "r-applied-analysis-v0.2.0"
+        "ref": "r-applied-analysis-v0.2.1"
       },
       "description": "Describe and compare data, fit ordinary and mixed regressions, handle missingness and analyze probability samples in R.",
       "author": {
@@ -131,7 +131,7 @@
         "source": "git-subdir",
         "url": "https://github.com/brianmsm/r-workflow-plugins.git",
         "path": "plugins/r-psychometrics",
-        "ref": "r-psychometrics-v0.3.0"
+        "ref": "r-psychometrics-v0.3.1"
       },
       "description": "Analyze items, reliability, EFA, CFA, SEM, measurement invariance and unidimensional IRT with native R models.",
       "author": {
@@ -155,7 +155,7 @@
         "source": "git-subdir",
         "url": "https://github.com/brianmsm/r-workflow-plugins.git",
         "path": "plugins/r-simulation-methods",
-        "ref": "r-simulation-methods-v0.2.0"
+        "ref": "r-simulation-methods-v0.2.1"
       },
       "description": "Generate synthetic data, plan sample size and power, and design and evaluate Monte Carlo studies in R.",
       "author": {
@@ -180,7 +180,7 @@
         "source": "git-subdir",
         "url": "https://github.com/brianmsm/r-workflow-plugins.git",
         "path": "plugins/r-meta-analysis",
-        "ref": "r-meta-analysis-v0.1.0"
+        "ref": "r-meta-analysis-v0.1.1"
       },
       "description": "Quantitative synthesis of independent and clustered study effects with metafor in R.",
       "author": {
@@ -225,7 +225,7 @@
         "source": "git-subdir",
         "url": "https://github.com/brianmsm/r-workflow-plugins.git",
         "path": "plugins/r-research-outputs",
-        "ref": "r-research-outputs-v0.1.0"
+        "ref": "r-research-outputs-v0.1.1"
       },
       "description": "Create and review editable research figures and statistical tables in R from observations or existing estimates.",
       "author": {
@@ -250,9 +250,9 @@
         "source": "git-subdir",
         "url": "https://github.com/brianmsm/r-workflow-plugins.git",
         "path": "plugins/r-research-projects",
-        "ref": "r-research-projects-v0.1.0"
+        "ref": "r-research-projects-v0.2.0"
       },
-      "description": "Plan research analyses from study questions and hand off reproducible R projects.",
+      "description": "Set up an R study, choose project preferences, plan analyses and prepare a reproducible handoff.",
       "author": {
         "name": "Brian Norman Peña-Calero"
       },

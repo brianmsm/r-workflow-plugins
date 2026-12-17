@@ -10,7 +10,7 @@
         "source": "git-subdir",
         "url": "https://github.com/brianmsm/r-workflow-plugins.git",
         "path": "./plugins/quarto-publishing",
-        "ref": "quarto-publishing-v0.2.8"
+        "ref": "quarto-publishing-v0.3.0"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -24,7 +24,7 @@
         "source": "git-subdir",
         "url": "https://github.com/brianmsm/r-workflow-plugins.git",
         "path": "./plugins/r-analytic-core",
-        "ref": "r-analytic-core-v0.2.0"
+        "ref": "r-analytic-core-v0.3.0"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -52,7 +52,7 @@
         "source": "git-subdir",
         "url": "https://github.com/brianmsm/r-workflow-plugins.git",
         "path": "./plugins/r-data-wrangling",
-        "ref": "r-data-wrangling-v0.2.0"
+        "ref": "r-data-wrangling-v0.3.0"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -66,7 +66,7 @@
         "source": "git-subdir",
         "url": "https://github.com/brianmsm/r-workflow-plugins.git",
         "path": "./plugins/r-applied-analysis",
-        "ref": "r-applied-analysis-v0.2.0"
+        "ref": "r-applied-analysis-v0.2.1"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -80,7 +80,7 @@
         "source": "git-subdir",
         "url": "https://github.com/brianmsm/r-workflow-plugins.git",
         "path": "./plugins/r-psychometrics",
-        "ref": "r-psychometrics-v0.3.0"
+        "ref": "r-psychometrics-v0.3.1"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -94,7 +94,7 @@
         "source": "git-subdir",
         "url": "https://github.com/brianmsm/r-workflow-plugins.git",
         "path": "./plugins/r-simulation-methods",
-        "ref": "r-simulation-methods-v0.2.0"
+        "ref": "r-simulation-methods-v0.2.1"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -108,7 +108,7 @@
         "source": "git-subdir",
         "url": "https://github.com/brianmsm/r-workflow-plugins.git",
         "path": "./plugins/r-meta-analysis",
-        "ref": "r-meta-analysis-v0.1.0"
+        "ref": "r-meta-analysis-v0.1.1"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -136,7 +136,7 @@
         "source": "git-subdir",
         "url": "https://github.com/brianmsm/r-workflow-plugins.git",
         "path": "./plugins/r-research-outputs",
-        "ref": "r-research-outputs-v0.1.0"
+        "ref": "r-research-outputs-v0.1.1"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -150,7 +150,7 @@
         "source": "git-subdir",
         "url": "https://github.com/brianmsm/r-workflow-plugins.git",
         "path": "./plugins/r-research-projects",
-        "ref": "r-research-projects-v0.1.0"
+        "ref": "r-research-projects-v0.2.0"
       },
       "policy": {
         "installation": "AVAILABLE",

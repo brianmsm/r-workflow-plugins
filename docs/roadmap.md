@@ -4,21 +4,21 @@ This is the **global plugin map and development horizon**, not a release schedul
 
 ## Source map
 
-The twelve plugins contain 34 skills in source. The catalog versions below contain 32. Study setup and Quarto report setup are pending release. See each linked README for scope and the changelog for changes by release.
+The twelve published plugins contain 34 skills. See each linked README for scope and the changelog for changes by release.
 
 | Plugin | Scope | Skills | Catalog version |
 | --- | --- | ---: | --- |
-| [`r-analytic-core`](../plugins/r-analytic-core/) | Interactive research and teaching code, review and verification | 1 | 0.2.0 |
-| [`r-data-wrangling`](../plugins/r-data-wrangling/) | Import, types, audit, transformations and integration | 3 | 0.2.0 |
-| [`r-applied-analysis`](../plugins/r-applied-analysis/) | Descriptives, categorical and continuous regression, survey, missing data and mixed models | 5 | 0.2.0 |
-| [`r-psychometrics`](../plugins/r-psychometrics/) | Items, reliability, EFA, CFA/SEM, group invariance and unidimensional IRT | 5 | 0.3.0 |
-| [`r-simulation-methods`](../plugins/r-simulation-methods/) | Synthetic data, power, precision, study design and Monte Carlo execution | 4 | 0.2.0 |
-| [`r-research-projects`](../plugins/r-research-projects/) | Optional setup, analysis planning and reproducible project handoff | 3 | 0.1.0 |
-| [`r-research-outputs`](../plugins/r-research-outputs/) | Statistical figures and tables for requested deliverables | 2 | 0.1.0 |
-| [`r-meta-analysis`](../plugins/r-meta-analysis/) | Independent and nested study effects | 1 | 0.1.0 |
+| [`r-analytic-core`](../plugins/r-analytic-core/) | Interactive research and teaching code, review and verification | 1 | 0.3.0 |
+| [`r-data-wrangling`](../plugins/r-data-wrangling/) | Import, types, audit, transformations and integration | 3 | 0.3.0 |
+| [`r-applied-analysis`](../plugins/r-applied-analysis/) | Descriptives, categorical and continuous regression, survey, missing data and mixed models | 5 | 0.2.1 |
+| [`r-psychometrics`](../plugins/r-psychometrics/) | Items, reliability, EFA, CFA/SEM, group invariance and unidimensional IRT | 5 | 0.3.1 |
+| [`r-simulation-methods`](../plugins/r-simulation-methods/) | Synthetic data, power, precision, study design and Monte Carlo execution | 4 | 0.2.1 |
+| [`r-research-projects`](../plugins/r-research-projects/) | Optional setup, analysis planning and reproducible project handoff | 3 | 0.2.0 |
+| [`r-research-outputs`](../plugins/r-research-outputs/) | Statistical figures and tables for requested deliverables | 2 | 0.1.1 |
+| [`r-meta-analysis`](../plugins/r-meta-analysis/) | Independent and nested study effects | 1 | 0.1.1 |
 | [`r-package-development`](../plugins/r-package-development/) | Package engineering, checks and release preparation | 1 | 0.1.0 |
 | [`rmarkdown-workflows`](../plugins/rmarkdown-workflows/) | Classic R Markdown maintenance and rendering | 1 | 0.1.0 |
-| [`quarto-publishing`](../plugins/quarto-publishing/) | Report setup, authoring, design, configuration, computation and render checks | 7 | 0.2.8 |
+| [`quarto-publishing`](../plugins/quarto-publishing/) | Report setup, authoring, design, configuration, computation and render checks | 7 | 0.3.0 |
 | [`quarto-bento`](../plugins/quarto-bento/) | Bento application workflow, composition and recovery | 1 | 0.2.3 |
 
 ### Cross-Plugin Boundaries

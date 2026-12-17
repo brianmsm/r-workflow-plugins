@@ -21,7 +21,7 @@ If installed versions match the published tags, skip the update. A marketplace r
 
 ## Choose where to use Core
 
-Installing `r-analytic-core` makes its skill available. To try it once, ask “Use R Analytic Core to review this script.” For ongoing use, ask the agent to preview the [Core instruction](../plugins/r-research-projects/skills/r-research-init/references/project-files.md#activate-core) in the file your app reads. Check the change in a fresh session. The guided setup skill `r-research-init` is available in the development checkout.
+Installing `r-analytic-core` makes its skill available. To try it once, ask “Use R Analytic Core to review this script.” For ongoing use, ask the agent to preview the [Core instruction](../plugins/r-research-projects/skills/r-research-init/references/project-files.md#activate-core) in the file your app reads. Check the change in a fresh session. The [guided setup skill](../plugins/r-research-projects/README.md#start-or-adjust-a-project) ships with `r-research-projects`.
 
 **For one project**, start with the app you are using. Name other apps if they should also pick up the rule. For example, “Use Core in this project with Codex and Claude Code. Keep all other instructions as they are.”
 
@@ -48,7 +48,7 @@ codex plugin add r-research-projects@r-workflow-plugins
 codex plugin list
 ```
 
-Skip registration if that marketplace already exists. Plugin skills are exposed through native discovery; an explicit request can name the qualified skill, such as `$r-analytic-core:r-analytic-coding-principles`. Natural-language selection is host/model-dependent. The Codex adapter is `.codex-plugin/plugin.json`; the catalog is `.agents/plugins/marketplace.json`.
+Skip registration if that marketplace already exists. Plugin skills are exposed through native discovery; an explicit request can name the qualified skill, such as `$r-analytic-core:r-analytic-coding-principles`. For guided setup, use `$r-research-projects:r-research-init` or `$quarto-publishing:quarto-report-init`. For a standalone skill, use its short name, such as `$quarto-report-init`. Natural-language selection depends on the client and model. The Codex adapter is `.codex-plugin/plugin.json`; the catalog is `.agents/plugins/marketplace.json`.
 
 The catalog uses Git subdirectories pinned to independent plugin tags. Adding a working clone as a marketplace does not override those source pins. Use a separate temporary local-path catalog for development, never change public pins to test a working tree.
 
@@ -79,23 +79,23 @@ Reference: [Claude Code marketplaces](https://code.claude.com/docs/en/plugin-mar
 Use Antigravity CLI for new Google setups. Copy the link address for a tagged directory into `agy plugin install`. This example installs psychometrics and lists its version and enabled skills.
 
 ```sh
-agy plugin install https://github.com/brianmsm/r-workflow-plugins/tree/r-psychometrics-v0.3.0/plugins/r-psychometrics
+agy plugin install https://github.com/brianmsm/r-workflow-plugins/tree/r-psychometrics-v0.3.1/plugins/r-psychometrics
 agy plugin list --json
 ```
 
 | Plugin | Tagged GitHub directory |
 | --- | --- |
 | `quarto-bento` | [quarto-bento-v0.2.3](https://github.com/brianmsm/r-workflow-plugins/tree/quarto-bento-v0.2.3/plugins/quarto-bento) |
-| `quarto-publishing` | [quarto-publishing-v0.2.8](https://github.com/brianmsm/r-workflow-plugins/tree/quarto-publishing-v0.2.8/plugins/quarto-publishing) |
-| `r-analytic-core` | [r-analytic-core-v0.2.0](https://github.com/brianmsm/r-workflow-plugins/tree/r-analytic-core-v0.2.0/plugins/r-analytic-core) |
-| `r-applied-analysis` | [r-applied-analysis-v0.2.0](https://github.com/brianmsm/r-workflow-plugins/tree/r-applied-analysis-v0.2.0/plugins/r-applied-analysis) |
-| `r-data-wrangling` | [r-data-wrangling-v0.2.0](https://github.com/brianmsm/r-workflow-plugins/tree/r-data-wrangling-v0.2.0/plugins/r-data-wrangling) |
-| `r-meta-analysis` | [r-meta-analysis-v0.1.0](https://github.com/brianmsm/r-workflow-plugins/tree/r-meta-analysis-v0.1.0/plugins/r-meta-analysis) |
+| `quarto-publishing` | [quarto-publishing-v0.3.0](https://github.com/brianmsm/r-workflow-plugins/tree/quarto-publishing-v0.3.0/plugins/quarto-publishing) |
+| `r-analytic-core` | [r-analytic-core-v0.3.0](https://github.com/brianmsm/r-workflow-plugins/tree/r-analytic-core-v0.3.0/plugins/r-analytic-core) |
+| `r-applied-analysis` | [r-applied-analysis-v0.2.1](https://github.com/brianmsm/r-workflow-plugins/tree/r-applied-analysis-v0.2.1/plugins/r-applied-analysis) |
+| `r-data-wrangling` | [r-data-wrangling-v0.3.0](https://github.com/brianmsm/r-workflow-plugins/tree/r-data-wrangling-v0.3.0/plugins/r-data-wrangling) |
+| `r-meta-analysis` | [r-meta-analysis-v0.1.1](https://github.com/brianmsm/r-workflow-plugins/tree/r-meta-analysis-v0.1.1/plugins/r-meta-analysis) |
 | `r-package-development` | [r-package-development-v0.1.0](https://github.com/brianmsm/r-workflow-plugins/tree/r-package-development-v0.1.0/plugins/r-package-development) |
-| `r-psychometrics` | [r-psychometrics-v0.3.0](https://github.com/brianmsm/r-workflow-plugins/tree/r-psychometrics-v0.3.0/plugins/r-psychometrics) |
-| `r-research-outputs` | [r-research-outputs-v0.1.0](https://github.com/brianmsm/r-workflow-plugins/tree/r-research-outputs-v0.1.0/plugins/r-research-outputs) |
-| `r-research-projects` | [r-research-projects-v0.1.0](https://github.com/brianmsm/r-workflow-plugins/tree/r-research-projects-v0.1.0/plugins/r-research-projects) |
-| `r-simulation-methods` | [r-simulation-methods-v0.2.0](https://github.com/brianmsm/r-workflow-plugins/tree/r-simulation-methods-v0.2.0/plugins/r-simulation-methods) |
+| `r-psychometrics` | [r-psychometrics-v0.3.1](https://github.com/brianmsm/r-workflow-plugins/tree/r-psychometrics-v0.3.1/plugins/r-psychometrics) |
+| `r-research-outputs` | [r-research-outputs-v0.1.1](https://github.com/brianmsm/r-workflow-plugins/tree/r-research-outputs-v0.1.1/plugins/r-research-outputs) |
+| `r-research-projects` | [r-research-projects-v0.2.0](https://github.com/brianmsm/r-workflow-plugins/tree/r-research-projects-v0.2.0/plugins/r-research-projects) |
+| `r-simulation-methods` | [r-simulation-methods-v0.2.1](https://github.com/brianmsm/r-workflow-plugins/tree/r-simulation-methods-v0.2.1/plugins/r-simulation-methods) |
 | `rmarkdown-workflows` | [rmarkdown-workflows-v0.1.0](https://github.com/brianmsm/r-workflow-plugins/tree/rmarkdown-workflows-v0.1.0/plugins/rmarkdown-workflows) |
 
 The CLI reads native `.antigravity-plugin/plugin.json` manifests for data wrangling, applied analysis, psychometrics, simulation, meta-analysis and research outputs. It converts the other six from their Claude Code manifests during installation. A strict check of an unconverted Claude directory can fail before conversion. Use the installed inventory to verify the result. The repository name is not a registered Antigravity marketplace alias.
@@ -104,7 +104,7 @@ To update one plugin, install its new tagged URL and check the version. Invoke a
 
 ```sh
 stage=$(mktemp -d)
-git archive r-psychometrics-v0.3.0 plugins/r-psychometrics | tar -x -C "$stage"
+git archive r-psychometrics-v0.3.1 plugins/r-psychometrics | tar -x -C "$stage"
 agy plugin install "$stage/plugins/r-psychometrics"
 agy plugin list --json
 ```
