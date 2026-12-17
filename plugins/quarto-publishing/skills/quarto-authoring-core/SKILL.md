@@ -22,7 +22,7 @@ description: Use only for direct Quarto .qmd source authoring and review, includ
 
 Use this skill with, or defer primary control to, the following when the main risk is no longer ordinary `.qmd` source authoring:
 
-- `quarto-report-design` when edits affect report or manuscript restructuring, Results/Discussion boundaries, objectives, hypotheses, analytical narrative, model hierarchy, length reduction, result placement, or interpretation of figures and tables.
+- `quarto-report-design` before drafting when the user wants help choosing the report's purpose, audience or delivery. Also use it for report or manuscript restructuring, Results/Discussion boundaries, objectives, hypotheses, analytical narrative, model hierarchy, length reduction, result placement, or interpretation of figures and tables.
 - `quarto-project-configuration` when the task involves `_quarto.yml`, `_metadata.yml`, project profiles, parameters, project-level render targets, shared metadata, resources, output directories, websites, books, manuscripts as project structures, or project-level configuration rather than document-body authoring.
 - `quarto-format-configuration` when the task involves output-specific YAML or behavior, especially DOCX/PDF/HTML, `reference-doc`, table width, captions, CSL/citeproc, Word-oriented formatting, landscape sections, headers, footers, page numbers, or format-specific rendering.
 - `quarto-render-troubleshooting` when the task involves render failure, output verification, visual inspection, screenshots, links, anchors, final artifact checks, DOCX/PDF/HTML artifact checks, or post-render verification.

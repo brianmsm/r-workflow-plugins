@@ -4,6 +4,10 @@ All notable changes to `quarto-publishing` will be documented here.
 
 ## [Unreleased]
 
+### Added
+
+- Offer optional guided setup for a new report using the existing brief, reader needs and delivery constraints.
+
 ### Changed
 
 - Keep the academic or technical structure of mixed reports and use executive guidance to clarify decisions, evidence and limitations.

@@ -10,6 +10,18 @@ This plugin is not focused on classic R Markdown. R Markdown should appear only 
 
 **Agent plugin version:** `0.2.8` in the Codex and Claude manifests. Public distribution uses the independent `quarto-publishing-v0.2.8` tag and marketplace pins, not the version field alone. Six skills remain implemented, including conditional pedagogical and presentation-design references; the architecture's additional proposals are not automatically available. Reveal.js motion belongs to format configuration, not Bento.
 
+## Start a report
+
+For guided setup, ask your agent in your own language.
+
+> Help me set up a Quarto report about course completion. Recommend a reader profile and delivery format. Let me customize the choices before drafting.
+
+If you already know the audience and deliverable, ask directly.
+
+> Use the study results to draft an HTML report for the research committee and the director. Keep the methods and uncertainty visible. Send me a short reply.
+
+The [report design skill](skills/quarto-report-design/SKILL.md#start-a-report) uses existing decisions and asks only about consequential gaps. The choices apply to this report. You can also ask to reuse them for a series. A standalone report needs no study setup.
+
 ## Implemented Structure
 
 - `.codex-plugin/plugin.json`: Codex plugin manifest.

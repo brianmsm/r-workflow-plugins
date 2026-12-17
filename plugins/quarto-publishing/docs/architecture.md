@@ -315,7 +315,9 @@ Rationale:
 
 ### Purpose
 
-Structure Quarto reports for their audience and purpose. Scientific presentation and pedagogical design also apply independently of the authoring engine, including native decks, handouts and web lessons. Preserve the requested medium and use its own tools for production and verification.
+Structure Quarto reports for their audience and purpose. Offer [guided report setup](../skills/quarto-report-design/SKILL.md#start-a-report) when requested or when an unresolved choice changes the deliverable. Keep editorial choices independent of project configuration and chat preferences.
+
+Scientific presentation and pedagogical design also apply independently of the authoring engine, including native decks, handouts and web lessons. Preserve the requested medium and use its own tools for production and verification.
 
 ### Covers
 
