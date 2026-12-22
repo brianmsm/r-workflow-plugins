@@ -4,9 +4,15 @@ All notable changes to `quarto-publishing` will be documented here.
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-22
+
 ### Added
 
 - Apply an explicitly requested style skill alongside the report's reader profile. Save its name and scope only when the user requests reuse.
+
+### Changed
+
+- Verify the promised scope and content of table filters, clipboard copies and downloads, including off-page rows, embedded records and hidden workbook sheets. Distinguish simulated clipboard checks from actual transfers.
 
 ## [0.3.0] - 2026-12-17
 

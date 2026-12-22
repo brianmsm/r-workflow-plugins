@@ -6,7 +6,7 @@ Use these compact patterns when diagnosing and fixing concrete Quarto render fai
 
 - [Failure triage](#failure-triage) · [Diagnostic commands](#diagnostic-commands)
 - [YAML](#yaml-and-metadata-errors) · [Execution/working directory](#execution-errors-and-working-directory) · [Assets/paths](#paths-assets-and-resources) · [Bibliography/references](#bibliography-citations-and-cross-references)
-- Output: [LaTeX](#latex-pdf-failures) · [Typst](#typst-failures) · [HTML](#html-verification) · [DOCX](#docx-verification) · [PDF](#pdf-verification) · [Slides](#presentation-output-verification)
+- Output: [LaTeX](#latex-pdf-failures) · [Typst](#typst-failures) · [HTML](#html-verification) · [Table controls and downloads](#table-controls-and-downloads) · [DOCX](#docx-verification) · [PDF](#pdf-verification) · [Slides](#presentation-output-verification)
 - [Citations/CSL](#citation-and-csl-verification) · [Post-render](#post-render-verification) · [No render](#no-render-requested-or-available) · [Local/CI](#local-vs-ci-differences) · [Verification claims](#verification-discipline)
 
 ## Failure Triage
@@ -181,6 +181,8 @@ Keep Typst guidance limited to diagnosis and verification. Do not turn this refe
 
 ## HTML Verification
 
+Before distribution, check what the audience may receive against the data embedded in the page and its downloads. Inspect serialized chart and table data, hidden rows and columns, and hidden workbook sheets. For offline delivery, open the files and test required interactions without a network connection in the intended environment.
+
 When HTML output is generated but may be defective, inspect only what matters for the task:
 
 - file exists at the expected path
@@ -216,6 +218,10 @@ For Reveal.js, follow slide links such as `#/results` and `#/2` in the rendered 
 For public-facing reports with local terminology rules, inspect rendered headings, captions, table cells, legends, alt or ARIA text, SVG labels, navigation, and metadata when the task includes language-policy verification. A clean source-prose search does not prove that generated or hidden surfaces comply.
 
 Do not perform broad visual design or accessibility review here. Deep accessibility belongs to future `quarto-accessibility-quality`.
+
+### Table Controls and Downloads
+
+A table can show one page, copy all matching rows and download the complete dataset. Change a filter and check each promised scope against the source, including matches on other pages. Compare keys, row counts, labels and representative values in the view, pasted text or opened download. A clipboard stub can verify the text submitted to the API. Actual transfer remains untested.
 
 ## DOCX Verification
 

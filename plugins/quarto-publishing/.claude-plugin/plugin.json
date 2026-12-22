@@ -1,7 +1,7 @@
 {
   "name": "quarto-publishing",
   "description": "Quarto-first publishing workflows for analytical, academic, technical, and reproducible outputs, plus scientific presentation and teaching design across formats.",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "author": {
     "name": "Brian Norman Peña-Calero"
   },

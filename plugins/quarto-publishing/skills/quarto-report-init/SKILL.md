@@ -1,6 +1,6 @@
 ---
 name: quarto-report-init
-description: Guide setup of a new Quarto report, apply a user-requested style skill or manage editorial preferences. Use for choosing audience, purpose, evidence and delivery. Skip direct drafting with a clear brief, routine edits, project YAML and study setup.
+description: Guide setup of a new Quarto report, including any style skill the user requests for it, or manage editorial preferences for reports. Use for choosing audience, purpose, evidence and delivery. Skip direct drafting with a clear brief, routine edits, project YAML and study setup.
 ---
 
 # Start a Quarto report
@@ -17,7 +17,7 @@ Skip intake for revisions and clear briefs. If the user delegates choices, state
 
 Only use an additional style skill when the user explicitly requests it for this report or has expressly selected it for a scope that includes this report. Otherwise skip this step silently. An institution, a template or an installed skill alone does not select a style.
 
-Read the requested skill before proposing choices. A clear description such as “use my foundation's style skill” is enough if it identifies one match. If missing or ambiguous, ask for the skill or clarification before substituting anything. Apply its relevant conventions within the requested scope. Keep the reader profile for open decisions and flag conflicts with required content or delivery.
+Read the requested skill before proposing choices. A clear description such as “use my foundation's style skill” is enough if it identifies one match. If missing or ambiguous, ask for the skill or clarification before substituting anything. Apply its conventions within the requested scope. Selecting a style alone does not authorize downloads, installations or script execution. Keep the reader profile for open decisions and flag conflicts with required content or delivery.
 
 ### Guided choices
 

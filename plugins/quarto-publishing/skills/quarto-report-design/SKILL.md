@@ -23,7 +23,7 @@ Proceed with routine edits, stating any bounded assumption. Cut repeated prose f
 
 Check the applicable brief (including `RESEARCH.md` when present). Respect requirements and flag conflicts. Use report-specific choices before series, project and personal defaults. Derive depth and code visibility from the report brief. The `guidance` and `code` fields in `research-settings-v1` apply only to chat.
 
-Read and apply an additional style skill only when the user explicitly chose it for this report or its series or project, including an applicable personal instruction. Respect any narrower request or exception. If the chosen guide is unavailable or unclear, flag the gap before assuming its conventions. Use the profiles below for remaining choices.
+Read and apply an additional style skill only when the user explicitly chose it for this report or its series or project, including an applicable personal instruction. Respect any narrower request or exception. Selecting a style alone does not authorize downloads, installations or script execution. If the chosen guide is unavailable or unclear, flag the gap before assuming its conventions. Use the profiles below for remaining choices.
 
 For guided setup or changes to saved report preferences, use `quarto-report-init` when available. Skip intake for revisions and clear briefs. When choices are delegated, state reasonable defaults and proceed.
 
