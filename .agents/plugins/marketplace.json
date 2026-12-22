@@ -10,7 +10,7 @@
         "source": "git-subdir",
         "url": "https://github.com/brianmsm/r-workflow-plugins.git",
         "path": "./plugins/quarto-publishing",
-        "ref": "quarto-publishing-v0.3.0"
+        "ref": "quarto-publishing-v0.3.1"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -136,7 +136,7 @@
         "source": "git-subdir",
         "url": "https://github.com/brianmsm/r-workflow-plugins.git",
         "path": "./plugins/r-research-outputs",
-        "ref": "r-research-outputs-v0.1.1"
+        "ref": "r-research-outputs-v0.1.2"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -150,7 +150,7 @@
         "source": "git-subdir",
         "url": "https://github.com/brianmsm/r-workflow-plugins.git",
         "path": "./plugins/r-research-projects",
-        "ref": "r-research-projects-v0.2.0"
+        "ref": "r-research-projects-v0.2.1"
       },
       "policy": {
         "installation": "AVAILABLE",

@@ -63,14 +63,14 @@ For an existing script, try “Use R Analytic Core to simplify this script and v
 | I want to… | Plugin | Release |
 | --- | --- | --- |
 | Write or review analytical and teaching code | [`r-analytic-core`](plugins/r-analytic-core/) | v0.3.0 |
-| Set up, plan or hand off a study | [`r-research-projects`](plugins/r-research-projects/) | v0.2.0 |
+| Set up, plan or hand off a study | [`r-research-projects`](plugins/r-research-projects/) | v0.2.1 |
 | Import, audit, transform or combine data | [`r-data-wrangling`](plugins/r-data-wrangling/) | v0.3.0 |
 | Analyze surveys, missing data, regression or mixed models | [`r-applied-analysis`](plugins/r-applied-analysis/) | v0.2.1 |
 | Assess reliability, factor models, invariance, IRT or score equating | [`r-psychometrics`](plugins/r-psychometrics/) | v0.4.0 |
 | Simulate data, plan power or run Monte Carlo studies | [`r-simulation-methods`](plugins/r-simulation-methods/) | v0.3.0 |
 | Synthesize independent or nested effects | [`r-meta-analysis`](plugins/r-meta-analysis/) | v0.1.1 |
-| Create statistical figures and tables | [`r-research-outputs`](plugins/r-research-outputs/) | v0.1.1 |
-| Set up reports and write documents and slides with Quarto | [`quarto-publishing`](plugins/quarto-publishing/) | v0.3.0 |
+| Create statistical figures and tables | [`r-research-outputs`](plugins/r-research-outputs/) | v0.1.2 |
+| Set up reports and write documents and slides with Quarto | [`quarto-publishing`](plugins/quarto-publishing/) | v0.3.1 |
 | Build a [Bento-Quarto presentation](https://github.com/brianmsm/quarto-bento) | [`quarto-bento`](plugins/quarto-bento/) | v0.2.3 |
 | Maintain or render R Markdown documents | [`rmarkdown-workflows`](plugins/rmarkdown-workflows/) | v0.1.0 |
 | Develop, check or release an R package | [`r-package-development`](plugins/r-package-development/) | v0.1.0 |

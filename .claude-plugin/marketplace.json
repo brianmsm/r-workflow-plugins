@@ -11,7 +11,7 @@
         "source": "git-subdir",
         "url": "https://github.com/brianmsm/r-workflow-plugins.git",
         "path": "plugins/quarto-publishing",
-        "ref": "quarto-publishing-v0.3.0"
+        "ref": "quarto-publishing-v0.3.1"
       },
       "description": "Set up, write and review Quarto reports, configure projects and formats, troubleshoot rendering and design scientific or teaching presentations.",
       "author": {
@@ -227,7 +227,7 @@
         "source": "git-subdir",
         "url": "https://github.com/brianmsm/r-workflow-plugins.git",
         "path": "plugins/r-research-outputs",
-        "ref": "r-research-outputs-v0.1.1"
+        "ref": "r-research-outputs-v0.1.2"
       },
       "description": "Create and review editable research figures and statistical tables in R from observations or existing estimates.",
       "author": {
@@ -252,7 +252,7 @@
         "source": "git-subdir",
         "url": "https://github.com/brianmsm/r-workflow-plugins.git",
         "path": "plugins/r-research-projects",
-        "ref": "r-research-projects-v0.2.0"
+        "ref": "r-research-projects-v0.2.1"
       },
       "description": "Set up an R study, choose project preferences, plan analyses and prepare a reproducible handoff.",
       "author": {

@@ -13,12 +13,12 @@ The twelve published plugins contain 35 skills. The counts below refer to the ca
 | [`r-applied-analysis`](../plugins/r-applied-analysis/) | Descriptives, categorical and continuous regression, survey, missing data and mixed models | 5 | 0.2.1 |
 | [`r-psychometrics`](../plugins/r-psychometrics/) | Items, reliability, EFA, CFA/SEM, invariance, IRT and [linking across forms](../plugins/r-psychometrics/skills/r-irt-linking-equating/SKILL.md) | 6 | 0.4.0 |
 | [`r-simulation-methods`](../plugins/r-simulation-methods/) | Synthetic data, power, precision, study design and [SimDesign execution](../plugins/r-simulation-methods/skills/r-simulation-execution-and-evaluation/SKILL.md) | 4 | 0.3.0 |
-| [`r-research-projects`](../plugins/r-research-projects/) | Optional setup, analysis planning and reproducible project handoff | 3 | 0.2.0 |
-| [`r-research-outputs`](../plugins/r-research-outputs/) | Statistical figures and tables for requested deliverables | 2 | 0.1.1 |
+| [`r-research-projects`](../plugins/r-research-projects/) | Optional setup, analysis planning and reproducible project handoff | 3 | 0.2.1 |
+| [`r-research-outputs`](../plugins/r-research-outputs/) | Statistical figures and tables for requested deliverables | 2 | 0.1.2 |
 | [`r-meta-analysis`](../plugins/r-meta-analysis/) | Independent and nested study effects | 1 | 0.1.1 |
 | [`r-package-development`](../plugins/r-package-development/) | Package engineering, checks and release preparation | 1 | 0.1.0 |
 | [`rmarkdown-workflows`](../plugins/rmarkdown-workflows/) | Classic R Markdown maintenance and rendering | 1 | 0.1.0 |
-| [`quarto-publishing`](../plugins/quarto-publishing/) | Report setup, authoring, design, configuration, computation and render checks | 7 | 0.3.0 |
+| [`quarto-publishing`](../plugins/quarto-publishing/) | Report setup, authoring, design, configuration, computation and render checks | 7 | 0.3.1 |
 | [`quarto-bento`](../plugins/quarto-bento/) | Bento application workflow, composition and recovery | 1 | 0.2.3 |
 
 ### Cross-Plugin Boundaries

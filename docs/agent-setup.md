@@ -86,15 +86,15 @@ agy plugin list --json
 | Plugin | Tagged GitHub directory |
 | --- | --- |
 | `quarto-bento` | [quarto-bento-v0.2.3](https://github.com/brianmsm/r-workflow-plugins/tree/quarto-bento-v0.2.3/plugins/quarto-bento) |
-| `quarto-publishing` | [quarto-publishing-v0.3.0](https://github.com/brianmsm/r-workflow-plugins/tree/quarto-publishing-v0.3.0/plugins/quarto-publishing) |
+| `quarto-publishing` | [quarto-publishing-v0.3.1](https://github.com/brianmsm/r-workflow-plugins/tree/quarto-publishing-v0.3.1/plugins/quarto-publishing) |
 | `r-analytic-core` | [r-analytic-core-v0.3.0](https://github.com/brianmsm/r-workflow-plugins/tree/r-analytic-core-v0.3.0/plugins/r-analytic-core) |
 | `r-applied-analysis` | [r-applied-analysis-v0.2.1](https://github.com/brianmsm/r-workflow-plugins/tree/r-applied-analysis-v0.2.1/plugins/r-applied-analysis) |
 | `r-data-wrangling` | [r-data-wrangling-v0.3.0](https://github.com/brianmsm/r-workflow-plugins/tree/r-data-wrangling-v0.3.0/plugins/r-data-wrangling) |
 | `r-meta-analysis` | [r-meta-analysis-v0.1.1](https://github.com/brianmsm/r-workflow-plugins/tree/r-meta-analysis-v0.1.1/plugins/r-meta-analysis) |
 | `r-package-development` | [r-package-development-v0.1.0](https://github.com/brianmsm/r-workflow-plugins/tree/r-package-development-v0.1.0/plugins/r-package-development) |
 | `r-psychometrics` | [r-psychometrics-v0.4.0](https://github.com/brianmsm/r-workflow-plugins/tree/r-psychometrics-v0.4.0/plugins/r-psychometrics) |
-| `r-research-outputs` | [r-research-outputs-v0.1.1](https://github.com/brianmsm/r-workflow-plugins/tree/r-research-outputs-v0.1.1/plugins/r-research-outputs) |
-| `r-research-projects` | [r-research-projects-v0.2.0](https://github.com/brianmsm/r-workflow-plugins/tree/r-research-projects-v0.2.0/plugins/r-research-projects) |
+| `r-research-outputs` | [r-research-outputs-v0.1.2](https://github.com/brianmsm/r-workflow-plugins/tree/r-research-outputs-v0.1.2/plugins/r-research-outputs) |
+| `r-research-projects` | [r-research-projects-v0.2.1](https://github.com/brianmsm/r-workflow-plugins/tree/r-research-projects-v0.2.1/plugins/r-research-projects) |
 | `r-simulation-methods` | [r-simulation-methods-v0.3.0](https://github.com/brianmsm/r-workflow-plugins/tree/r-simulation-methods-v0.3.0/plugins/r-simulation-methods) |
 | `rmarkdown-workflows` | [rmarkdown-workflows-v0.1.0](https://github.com/brianmsm/r-workflow-plugins/tree/rmarkdown-workflows-v0.1.0/plugins/rmarkdown-workflows) |
 
