@@ -1,6 +1,6 @@
 # R Research Outputs
 
-**Release 0.1.1** · `r-research-outputs-v0.1.1`
+**Release 0.1.2** · `r-research-outputs-v0.1.2`
 
 Use either skill independently with the project's data or a verified results object.
 

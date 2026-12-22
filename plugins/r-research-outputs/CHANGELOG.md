@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-22
+
+### Changed
+
+- Show how one cell answers two percentage questions with different bases. Distinguish assigned counts, summed membership probabilities and survey weighting.
+
 ## [0.1.1] - 2026-12-17
 
 ### Changed

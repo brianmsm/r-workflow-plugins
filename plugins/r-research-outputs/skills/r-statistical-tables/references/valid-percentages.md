@@ -39,6 +39,14 @@ flextable(rates) |>
 
 Group A has two yes responses among three valid answers. Compare B's observed zero with C's undefined percentage. A group absent from the source has no row here. Use the sampling frame to identify required groups before displaying empty cells. For survey data, use the supplied design estimates and their uncertainty alongside appropriately labeled counts.
 
+## One cell, two denominators
+
+Of 60 pass holders, 15 used a locker. There were 20 locker users in total. The columns “Locker use among pass holders” (15/60, 25%) and “Pass holders among locker users” (15/20, 75%) use the same numerator. Show each base alongside its percentage.
+
+## Model-derived group totals
+
+State whether the supplied totals count assigned cases or sum membership probabilities. Label survey weighting separately and keep observed counts distinct from estimated totals.
+
 ## When the project uses gt for HTML
 
 Reuse `rates` above. Its percentages already range from 0 to 100. Disable the default multiplication in [fmt_percent()](https://gt.rstudio.com/reference/fmt_percent.html) to avoid inflating them a second time. For proportions on a 0 to 1 scale keep the default.
