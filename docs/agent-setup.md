@@ -79,7 +79,7 @@ Reference: [Claude Code marketplaces](https://code.claude.com/docs/en/plugin-mar
 Use Antigravity CLI for new Google setups. Copy the link address for a tagged directory into `agy plugin install`. This example installs psychometrics and lists its version and enabled skills.
 
 ```sh
-agy plugin install https://github.com/brianmsm/r-workflow-plugins/tree/r-psychometrics-v0.3.1/plugins/r-psychometrics
+agy plugin install https://github.com/brianmsm/r-workflow-plugins/tree/r-psychometrics-v0.4.0/plugins/r-psychometrics
 agy plugin list --json
 ```
 
@@ -92,10 +92,10 @@ agy plugin list --json
 | `r-data-wrangling` | [r-data-wrangling-v0.3.0](https://github.com/brianmsm/r-workflow-plugins/tree/r-data-wrangling-v0.3.0/plugins/r-data-wrangling) |
 | `r-meta-analysis` | [r-meta-analysis-v0.1.1](https://github.com/brianmsm/r-workflow-plugins/tree/r-meta-analysis-v0.1.1/plugins/r-meta-analysis) |
 | `r-package-development` | [r-package-development-v0.1.0](https://github.com/brianmsm/r-workflow-plugins/tree/r-package-development-v0.1.0/plugins/r-package-development) |
-| `r-psychometrics` | [r-psychometrics-v0.3.1](https://github.com/brianmsm/r-workflow-plugins/tree/r-psychometrics-v0.3.1/plugins/r-psychometrics) |
+| `r-psychometrics` | [r-psychometrics-v0.4.0](https://github.com/brianmsm/r-workflow-plugins/tree/r-psychometrics-v0.4.0/plugins/r-psychometrics) |
 | `r-research-outputs` | [r-research-outputs-v0.1.1](https://github.com/brianmsm/r-workflow-plugins/tree/r-research-outputs-v0.1.1/plugins/r-research-outputs) |
 | `r-research-projects` | [r-research-projects-v0.2.0](https://github.com/brianmsm/r-workflow-plugins/tree/r-research-projects-v0.2.0/plugins/r-research-projects) |
-| `r-simulation-methods` | [r-simulation-methods-v0.2.1](https://github.com/brianmsm/r-workflow-plugins/tree/r-simulation-methods-v0.2.1/plugins/r-simulation-methods) |
+| `r-simulation-methods` | [r-simulation-methods-v0.3.0](https://github.com/brianmsm/r-workflow-plugins/tree/r-simulation-methods-v0.3.0/plugins/r-simulation-methods) |
 | `rmarkdown-workflows` | [rmarkdown-workflows-v0.1.0](https://github.com/brianmsm/r-workflow-plugins/tree/rmarkdown-workflows-v0.1.0/plugins/rmarkdown-workflows) |
 
 The CLI reads native `.antigravity-plugin/plugin.json` manifests for data wrangling, applied analysis, psychometrics, simulation, meta-analysis and research outputs. It converts the other six from their Claude Code manifests during installation. A strict check of an unconverted Claude directory can fail before conversion. Use the installed inventory to verify the result. The repository name is not a registered Antigravity marketplace alias.
@@ -104,7 +104,7 @@ To update one plugin, install its new tagged URL and check the version. Invoke a
 
 ```sh
 stage=$(mktemp -d)
-git archive r-psychometrics-v0.3.1 plugins/r-psychometrics | tar -x -C "$stage"
+git archive r-psychometrics-v0.4.0 plugins/r-psychometrics | tar -x -C "$stage"
 agy plugin install "$stage/plugins/r-psychometrics"
 agy plugin list --json
 ```

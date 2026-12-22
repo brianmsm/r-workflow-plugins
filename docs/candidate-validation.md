@@ -10,14 +10,14 @@ The specialist references link to source papers and package documentation at the
 
 ## Linux checks
 
-Use a disposable checkout with R 4.6.2 or a compatible environment. Run each test in a fresh R process. For the two simulation tests use the plugin as the working directory. For the other tests use the repository root, passing `plugins/r-applied-analysis` as the argument to its `missing.R` and `numerical-validation.R` runners. Supply Pandoc through PATH or RSTUDIO_PANDOC for R Markdown. The synthesis checks need metafor and metadat. Package and project checks may build or restore packages in temporary directories.
+Use a disposable checkout with R 4.6.2 or a compatible environment. Run each test in a fresh R process. For the simulation tests use the plugin as the working directory. For the other tests use the repository root, passing `plugins/r-applied-analysis` as the argument to its `missing.R` and `numerical-validation.R` runners. Supply Pandoc through PATH or RSTUDIO_PANDOC for R Markdown. The synthesis checks need metafor and metadat. Package and project checks may build or restore packages in temporary directories.
 
 | Scope | Cases exercised | Limits |
 | --- | --- | --- |
 | Data preparation | Synthetic imports and repeated submissions, conflicting keys, eligibility and response runs | Flags require review before exclusions |
 | Applied methods | Descriptive and survey regression cases, ordinal and nominal examples, imputation and pooling, Gaussian and binary mixed models | Separate methods do not validate joint survey, MI and mixed inference |
-| Measurement | Continuous and four-category invariance, deliberate violations, IRT calibration and scoring, anchored DIF, general factors and structural ESEM | Binary invariance is documented only following a gradient warning. Fixed anchors do not validate purification. A simulated invariant item also flagged in the DIF family |
-| Simulation | Replay and failure accounting, exact sample moments, teaching scenarios, precision, power and a 120-attempt latent model pilot | Small Monte Carlo runs exercise accounting and uncertainty, not a recommended study size |
+| Measurement | Continuous and four-category invariance, deliberate violations, IRT calibration and scoring, [linking and score conversion](../plugins/r-psychometrics/docs/validation.md#linking-and-score-conversion-on-simulated-forms), anchored DIF, general factors and structural ESEM | Binary invariance is documented only following a gradient warning. Fixed anchors do not validate purification or interchangeability. A simulated invariant item also flagged in the DIF family |
+| Simulation | Replay and failure accounting, exact sample moments, teaching scenarios, precision, power, a 120-attempt latent model pilot and [advanced SimDesign checks](../plugins/r-simulation-methods/docs/validation.md#advanced-simdesign-execution) | Small runs check accounting and uncertainty. Local processes and emulated job IDs leave scheduler and external engine deployment unverified |
 | Synthesis | Independent effects, sampling variances, nested school effects and prediction intervals | Shared-sample covariance needs separate justification |
 | Communication | Editable figures, percentage and model tables, R Markdown HTML and DOCX, knitted Markdown | Standalone plot PDF checked separately. Native Word and R Markdown PDF remain unverified |
 | Project and package | Planning examples, isolated project restoration, package tests, build, check without PDF manual, installed export and reference site | No public submission or cross-platform claim |
@@ -39,3 +39,13 @@ The graphics checks include named colours, line patterns and shapes, the final t
 The local-path review catalog was unpacked and installed in a temporary Codex profile. All twelve plugins were enabled and all 32 skill entry files matched the source. Claude validated the local catalog and twelve manifests. Antigravity validated the six available adapters. A separate formatting pass checked 202 fenced R examples with Air, including the agent-only replay example. This verifies formatting and packaging separately from numerical behavior.
 
 These checks covered local source. They did not measure automatic skill selection across hosts or establish how well the results transfer to new tasks. See the [release process](release-process.md) for verification of tagged plugins and public catalogs.
+
+## Linking and simulation comparison
+
+On 2026-12-19, three matched exercises used fresh sessions with identical inputs per exercise, the same model settings and local R access. Sessions had either no guides, the nine psychometrics and simulation skills at `fd6cadc` or the corresponding candidate skills. Agents chose from the supplied descriptions. Two development exercises informed the disk extraction guidance and the unequal population example. An earlier-guide answer reversed the population weights in one exercise.
+
+The reserved exercise used the final ten-skill selection. It required a reverse Haebara lookup with ten unscored common items, a 60/40 population mixture, recovery of a mislabeled job among six SimDesign pieces and an unrelated frequency table. Each session had four minutes and ten shell calls. All three final scripts passed independent replay. The score equivalents matched direct integration of the ten scored items per form. Only the missing task was regenerated, and its records matched a clean run. Each group retained 15 attempts.
+
+The candidate session used eight shell calls, the earlier guides and skill-free sessions ten each. Each reported one failed exploratory command. The skill-free session also corrected its initial population weight. One reserved exercise with tied outcomes establishes neither a consistent advantage nor a cost estimate. Provider usage was unavailable.
+
+In a disposable Codex profile, both local plugins loaded with all ten skills enabled and all 45 files under their skill directories identical to source. Claude Code and Antigravity accepted both adapters with nonblocking icon notices. This check did not change the release catalogs.
