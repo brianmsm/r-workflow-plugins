@@ -32,6 +32,6 @@ Standalone examples can use the documented synthetic data and already-installed 
 
 ## Growth boundary
 
-Keep multigroup identification in the invariance skill, calibration in IRT and anchored item comparisons in item analysis. See the [roadmap](roadmap.md) for unsupported extensions.
+Keep multigroup CFA identification in the invariance skill, single-form calibration in IRT and anchored item comparisons in item analysis. The [linking skill](../skills/r-irt-linking-equating/SKILL.md) owns the decision to connect forms, the cross-form constraints, transformation direction and score conversion. A successful calibration or a nonsignificant DIF test alone cannot establish interchangeability. See the [roadmap](roadmap.md) for unsupported extensions.
 
 The native package is always the estimation source of truth. psymetrics support is checked by fitted class and metric, and does not expand the plugin's methodological scope.

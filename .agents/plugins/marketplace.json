@@ -80,7 +80,7 @@
         "source": "git-subdir",
         "url": "https://github.com/brianmsm/r-workflow-plugins.git",
         "path": "./plugins/r-psychometrics",
-        "ref": "r-psychometrics-v0.3.1"
+        "ref": "r-psychometrics-v0.4.0"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -94,7 +94,7 @@
         "source": "git-subdir",
         "url": "https://github.com/brianmsm/r-workflow-plugins.git",
         "path": "./plugins/r-simulation-methods",
-        "ref": "r-simulation-methods-v0.2.1"
+        "ref": "r-simulation-methods-v0.3.0"
       },
       "policy": {
         "installation": "AVAILABLE",

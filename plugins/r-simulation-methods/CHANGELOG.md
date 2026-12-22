@@ -2,6 +2,18 @@
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-22
+
+### Added
+
+- Use conditional SimDesign callbacks, replay preparation and recover completed rows after an interruption. Check saved condition labels and detect overlapping random streams across conditions with the `future` backend.
+- Split work across Slurm jobs or offline computers, reconcile duplicate and missing tasks, and check external program results before pooling.
+- Use `SimSolve()` in the power analysis skill to locate a target and confirm feasible sample sizes.
+
+### Validation
+
+- Local R tests covered interruption and recovery, emulated Slurm IDs, a separate R process and an analytical power benchmark. A real scheduler, transfers between machines, Mplus and CmdStan remain untested.
+
 ## [0.2.1] - 2026-12-17
 
 ### Changed

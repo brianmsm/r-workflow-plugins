@@ -1,6 +1,6 @@
 ---
 name: r-simulation-execution-and-evaluation
-description: "Use when implementing, running, debugging, replaying, or evaluating an R Monte Carlo study, especially with SimDesign; preserve attempted replications, method failures, reproducible randomness, performance denominators, and Monte Carlo uncertainty."
+description: "Implement, debug, replay and evaluate Monte Carlo studies in R. Use for SimDesign callbacks, failure denominators, Monte Carlo uncertainty, saved results, parallel workers, Slurm arrays, offline batches or external estimators called within replications."
 ---
 
 # R Simulation Execution and Evaluation
@@ -31,8 +31,15 @@ Read [Failures and performance](references/failures-and-performance.md) before c
 
 For comparing scenarios, plot the operating characteristic against the design factor with Monte Carlo uncertainty and any target line. Use a table for exact attempted, usable and failed counts with the applicable denominators. For a method difference, plot the paired estimate and its Monte Carlo interval on shared usable replications. Report how many pairs remain and whether selective failures limit the comparison. Leave cells without usable results visibly unavailable. For presentation consult `r-research-visualization` or `r-statistical-tables` if available.
 
-Use recorded seeds and preserve the design-to-seed mapping. Replay a saved replication, including a failed method outcome, before claiming reproducibility. For SimDesign use the [retained replication state](references/rng-replay-and-storage.md#replay-a-retained-replication). For other backends preserve the [iteration stream](references/rng-replay-and-storage.md#preserve-randomness-at-the-right-unit). Check [continuation and parallel execution](references/rng-replay-and-storage.md#continuing-and-scaling) before extending a run. Add a parallel backend only after serial correctness; verify the actual backend and worker contract instead of promising universal serial/parallel equivalence.
+Use recorded seeds and preserve the design-to-seed mapping. Replay a saved replication, including a failed method outcome, before claiming reproducibility. For SimDesign use the [retained replication state](references/rng-replay-and-storage.md#replay-a-retained-replication). For other backends preserve the [iteration stream](references/rng-replay-and-storage.md#preserve-randomness-at-the-right-unit).
+
+Choose the extra steps only for the requested execution mode.
+
+- For conditional generators, methods or stochastic preparation, check [callback behavior](references/simdesign-workflow.md#conditional-callbacks-and-preparation).
+- For disk-backed results use `SimRead()` on numbered row files. Verify their [condition labels and checkpoints](references/rng-replay-and-storage.md#disk-results-and-recovery) before extraction, restart or re-summary.
+- For local parallelism check [worker setup and replay](references/rng-replay-and-storage.md#continuing-and-scaling). With `parallel = "future"` check for [overlapping streams across conditions](references/rng-replay-and-storage.md#future-streams). For Slurm or disconnected computers use [one shared array plan](references/simdesign-batches.md).
+- For Mplus, CmdStan or another executable inside a replication, check [external programs](references/external-programs.md) before launching workers.
 
 Report planned attempts, completed records, fit/convergence/admissibility counts where applicable, usable estimates/SEs/intervals, failures, metrics with denominators, MCSE and its assumptions, seed/version provenance, and validation limits. Keep raw records and an editable performance display alongside summaries.
 
-The optional `r-analytic-coding-principles` capability helps preserve researcher editability. Function boundaries and iteration are justified for replication; do not export this architecture to ordinary exploratory analyses. Domain estimators, publishing, HPC/SLURM, multi-machine execution, Mplus/Stan and external orchestration remain separate or conditional capabilities.
+For a simulation-based sample size search with `SimSolve()` use `r-power-analysis` when available. Function boundaries and iteration are justified for replication. For ordinary exploratory code consult `r-analytic-coding-principles` if available.

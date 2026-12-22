@@ -1,6 +1,6 @@
 # R Simulation Methods
 
-**Release: 0.2.1.** Independently versioned as `r-simulation-methods-v0.2.1`, with Codex, Claude Code and Antigravity CLI adapters. Native discovery and sampled behavior are documented in the [release evidence](https://github.com/brianmsm/r-workflow-plugins/blob/r-simulation-methods-v0.1.0/docs/research-methods-release-evidence.md); this is not a guarantee that arbitrary generated code is correct.
+**Release: 0.3.0.** Independently versioned as `r-simulation-methods-v0.3.0`, with Codex, Claude Code and Antigravity CLI adapters. Native discovery and sampled behavior are documented in the [release evidence](https://github.com/brianmsm/r-workflow-plugins/blob/r-simulation-methods-v0.1.0/docs/research-methods-release-evidence.md); this is not a guarantee that arbitrary generated code is correct.
 
 ## Skills
 
@@ -10,6 +10,8 @@
 | [r-power-analysis](skills/r-power-analysis/SKILL.md) | Justify sample size, precision or prospective power | Analytical examples and Monte Carlo power for a latent association |
 | [r-simulation-design](skills/r-simulation-design/SKILL.md) | Plan or review a method-evaluation, simulation-based power or precision study | ADEMP, conditions/truth, eligibility and replication planning |
 | [r-simulation-execution-and-evaluation](skills/r-simulation-execution-and-evaluation/SKILL.md) | Implement, inspect, debug, replay and summarize a specified experiment | Native SimDesign workflow, failures/performance, RNG/storage and one synthetic starter |
+
+For a simulated power threshold see [SimSolve](skills/r-power-analysis/references/simsolve.md). For an existing SimDesign study see [checkpoint recovery](skills/r-simulation-execution-and-evaluation/references/rng-replay-and-storage.md#disk-results-and-recovery), [Slurm or disconnected workers](skills/r-simulation-execution-and-evaluation/references/simdesign-batches.md) and [external estimators](skills/r-simulation-execution-and-evaluation/references/external-programs.md).
 
 Example requests:
 
@@ -40,13 +42,14 @@ Validated with R 4.6.1, SimDesign 2.28, dplyr 1.2.1, tidyr 1.3.2, ggplot2 4.0.3 
 ```sh
 Rscript --vanilla tests/validate-simulation.R
 Rscript --vanilla tests/synthetic-power.R
+Rscript --vanilla tests/advanced-simdesign.R
 ```
 
 The targeted validation reruns the example and checks analytical targets, manually calculable summaries, missing/failed results, engine redraws, unexpected exceptions, warning counts, fatal rows, stored-seed replay, and a bounded two-worker PSOCK case after serial validation.
 
 The synthetic-data and power checks run the reference examples with MASS and lavaan. They verify controlled properties, independent analytical calculations, and latent-model attempt accounting and summaries.
 
-See [validation evidence](docs/validation.md) for exact results and limits. Source review, executed numerical tests and sampled agent behavior are recorded separately. Local PSOCK repeated exactly within its tested configuration; serial and PSOCK outputs differed under the same condition seeds. Automatic interruption recovery, alternative parallel backends, HPC/SLURM, multi-machine execution and external Mplus/Stan orchestration are conditional future work.
+The advanced checks interrupt and resume a small disk run, collect local tasks with manual and emulated Slurm IDs, call an external R process and check a sample-size search. Actual cluster submission, transfer between physical machines, Mplus and CmdStan execution remain unverified. Local PSOCK repeated exactly within its tested configuration. Serial and PSOCK outputs differed under the same condition seeds. See [validation evidence](docs/validation.md) for results and limits.
 
 See [architecture](docs/architecture.md), [roadmap](docs/roadmap.md) and [changelog](CHANGELOG.md) for the maintained scope. The Codex/Claude conventions are preserved alongside the Antigravity adapter. The original development validation and subsequent native-host evidence are distinguished in the release record.
 
@@ -62,5 +65,5 @@ claude plugin install --scope user r-simulation-methods@r-workflow-plugins
 Install with Antigravity CLI from the tagged directory. See [agent setup](https://github.com/brianmsm/r-workflow-plugins/blob/main/docs/agent-setup.md#antigravity-cli) for updates and verification.
 
 ```sh
-agy plugin install https://github.com/brianmsm/r-workflow-plugins/tree/r-simulation-methods-v0.2.1/plugins/r-simulation-methods
+agy plugin install https://github.com/brianmsm/r-workflow-plugins/tree/r-simulation-methods-v0.3.0/plugins/r-simulation-methods
 ```

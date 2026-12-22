@@ -13,4 +13,4 @@ description: "Fit and interpret single-group, unidimensional item response theor
 
 Show category probability curves to locate response transitions. For precision, plot information or conditional SE from the same calibration across the relevant trait range and identify where precision is weakest. A person’s posterior SD belongs with the score. Use `r-research-visualization` for figure construction when available. For exact item parameters, fit statistics or score exports, use `r-statistical-tables` and label the coefficient parameterization, calibration and source of uncertainty.
 
-Use the item/reliability and EFA skills for their respective measurement questions. For fixed-anchor two-group 2PL DIF see `r-item-and-reliability-analysis`. Linking and equating, multidimensional IRT, CAT, and plausible values require separate methods.
+Use the item/reliability and EFA skills for their respective measurement questions. For fixed-anchor two-group 2PL DIF see `r-item-and-reliability-analysis`. For a common metric or score conversion across forms see `r-irt-linking-equating`. Multidimensional IRT, CAT and plausible values require separate methods.

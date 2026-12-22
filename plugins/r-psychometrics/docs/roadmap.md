@@ -16,13 +16,15 @@ This initial scope is released, with focused reporting and QA refinements record
 
 Path diagrams and inference for defined parameters cover single-level linear examples, including parallel and serial routes, contrasts and observed moderation. See the [validation record](validation.md) for tested estimator, scale and interval combinations. More complex designs require separate checks of their estimands, sampling units and model identification.
 
-## Local extensions
+## Measurement extensions
 
 See the [source map](../README.md). Maintain invariant and deliberately noninvariant examples, check identification and actual constraints, and verify precision on the calibrated trait scale. The general-factor and ESEM examples have specific scoring and orientation assumptions. Anchored DIF assumes defensible fixed anchors.
 
+The [linking workflow](../skills/r-irt-linking-equating/SKILL.md) covers two forms with common binary items. Maintain the separate, concurrent and fixed-bank 2PL examples, the direction and uncertainty checks for true and observed scores, and the classical internal-anchor comparison. The examples demonstrate calculations. Operational use requires evidence for the intended forms, populations and score decisions.
+
 ## Deferred
 
-Longitudinal invariance, automatic DIF anchor selection and purification, logistic DIF, psychometric networks, linking/equating, multidimensional IRT, CAT and plausible values, mixtures, multilevel SEM, latent interactions, growth models and survey/MI/latent combinations need separate evidence.
+Longitudinal invariance, automatic DIF anchor selection and purification, logistic DIF, psychometric networks, polytomous or chained linking, multidimensional IRT, CAT and plausible values, mixtures, multilevel SEM, latent interactions, growth models and survey/MI/latent combinations need separate evidence.
 
 ## Maintenance
 

@@ -131,9 +131,9 @@
         "source": "git-subdir",
         "url": "https://github.com/brianmsm/r-workflow-plugins.git",
         "path": "plugins/r-psychometrics",
-        "ref": "r-psychometrics-v0.3.1"
+        "ref": "r-psychometrics-v0.4.0"
       },
-      "description": "Analyze items, reliability, EFA, CFA, SEM, measurement invariance and unidimensional IRT with native R models.",
+      "description": "Analyze items, reliability, EFA, CFA, SEM, measurement invariance and unidimensional IRT in R. Link test forms and assess score equating.",
       "author": {
         "name": "Brian Norman Peña-Calero"
       },
@@ -146,7 +146,9 @@
         "psychometrics",
         "reliability",
         "factor-analysis",
-        "sem"
+        "sem",
+        "irt",
+        "equating"
       ]
     },
     {
@@ -155,7 +157,7 @@
         "source": "git-subdir",
         "url": "https://github.com/brianmsm/r-workflow-plugins.git",
         "path": "plugins/r-simulation-methods",
-        "ref": "r-simulation-methods-v0.2.1"
+        "ref": "r-simulation-methods-v0.3.0"
       },
       "description": "Generate synthetic data, plan sample size and power, and design and evaluate Monte Carlo studies in R.",
       "author": {

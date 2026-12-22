@@ -1,7 +1,7 @@
 {
   "name": "r-psychometrics",
-  "version": "0.3.1",
-  "description": "Analyze items, reliability, EFA, CFA, SEM, measurement invariance and unidimensional IRT with native R models.",
+  "version": "0.4.0",
+  "description": "Analyze items, reliability, EFA, CFA, SEM, measurement invariance and unidimensional IRT in R. Link test forms and assess score equating.",
   "author": {
     "name": "Brian Norman Peña-Calero"
   },
@@ -12,7 +12,9 @@
     "psychometrics",
     "reliability",
     "factor-analysis",
-    "sem"
+    "sem",
+    "irt",
+    "equating"
   ],
   "skills": "./skills/",
   "homepage": "https://github.com/brianmsm/r-workflow-plugins/tree/main/plugins/r-psychometrics"
