@@ -1,6 +1,6 @@
 # R Research Projects
 
-**Release 0.2.0** · `r-research-projects-v0.2.0`
+**Release 0.2.1** · `r-research-projects-v0.2.1`
 
 Use setup, planning and handoff independently or combine them as a study progresses.
 

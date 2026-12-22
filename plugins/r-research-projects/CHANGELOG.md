@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-22
+
+### Changed
+
+- Distinguish applying a fixed rule from refitting groups on new data. Clarify how tuning and threshold selection affect independent validation.
+
 ## [0.2.0] - 2026-12-17
 
 ### Added
