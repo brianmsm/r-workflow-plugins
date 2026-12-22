@@ -1,5 +1,5 @@
 {
   "name": "r-simulation-methods",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Generate synthetic data, plan sample size and power, and design and evaluate Monte Carlo studies in R."
 }

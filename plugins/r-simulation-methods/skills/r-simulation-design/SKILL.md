@@ -33,4 +33,4 @@ Deliver the ADEMP specification, condition table, fixed quantities, explicit met
 
 For implementation, use `r-simulation-execution-and-evaluation` when available. Prefer SimDesign for systematic condition-by-replication studies, without imposing it on a small calculation that does not need an execution framework. The execution skill owns tested API details, failure retention, replay and result summaries.
 
-Domain-specific identification and estimator assumptions belong to the relevant applied-analysis or psychometrics expertise. Generic Quarto authoring belongs to publishing. HPC/SLURM, multi-machine execution and external Mplus/Stan orchestration need separately validated requirements; do not design that infrastructure merely because a simulation might later grow.
+Domain-specific identification and estimator assumptions belong to the relevant applied-analysis or psychometrics expertise. Generic Quarto authoring belongs to publishing. When the protocol calls for distributed execution or an external estimator, specify the unit of work, fixed inputs, resource limits and failure rules. Leave the SimDesign implementation to the execution skill.

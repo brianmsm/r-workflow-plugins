@@ -12,7 +12,7 @@ This is an incremental capability map, not a release announcement.
 - Attempt, estimate, SE and interval denominators; Monte Carlo SE and boundary cases.
 - Native engine diagnostics, strict unexpected-error handling, RDS traceability and successful/failed replication replay.
 - A bounded two-worker PSOCK check after serial validation, with actual backend limits documented.
-- Concise task entry points, four on-demand references and one original synthetic asset.
+- Concise task entry points, conditional references and one original synthetic asset.
 
 The first study is an implementation and validation example. A substantive simulation requires a domain-specific DGP, estimator assumptions and a sufficient precision budget.
 
@@ -21,15 +21,20 @@ The first study is an implementation and validation example. A substantive simul
 - Reproducible teaching data and fixtures for mixed variables, exact and random moments, and ordinal latent indicators.
 - Precision and power planning, with a two-sample t benchmark, a known-SD interval and a pilot for one latent association.
 
+## Advanced SimDesign execution
+
+- Use the execution skill for conditional callbacks, preparation state, disk-backed re-summary, recovery between completed rows and task-level replay. A shared array example covers manual and Slurm IDs. The external process example uses Rscript.
+- Use the power skill for a one-dimensional `SimSolve()` search. Check feasible sizes independently against the target.
+- The [validation record](validation.md) separates local tests from operations that require the target environment.
+
 ## Next Extensions Only When Needed
 
 | Extension | Evidence needed before claiming support |
 | --- | --- |
-| More domain estimators or multiple analysis callbacks | Known truth, convergence/admissibility rules, stable raw records and paired comparisons |
+| Additional domain estimators or parallel callback lists | Known truth, convergence/admissibility rules, stable raw records and paired comparisons on the target backend |
 | rsimsum summaries | Installed-version verification, count/interval semantics and agreement with transparent calculations |
-| Disk-backed results and automatic interruption recovery | Actual saved-state interruption, compatible resume, extraction and re-summary without dropped/duplicated attempts |
+| Recovery within a partially written row | Determine the last valid record, preserve streams and rule out dropped or duplicated attempts |
 | Additional local backends or worker counts | Same-backend repetition, worker exports, stream behavior and requested cross-backend guarantees |
-| Adaptive precision/power search or nested simulation | Correct stopping/estimand specification and an uncertainty calculation that reflects dependence |
-| Stochastic population preparation | Preserved population realization, preparation seeds and valid conditional/unconditional interpretation |
-
-HPC/SLURM, multi-machine execution, Mplus, Stan and external automation remain conditional extensions requiring demonstrated demand and their own execution/storage contracts. They are not empty skill folders or implied capabilities of the current starter.
+| Other adaptive searches or nested simulation | Correct stopping rule, estimand and uncertainty accounting for dependence |
+| Slurm deployment and physical transfers | Real scheduler and worker environments, file transfer, relaunch and reconciliation on target machines |
+| Mplus or CmdStan execution | Available engine, compatible model and parser, known success and failure, validated diagnostics and seed replay |

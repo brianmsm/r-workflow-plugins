@@ -119,7 +119,7 @@ Rscript --vanilla tests/validate-simulation.R
 
 The script creates local ignored `output/` artifacts and records its validation summary in `output/validation.rds`. The study asset also preserves source fingerprint, full result object, raw rows, seeds, fixed objects, session metadata, CSVs and the display. Raw execution logs are not part of the public payload.
 
-Tested backend support is narrow: local Linux, two-worker PSOCK with `use_mirai=FALSE`, one generator and one numeric analysis callback. Other worker counts, mirai/future, stochastic preparation, automatic crash resume, disk-backed extraction/re-summary, distributed runs and external engines need their own bounded validation. RDS readback and seed replay do not prove automatic restart.
+The original study tested local Linux, two-worker PSOCK with `use_mirai=FALSE`, one generator and one numeric analysis callback. Its RDS readback and seed replay did not test automatic restart. See [advanced SimDesign execution](#advanced-simdesign-execution) for the separate recovery and backend checks.
 
 No statistical package was installed or upgraded. No push, tag, release or catalog mutation was performed. The initial small study and structural checks do not establish native host installation, universal automatic activation or scientific adequacy of a future domain study.
 
@@ -133,3 +133,15 @@ Date: 2026-12-12. The two new skills passed the official `quick_validate.py`. Th
 - The continuous two-factor CFA pilot retained all 120 attempts, with 30 usable tests in every cell. Under zero association it rejected in 1/30 draws for each of n = 150 and n = 300. Under association 0.30 it rejected in 23/30 and 30/30 draws, respectively. Their exact 95% Monte Carlo intervals were approximately [.58, .90] and [.88, 1.00]. Hand fixtures independently exercised partial and fully unavailable test denominators.
 
 The pilot illustrates computation and reporting with a small replication budget. Its numerical evidence concerns these specific generators, the equal-variance t test, the known-SD interval and the continuous CFA fitted by ML. The optional semPower route is documentation-reviewed.
+
+## Advanced SimDesign execution
+
+On 2026-12-19 the [advanced checks](../tests/advanced-simdesign.R) ran from the plugin directory on Linux with R 4.6.2, SimDesign 2.28 and tibble 3.3.1. The checks use temporary directories and separate R processes.
+
+- An interrupted study resumed after one completed row. All ten saved estimates and their condition identities matched a fresh run. Recomputing the summary reproduced both RMSEs. Separate inspection exposed incorrect condition labels with `SimResults(disk, which = 2)` and a missing results path after resume. Reading numbered files with `SimRead()` recovered the stored conditions.
+- Five tasks with manual or emulated Slurm IDs produced 12 records in each of two conditions. Checks rejected a missing piece, a renamed copy with the right count and wrong stream, and a repeated basename across directories. A rerun of one ID reproduced its estimates. Pooling the accepted files reproduced RMSE computed directly from all attempts.
+- A second R process reproduced the six in-process estimates. Nonzero exit, missing output and malformed output stopped the example. `SimSolve()` located the neighborhood of the known-SD power crossing. Analytical power was 0.79415 at 38 observations and 0.80321 at 39.
+
+Separate local probes used two conditions with six attempts each. Serial, two-worker PSOCK and two-worker mirai 2.7.3 runs each retained 12 distinct RNG states. With future 1.80.0 and future.apply 1.21.0, adjacent condition streams repeated exactly between runs but yielded seven distinct states across the 12 attempts. Reserving six streams per condition yielded 12 distinct states in both sequential and two-worker multisession plans. The automated test checks the latter allocation with the sequential plan when both future packages are available.
+
+These tests cover local processes and recovery between completed rows. Submission to a real scheduler, transfer between machines, recovery within a row, Mplus and CmdStan execution remain unverified.

@@ -9,13 +9,15 @@ A one-page design or one debugged replication does not require a new project fra
 | Resource | Responsibility |
 | --- | --- |
 | Synthetic data | Population and sample targets, conditional generation and verification of final data |
-| Power analysis | Sample-size justification, design sensitivity, interval precision and model-specific power |
+| Power analysis | Sample-size justification, design sensitivity, interval precision, model-specific power and one-dimensional sample-size search |
 | Design SKILL.md | Define the experiment, required scientific choices and handoff |
 | Design precision reference | ADEMP detail, fixed versus re-sampled truth, replication planning and benchmarks |
 | Execution SKILL.md | Pilot, preserve outcomes, inspect diagnostics, reproduce and report |
-| Workflow reference | Validated native SimDesign route and return structure |
+| Workflow reference | Native SimDesign calls, condition-specific callbacks and a small shared execution example |
 | Failure/performance reference | Eligibility, denominator definitions, MCSE and edge cases |
-| RNG/storage reference | Seed mapping, exact replay, provenance and conditional scaling |
+| RNG/storage reference | Seed mapping, replay, disk recovery, re-summary and local workers |
+| Batch reference | One plan for Slurm and offline jobs, with task identity and recovery checks |
+| External program reference | Separate process, output parsing and method eligibility inside a replication |
 | Synthetic R asset | One editable, complete original study with known targets |
 | Targeted validation scripts | Execute reference examples and check scientific targets, denominators and engine behavior |
 | Validation document | Sanitized evidence, tested versions, behavioral sample and limits |
@@ -36,4 +38,4 @@ Use applied or psychometric expertise when the scientific method needs it. Use t
 
 The plugin directory remains the distribution/versioning unit with `.codex-plugin/plugin.json`, `.claude-plugin/plugin.json` and `.antigravity-plugin/plugin.json` adapters. They record the latest released version and follow the independent tag/catalog process. The plugin introduces no MCP server or statistical package installation.
 
-Synthetic runtime artifacts stay under the ignored plugin `output/` directory. Public evidence consists of new code, formulas, test procedures and summarized numerical results. Private source scripts, templates, identifiers and data are not part of the plugin.
+The starter writes to the ignored plugin `output/` directory. Recovery and batch tests use temporary directories. Public evidence consists of new code, formulas, test procedures and summarized numerical results. Private source scripts, templates, identifiers and data are not part of the plugin.
