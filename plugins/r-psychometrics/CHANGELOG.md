@@ -2,6 +2,17 @@
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-22
+
+### Added
+
+- Use `r-irt-linking-equating` to decide whether two forms can share an IRT metric or support score conversion. Compare Stocking-Lord and Haebara links, fit concurrent or fixed-bank 2PL models, and check true-score, observed-score and classical NEAT conversions.
+- Follow the new cross-form guidance from the IRT and item analysis skills.
+
+### Validation
+
+- On two simulated forms with reordered items, the checks reproduced response probabilities, score direction and conversion results for unequal population weights. These examples assume a defensible anchor set. Interchangeable cut scores require further evidence.
+
 ## [0.3.1] - 2026-12-17
 
 ### Changed

@@ -1,8 +1,8 @@
 # R Psychometrics
 
-Edit and verify R workflows for item diagnostics, reliability, factor analysis, SEM, measurement invariance and unidimensional IRT.
+Edit and verify R workflows for item diagnostics, reliability, factor analysis, SEM, measurement invariance, unidimensional IRT and linking across forms.
 
-**Release: 0.3.1.** Independently versioned as `r-psychometrics-v0.3.1`, with Codex, Claude Code and Antigravity CLI adapters. Native discovery and sampled behavior are documented in the [release evidence](https://github.com/brianmsm/r-workflow-plugins/blob/r-psychometrics-v0.1.0/docs/research-methods-release-evidence.md); this is not a guarantee that arbitrary generated code is correct.
+**Release: 0.4.0.** Independently versioned as `r-psychometrics-v0.4.0`, with Codex, Claude Code and Antigravity CLI adapters. Native discovery and sampled behavior are documented in the [release evidence](https://github.com/brianmsm/r-workflow-plugins/blob/r-psychometrics-v0.1.0/docs/research-methods-release-evidence.md); this is not a guarantee that arbitrary generated code is correct.
 
 ## Implemented skills
 
@@ -13,6 +13,7 @@ Edit and verify R workflows for item diagnostics, reliability, factor analysis, 
 | [r-cfa-sem](skills/r-cfa-sem/SKILL.md) | Confirmatory measurement and basic structural/path models, including path diagrams and mediation | General factors, structural ESEM, continuous ML/MLR, ordinal WLSMV, native diagnostics, supported psymetrics extraction, nested tests and defined-parameter inference |
 | [r-measurement-invariance](skills/r-measurement-invariance/SKILL.md) | Compare measurement across independent groups | Continuous MLR and ordered WLSMV examples with partial constraints |
 | [r-irt](skills/r-irt/SKILL.md) | Calibrate and score a single trait | Rasch, 2PL, graded and partial-credit models |
+| [r-irt-linking-equating](skills/r-irt-linking-equating/SKILL.md) | Assess comparability, place forms on a common metric or convert totals | Anchor evidence, separate, concurrent and fixed 2PL calibrations, true and observed scores, classical NEAT |
 
 In Codex, invoke `$r-psychometrics:r-cfa-sem` with the plugin or `$r-cfa-sem` with a standalone skill. You can also request the task in ordinary language. Host-specific namespacing and discovery depend on the agent. These instructions can operate independently; `r-analytic-coding-principles` is an optional companion, not an installation dependency.
 
@@ -31,6 +32,8 @@ Native model objects and diagnostics are primary. The verified psymetrics layer 
 Examples were executed with R 4.6.1, psych 2.6.9, lavaan 0.7.3, semTools 0.5.10 and psymetrics 0.5.0. dplyr and tidyr support data preparation and item summaries. The source examples for IRT and anchored DIF require `mirt`. See the dedicated tests for additional dependencies.
 
 See [validation](docs/validation.md) for numerical comparisons, negative cases, actual behavioral evidence and remaining limitations. The synthetic checks run the linked data preparation and the documented analysis blocks, then compare the results with native output or formulas.
+
+The [linking checks](tests/irt-linking-equating.R) fit simulated `equateIRT` forms using `mirt` and combine responses by item ID with `dplyr`. The position-based and classical alternatives use `plink` and `equate` respectively. The independent observed-score calculation uses `statmod` quadrature. From the repository root run `Rscript --vanilla plugins/r-psychometrics/tests/irt-linking-equating.R`.
 
 ```sh
 Rscript --vanilla plugins/r-psychometrics/tests/synthetic-validation.R plugins/r-psychometrics
@@ -59,5 +62,5 @@ claude plugin install --scope user r-psychometrics@r-workflow-plugins
 Install with Antigravity CLI from the tagged directory. See [agent setup](https://github.com/brianmsm/r-workflow-plugins/blob/main/docs/agent-setup.md#antigravity-cli) for updates and verification.
 
 ```sh
-agy plugin install https://github.com/brianmsm/r-workflow-plugins/tree/r-psychometrics-v0.3.1/plugins/r-psychometrics
+agy plugin install https://github.com/brianmsm/r-workflow-plugins/tree/r-psychometrics-v0.4.0/plugins/r-psychometrics
 ```

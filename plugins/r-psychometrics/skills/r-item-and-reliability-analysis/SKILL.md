@@ -58,6 +58,6 @@ Report the population and sample, items, scoring metric, missing-data handling, 
 
 ## Related Measurement Tasks
 
-- Use `r-irt` for basic IRT diagnostics and `r-measurement-invariance` for multigroup CFA.
+- Use `r-irt` for basic IRT diagnostics and `r-measurement-invariance` for multigroup CFA. If the goal is to link forms or convert scores, use `r-irt-linking-equating`.
 - Use the general-factor workflow in `r-cfa-sem` for continuous bifactor indices and higher-order score reliability. Exploratory hierarchical omega with `psych::omega()` requires its own justified structure and falls outside these recipes.
 - Test-retest stability and rater agreement require separate methods. Neither alpha nor CFA composite reliability answers those questions.
