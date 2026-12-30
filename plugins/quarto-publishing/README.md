@@ -8,7 +8,7 @@ Because this plugin lives in `r-workflow-plugins`, examples may emphasize R/knit
 
 This plugin is not focused on classic R Markdown. R Markdown should appear only when migrating to Quarto, comparing behavior, or maintaining interoperability with Quarto projects.
 
-**Agent plugin version:** `0.3.1` in the Codex and Claude manifests. Public distribution uses the independent `quarto-publishing-v0.3.1` tag and marketplace pins, not the version field alone. The seven skills include guided report setup. Reveal.js motion belongs to format configuration.
+The Codex and Claude manifests specify version `0.4.0`. Both marketplaces pin [`quarto-publishing-v0.4.0`](https://github.com/brianmsm/r-workflow-plugins/tree/quarto-publishing-v0.4.0/plugins/quarto-publishing). The seven skills include guided report setup. Reveal.js motion belongs to format configuration.
 
 ## Start a report
 

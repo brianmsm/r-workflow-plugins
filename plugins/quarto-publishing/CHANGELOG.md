@@ -4,6 +4,8 @@ All notable changes to `quarto-publishing` will be documented here.
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-30
+
 ### Added
 
 - Guide Website navigation, links across pages, shared content and the choice between native features and custom build steps.
@@ -17,6 +19,11 @@ All notable changes to `quarto-publishing` will be documented here.
 ### Fixed
 
 - Ignore surrounding whitespace in local fragment links and keep the HTML checker's JSON readable with non-ASCII paths and legacy filename encodings.
+
+### Validation
+
+- Passed 20 HTML checker tests and rendered the documented navigation, script and theme examples in a two-page site with Quarto 1.11.10.
+- Tested synthetic examples on Linux over HTTP and from an extracted ZIP without network access, including return navigation and independent controls on the same page.
 
 ## [0.3.1] - 2026-12-22
 
