@@ -4,6 +4,20 @@ All notable changes to `quarto-publishing` will be documented here.
 
 ## [Unreleased]
 
+### Added
+
+- Guide Website navigation, links across pages, shared content and the choice between native features and custom build steps.
+- Cover HTML components, JavaScript includes, theme customization and resource loading for websites and standalone reports.
+- Add an optional `--bundle-root DIR` to the HTML checker for links to pages and downloads delivered together on disk.
+
+### Changed
+
+- Check interactive results across filtering and return navigation. Distinguish served pages, extracted sites and isolated HTML files when verifying delivery.
+
+### Fixed
+
+- Ignore surrounding whitespace in local fragment links and keep the HTML checker's JSON readable with non-ASCII paths and legacy filename encodings.
+
 ## [0.3.1] - 2026-12-22
 
 ### Added

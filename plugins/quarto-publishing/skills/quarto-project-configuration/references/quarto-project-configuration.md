@@ -130,7 +130,7 @@ project:
   output-dir: docs
 ```
 
-Review output directories together with `.gitignore` and publishing expectations, but route hosting and CI details to deployment or automation guidance.
+Review output directories together with `.gitignore` and publishing expectations. For page navigation, links and the files required alongside the output, see [websites](websites.md).
 
 ## Resources
 

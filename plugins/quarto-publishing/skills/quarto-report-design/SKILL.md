@@ -55,6 +55,8 @@ Organize major report sections around the reader's questions. Open with the poin
 
 Link each central claim or recommendation to the evidence for its objective. For long comparisons, consider a selective linked guide. Introduce supporting calculations, specifications and inventories by explaining what they help the reader check. With optional sections closed, the main argument and every limit that could change the decision must remain clear.
 
+For a multipage report, give readers a route from a familiar question or item to the answer, supporting detail and back. Make each entry point understandable on its own. Show active filters and any context that changes interpretation, such as a comparison group or the denominator of a rate.
+
 In public outputs, describe the current result using substantive names first. Retain a traceable mapping to internal identifiers. Keep pipeline states, hashes, receipts, editorial history and sensitive operational IDs in internal records unless the reader needs them.
 
 ### Protect the meaning of the evidence
@@ -89,8 +91,8 @@ Keep the evidence sequence and rendered reading experience here. For R figure co
 | Quarto production task | Skill |
 | --- | --- |
 | QMD syntax, cells, labels, options, citations, cross-references, captions, equations and callouts | `quarto-authoring-core` |
-| `_quarto.yml`, `_metadata.yml`, shared metadata, profiles, parameters, render targets, resources, output directories and project organization | `quarto-project-configuration` |
-| Format YAML, themes, CSS/SCSS, reference documents, templates, includes, extensions and Reveal.js effects | `quarto-format-configuration` |
+| Website navigation, project organization, `_quarto.yml`, `_metadata.yml`, shared metadata, profiles, parameters, render targets, resources and output directories | `quarto-project-configuration` |
+| HTML components and JavaScript, format YAML, themes, CSS/SCSS, reference documents, templates, includes, extensions and Reveal.js effects | `quarto-format-configuration` |
 | Cache, freeze, long renders, seeds, external computation, precomputed artifacts and pipeline escalation | `quarto-computation-performance` |
 | Render failures, logs, YAML, chunk, LaTeX or Typst errors, missing files, broken links, screenshots, browser inspection and output verification | `quarto-render-troubleshooting` |
 | Bento-native layouts, motion, synchronization and migration | `quarto-bento-workflow` when available |

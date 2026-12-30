@@ -9,28 +9,113 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 
 CHECKER = Path(__file__).with_name("check_html_artifact.py")
 
 
 class CheckHtmlArtifactTests(unittest.TestCase):
-    def run_checker(self, html: str, assets: dict[str, str] | None = None):
+    def run_checker(self, html: str, assets: dict[str, str] | None = None, *,
+                    bundle: str | None = None, page: str = "report.html"):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
-            artifact = root / "report.html"
+            artifact = root / page
+            artifact.parent.mkdir(parents=True, exist_ok=True)
             artifact.write_text(html, encoding="utf-8")
             for relative, content in (assets or {}).items():
                 target = root / relative
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_text(content, encoding="utf-8")
+            options = [] if bundle is None else ["--bundle-root", str(root / bundle)]
             process = subprocess.run(
-                [sys.executable, str(CHECKER), str(artifact)],
+                [sys.executable, str(CHECKER), *options, str(artifact)],
                 check=False,
                 capture_output=True,
-                text=True,
+                encoding="utf-8",
             )
             return process.returncode, json.loads(process.stdout)
+
+    def test_other_pages_are_out_of_scope_by_default(self):
+        code, result = self.run_checker('<a href="missing.html?view=1#data">Data</a>')
+        self.assertEqual(code, 0)
+        self.assertEqual(result["summary"]["skipped_anchor_reference_count"], 1)
+        self.assertIn("other pages", result["unverified"]["linked_files"])
+
+    def test_bundle_checks_files_without_claiming_cross_page_fragments(self):
+        html = """<a href="../index.html?view=1#generated">Home</a>
+        <a href="../notes%20v2.pdf">Download</a>
+        <a href="omitted.html">Missing</a><a href="page.qmd?x=1#chart">Source</a>
+        <a href="#here" id="here">Here</a><a href="https://example.org/">External</a>
+        <a href="/hosted.html">Root relative</a>"""
+        code, result = self.run_checker(
+            html, {"site/index.html": "<p>Home</p>", "site/notes v2.pdf": "fixture"},
+            page="site/reports/report.html", bundle="site",
+        )
+        self.assertEqual(code, 1)
+        self.assertEqual(Path(result["bundle_root"]).name, "site")
+        self.assertEqual(result["summary"]["error_type_counts"], {"missing_linked_file": 2})
+        self.assertEqual(result["summary"]["checked_linked_file_count"], 4)
+        self.assertEqual(result["summary"]["checked_same_document_anchor_count"], 1)
+        self.assertEqual(result["summary"]["skipped_anchor_reference_count"], 2)
+        self.assertEqual([e["reference"] for e in result["errors"]["items"]],
+                         ["omitted.html", "page.qmd?x=1#chart"])
+
+    def test_bundle_rejects_checkout_only_dependencies(self):
+        code, result = self.run_checker(
+            '<a href="../extra.pdf">Report</a><script src="../app.js"></script>',
+            {"extra.pdf": "fixture", "app.js": ""}, page="site/index.html", bundle="site",
+        )
+        self.assertEqual(code, 1)
+        self.assertEqual(result["summary"]["error_type_counts"], {"outside_bundle": 2})
+
+    def test_bundle_resolves_file_links_from_the_page_and_skips_directories(self):
+        code, result = self.run_checker(
+            '<a href="file:notes.html">Notes</a><a href="../">Folder</a>',
+            {"site/pages/notes.html": ""}, page="site/pages/report.html", bundle="site",
+        )
+        self.assertEqual(code, 0)
+        self.assertEqual(result["summary"]["checked_linked_file_count"], 1)
+        self.assertEqual(result["summary"]["skipped_anchor_reference_count"], 1)
+
+    def test_bundle_root_must_contain_the_page(self):
+        code, result = self.run_checker("<p>Test</p>", {"elsewhere/a.html": ""}, bundle="elsewhere")
+        self.assertEqual(code, 2)
+        self.assertEqual(result["status"], "input_error")
+
+    def test_bundle_skips_directory_urls_without_hiding_outside_dependencies(self):
+        html = """<a href="report.pdf">File</a><a href="report.pdf/?p=1#item">Slash</a>
+        <a href="folder/">Folder</a><a href="missing/">Route</a>
+        <a href="../other/">Outside</a>"""
+        code, result = self.run_checker(
+            html, {"site/report.pdf": "", "site/folder/index.html": ""},
+            page="site/index.html", bundle="site",
+        )
+        self.assertEqual(code, 1)
+        self.assertEqual(result["summary"]["checked_linked_file_count"], 2)
+        self.assertEqual(result["summary"]["skipped_anchor_reference_count"], 3)
+        self.assertEqual(result["summary"]["error_type_counts"], {"outside_bundle": 1})
+
+    @patch.dict("os.environ", PYTHONIOENCODING="ascii")
+    def test_encoded_paths_keep_the_json_readable_in_both_modes(self):
+        html = """<img src="caf%E9.png"><a href="caf%E9.pdf">Notes</a>
+        <img src="caf%C3%A9-ok.png"><img src="café.png">"""
+        for bundle in (None, "."):
+            with self.subTest(bundle=bundle):
+                code, result = self.run_checker(html, {"café-ok.png": ""}, bundle=bundle)
+                self.assertEqual(code, 1)
+                refs = [item["reference"] for item in result["errors"]["items"]]
+                self.assertIn("café.png", refs)
+                self.assertNotIn("caf%C3%A9-ok.png", refs)
+                # The decoded values must also be valid Unicode, without lone surrogates.
+                json.dumps(result, ensure_ascii=False).encode("utf-8")
+
+    def test_strip_outer_whitespace_but_keep_encoded_fragment_spaces(self):
+        code, result = self.run_checker(
+            '<p id="here">Text</p><a href=" #here ">Jump</a><a href="#here%20">Other</a>'
+        )
+        self.assertEqual(code, 1)
+        self.assertEqual([item["href"] for item in result["errors"]["items"]], ["#here%20"])
 
     def test_definite_errors_and_encoded_fragment(self):
         html = """<!doctype html><html><head>

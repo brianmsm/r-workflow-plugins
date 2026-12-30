@@ -1,6 +1,6 @@
 ---
 name: quarto-authoring-core
-description: Use only for direct Quarto .qmd source authoring and review, including Markdown structure, document YAML, executable cell options, labels, citations, cross-references, figures, tables, equations, callouts, and light R Markdown idioms inside .qmd files. Route reader-facing report structure, delivered artifact behavior, rendered-output checking, execution strategy, and project-level YAML to more specific Quarto skills. Do not use for standalone .R/.py/data/model tasks that do not require Quarto source edits or renders, or for full R Markdown ecosystem migration.
+description: Use only for direct Quarto .qmd source authoring and review, including Markdown structure, document YAML, executable cell options, labels, citations, cross-references, figures, tables, equations, callouts, tabsets, raw HTML and light R Markdown idioms inside .qmd files. Route reader-facing report structure, delivered artifact behavior, rendered-output checking, execution strategy, and project-level YAML to more specific Quarto skills. Do not use for standalone .R/.py/data/model tasks that do not require Quarto source edits or renders, or for full R Markdown ecosystem migration.
 ---
 
 # Quarto Authoring Core
@@ -10,7 +10,7 @@ description: Use only for direct Quarto .qmd source authoring and review, includ
 - Treat the `.qmd` source as the primary artifact.
 - Treat the document as Quarto-first and engine-aware: check whether it uses R/knitr, Python/Jupyter, Julia, or prose-only Markdown before assuming code behavior.
 - Prefer Quarto-native syntax over legacy R Markdown habits when editing `.qmd`.
-- Prefer native divs, callouts, tables, and figure syntax for ordinary report components. When custom HTML or inline SVG is needed, keep intentional markup in an explicit raw `{=html}` block and inspect its rendered subtree; indentation inside nested HTML can otherwise turn content into visible code. See the raw-HTML pattern in the reference.
+- Prefer native divs, callouts, tabsets, tables and figures for ordinary components. When custom HTML or inline SVG is needed, keep intentional markup in an explicit [raw HTML block](references/qmd-authoring-patterns.md#raw-html-components) and inspect its rendered subtree. Indentation inside nested HTML can otherwise turn content into visible code.
 - Keep changes local to the document unless the user explicitly asks for project-level configuration.
 - Preserve the author's writing style, analytical intent, and document purpose.
 - Make the smallest useful correction that improves correctness, portability, readability, or maintainability.
@@ -24,8 +24,8 @@ Use this skill with, or defer primary control to, the following when the main ri
 
 - `quarto-report-init` when available for guided report setup before drafting.
 - `quarto-report-design` for report or manuscript restructuring, Results/Discussion boundaries, objectives, hypotheses, analytical narrative, model hierarchy, length reduction, result placement, or interpretation of figures and tables.
-- `quarto-project-configuration` when the task involves `_quarto.yml`, `_metadata.yml`, project profiles, parameters, project-level render targets, shared metadata, resources, output directories, websites, books, manuscripts as project structures, or project-level configuration rather than document-body authoring.
-- `quarto-format-configuration` when the task involves output-specific YAML or behavior, especially DOCX/PDF/HTML, `reference-doc`, table width, captions, CSL/citeproc, Word-oriented formatting, landscape sections, headers, footers, page numbers, or format-specific rendering.
+- `quarto-project-configuration` for `_quarto.yml`, `_metadata.yml`, profiles, parameters, render targets, shared metadata, resources, output directories, website navigation, links across pages, books and manuscripts as project structures.
+- `quarto-format-configuration` for HTML components that need CSS, JavaScript, widgets or includes, and for output-specific YAML or behavior such as `reference-doc`, table width, captions, CSL/citeproc, Word formatting, landscape sections, headers, footers and page numbers.
 - `quarto-render-troubleshooting` when the task involves render failure, output verification, visual inspection, screenshots, links, anchors, final artifact checks, DOCX/PDF/HTML artifact checks, or post-render verification.
 - `quarto-computation-performance` when the task involves expensive execution, simulations, model fitting, generated or external artifacts, user requests not to execute, cache/freeze, or proportional validation.
 

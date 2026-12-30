@@ -136,7 +136,7 @@ This skill focuses on the project layer: `_quarto.yml`, `_metadata.yml`, shared 
 * Parameters.
 * Project-level render behavior.
 * Project-level `freeze`.
-* Website, book, and manuscript project structure.
+* Website, book, and manuscript project structure, including [site navigation, links between pages and shared content](../skills/quarto-project-configuration/references/websites.md).
 * Shared bibliography and citation configuration.
 * Shared format options.
 * Includes and reusable metadata.
@@ -198,7 +198,7 @@ This skill focuses on format-specific YAML and rendering behavior for outputs su
 * Templates.
 * `reference-doc`.
 * CSS, SCSS, Bootstrap, and themes.
-* HTML options.
+* HTML options and [component integration](../skills/quarto-format-configuration/references/html-components.md), including widgets, JavaScript and resource loading.
 * PDF options.
 * LaTeX includes.
 * Typst configuration.
@@ -517,7 +517,7 @@ This skill should help agents identify legacy patterns, preserve working behavio
 
 Guide publication and distribution of Quarto outputs.
 
-This skill focuses on what happens after the document or project renders: where the output goes, how it is served, how it is delivered, and how it remains usable.
+This planned skill focuses on where a rendered output goes, how it is served and how distribution is maintained. Use the existing [HTML workflows](#html-specific-features) for the configuration and verification of local artifacts.
 
 ### Covers
 
@@ -755,7 +755,7 @@ Consider:
 * Shared format options.
 * Shared execution options.
 * Directory-level metadata.
-* Website navigation.
+* Website navigation, source links between pages and the files required in the delivered site.
 * Book chapters.
 * Manuscript configuration.
 * Project-level bibliography.
@@ -820,7 +820,7 @@ Consider:
 
 ## Publishing and Distribution
 
-Should be included under `quarto-publishing-deployment`.
+Hosting, release and distribution workflows belong to the planned `quarto-publishing-deployment` skill. For a requested delivery format, configure the output and resources with the existing skills and test the artifact in its intended medium.
 
 Consider:
 
@@ -875,15 +875,17 @@ Evaluate:
 
 ## HTML-Specific Features
 
-Should be distributed across several skills:
+Use the decision at hand to select the relevant skill.
 
-* General HTML syntax and HTML blocks: `quarto-authoring-core`.
-* HTML output options, themes, CSS, SCSS, Bootstrap, and lightbox configuration: `quarto-format-configuration`.
-* HTML widgets and fallbacks: `quarto-multiformat-compatibility`.
-* HTML deployment: `quarto-publishing-deployment`.
-* HTML inspection and screenshot review: `quarto-render-troubleshooting`.
-* Lightbox, link, navigation, and other interaction checks, plus visual checks of rendered Mermaid diagrams: `quarto-render-troubleshooting`.
-* HTML accessibility: `quarto-accessibility-quality`.
+| Decision | Owner |
+| --- | --- |
+| How readers find and interpret a result, including on direct entry to a filtered view | `quarto-report-design` |
+| Markdown, fenced divs and raw HTML blocks | `quarto-authoring-core` |
+| Website navigation, cross-page links, build hooks and copied resources | `quarto-project-configuration` |
+| HTML themes, CSS, SCSS, Bootstrap, lightboxes, JavaScript, widgets and includes across sites and standalone documents | `quarto-format-configuration` |
+| Structural, visual and interactive verification, including links, diagrams, filter state and disk delivery | `quarto-render-troubleshooting` |
+
+Keep basic static alternatives for widgets with format guidance. Full multiformat design, hosting and comprehensive accessibility audits remain in the planned scopes of `quarto-multiformat-compatibility`, `quarto-publishing-deployment` and `quarto-accessibility-quality`.
 
 ## Themes, Branding, and Visual Identity
 
@@ -950,7 +952,7 @@ The plugin should not start with many scripts or assets.
 
 ### Scripts Should Exist Only When They Are Deterministic
 
-The local HTML helper in `quarto-render-troubleshooting/scripts/` implements bounded anchor, ID, and asset checks plus advisory escaped-markup detection. It is read-only, uses the Python standard library, and has positive and negative regression cases. It does not score prose, infer the CSS cascade, or replace visual and interactive review.
+The [local HTML helper](../skills/quarto-render-troubleshooting/scripts/check_html_artifact.py) checks one page for duplicate IDs, same-document anchors, local assets and possible escaped markup. Its optional disk bundle check tests file destinations against an explicit delivery root. It does not crawl pages or validate stateful navigation. The helper is read-only, uses the Python standard library and has positive and negative regression cases.
 
 Possible future scripts:
 
@@ -958,7 +960,7 @@ Possible future scripts:
 * Extract output formats from YAML.
 * Check whether expected rendered files exist.
 * Run targeted `quarto render` commands.
-* Validate internal links in HTML.
+* Check static fragment targets across multiple HTML pages when runtime-generated targets can be distinguished.
 * Check for missing figure files.
 * Check for missing bibliography files.
 * Detect long-running executable cells or chunks heuristically.
@@ -991,7 +993,9 @@ The skills should be conceptually separate but able to work together.
 Common combinations:
 
 * `quarto-authoring-core` + `quarto-format-configuration`: writing a document for a specific output.
-* `quarto-project-configuration` + `quarto-publishing-deployment`: building and publishing a website or book.
+* `quarto-project-configuration` + `quarto-format-configuration`: building a website with custom HTML components.
+* `quarto-project-configuration` + `quarto-render-troubleshooting`: verifying a site and its companion files in the requested delivery medium.
+* `quarto-project-configuration` + the planned `quarto-publishing-deployment` skill for hosting a website or book.
 * `quarto-format-configuration` + `quarto-multiformat-compatibility`: configuring HTML, PDF, and DOCX outputs from the same source.
 * `quarto-report-design` + `quarto-authoring-core`: turning analytical content into a coherent report.
 * `quarto-computation-performance` + `quarto-project-configuration`: managing expensive project-level rendering.

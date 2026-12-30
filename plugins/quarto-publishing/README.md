@@ -36,6 +36,12 @@ If you already know the audience and deliverable, ask directly.
 
 The [report design skill](skills/quarto-report-design/SKILL.md) applies the brief when drafting or revising. A short chat reply can accompany a detailed report.
 
+## Websites and interactive HTML
+
+> Turn this report into a site with an overview and separate results pages. Keep the existing chart filters and check that readers can open the extracted ZIP without a server.
+
+Use [project configuration](skills/quarto-project-configuration/references/websites.md) for native navigation, shared content and links across pages. Use [format configuration](skills/quarto-format-configuration/references/html-components.md) for controls, themes and JavaScript in a site or a standalone report. [Check the result](skills/quarto-render-troubleshooting/references/render-troubleshooting.md#websites-and-interactive-reports) in each requested medium, including a return trip from a detail page.
+
 ## Implemented Structure
 
 - `.codex-plugin/plugin.json`: Codex plugin manifest.
@@ -45,8 +51,8 @@ The [report design skill](skills/quarto-report-design/SKILL.md) applies the brie
 - `docs/roadmap.md`: staged plan for growing toward the intended architecture.
 - `docs/teaching-design-validation-cases.md`: positive and boundary scenarios for assessing teaching-design behavior.
 - `skills/quarto-authoring-core/SKILL.md`: Quarto `.qmd` authoring and review skill.
-- `skills/quarto-project-configuration/SKILL.md`: Quarto project configuration review skill.
-- `skills/quarto-format-configuration/SKILL.md`: Quarto output format configuration review skill.
+- `skills/quarto-project-configuration/SKILL.md` for shared project configuration and website navigation.
+- `skills/quarto-format-configuration/SKILL.md` for output formats, themes and HTML components.
 - `skills/quarto-report-init/SKILL.md` for guided setup and editorial preferences.
 - `skills/quarto-report-design/SKILL.md`: Quarto report structure, scientific presentations and pedagogical design across delivery formats.
 - `skills/quarto-computation-performance/SKILL.md`: Quarto computation, cache, freeze, and long-render strategy skill.

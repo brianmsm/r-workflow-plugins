@@ -1,7 +1,7 @@
 interface:
   display_name: "Quarto Format Configuration"
-  short_description: "Review Quarto output format YAML."
-  default_prompt: "Use $quarto-format-configuration to review Quarto format YAML, reference documents, CSL/citeproc behavior, DOCX/PDF/HTML options, and lightbox defaults for visual executive reports."
+  short_description: "Configure Quarto formats, themes and HTML components."
+  default_prompt: "Use $quarto-format-configuration to review my Quarto format YAML, including HTML themes and components, DOCX and PDF options, reference documents and CSL/citeproc as applicable."
 
 policy:
   allow_implicit_invocation: true

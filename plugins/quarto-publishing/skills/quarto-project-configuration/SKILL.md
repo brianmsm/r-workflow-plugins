@@ -1,6 +1,6 @@
 ---
 name: quarto-project-configuration
-description: Use when designing or reviewing shared Quarto project configuration, including _quarto.yml, _metadata.yml, shared metadata, project profiles, parameters, render targets, project types, engine-aware execution settings, and document-vs-project YAML placement. Do not use for single-document authoring, format-specific output styling, deployment, CI, custom extensions, performance architecture, or deep render troubleshooting.
+description: Design or review Quarto projects and websites, including site navigation, cross-page links, shared resources, _quarto.yml, _metadata.yml, profiles, parameters, render targets, build hooks, execution settings and metadata placement. Excludes single-document authoring, client-side JavaScript, styling, deployment, CI and render failures.
 ---
 
 # Quarto Project Configuration
@@ -18,6 +18,12 @@ Place each default where it benefits the intended documents. Centralize repeated
 | One document | Its `.qmd` YAML | An intentional exception for a summary |
 
 Document settings take precedence over directory defaults, then project defaults. Check intentional overrides when moving a setting. For a document that declares `format`, specify its complete intended list of formats. See the [metadata examples](references/quarto-project-configuration.md) when combining layers.
+
+## Design a website
+
+When readers need independently addressable pages with shared navigation, consider `project.type: website`. Start with Quarto's `website.navbar` or `website.sidebar` and links to source pages such as `[Setup](guide/setup.qmd#install)`. Check how readers will open the site before replacing built-in navigation, search or link resolution. A ZIP opened from disk and a site served over HTTP can need different resources.
+
+Use the [website guide](references/websites.md) when organizing a site, splitting a report, sharing content across pages or deciding what a build script must do. For HTML themes and client-side JavaScript, use `quarto-format-configuration`.
 
 ## Identify what varies
 
@@ -38,4 +44,4 @@ Check the actual sources (`.qmd`, notebooks and scripts) and engines (knitr, Jup
 
 ## Keep the review at project level
 
-Review where format settings belong. Leave styling, templates and output behavior to `quarto-format-configuration`, computation and cache design to `quarto-computation-performance`, and failure diagnosis to `quarto-render-troubleshooting`. Limit prose and syntax discussion to explaining placement. Identify dependencies on extensions, filters, branding, project templates, scripts, assets or validators without implementing them. Leave hosting, deployment and CI pipelines outside the review.
+Review where format settings belong. Leave styling, templates and output behavior to `quarto-format-configuration`, computation and cache design to `quarto-computation-performance`, and failure diagnosis or delivery checks to `quarto-render-troubleshooting`. Identify dependencies on extensions, filters, branding, templates, assets, scripts and validators without implementing them in a configuration review. Leave hosting, deployment and CI pipelines outside the review.

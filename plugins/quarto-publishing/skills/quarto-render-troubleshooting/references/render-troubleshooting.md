@@ -6,7 +6,8 @@ Use these compact patterns when diagnosing and fixing concrete Quarto render fai
 
 - [Failure triage](#failure-triage) · [Diagnostic commands](#diagnostic-commands)
 - [YAML](#yaml-and-metadata-errors) · [Execution/working directory](#execution-errors-and-working-directory) · [Assets/paths](#paths-assets-and-resources) · [Bibliography/references](#bibliography-citations-and-cross-references)
-- Output: [LaTeX](#latex-pdf-failures) · [Typst](#typst-failures) · [HTML](#html-verification) · [Table controls and downloads](#table-controls-and-downloads) · [DOCX](#docx-verification) · [PDF](#pdf-verification) · [Slides](#presentation-output-verification)
+- Output: [LaTeX](#latex-pdf-failures) · [Typst](#typst-failures) · [HTML](#html-verification) · [DOCX](#docx-verification) · [PDF](#pdf-verification) · [Slides](#presentation-output-verification)
+- HTML checks: [Local structure](#local-html-structure) · [Websites and interactive reports](#websites-and-interactive-reports) · [Table controls and downloads](#table-controls-and-downloads)
 - [Citations/CSL](#citation-and-csl-verification) · [Post-render](#post-render-verification) · [No render](#no-render-requested-or-available) · [Local/CI](#local-vs-ci-differences) · [Verification claims](#verification-discipline)
 
 ## Failure Triage
@@ -181,7 +182,7 @@ Keep Typst guidance limited to diagnosis and verification. Do not turn this refe
 
 ## HTML Verification
 
-Before distribution, check what the audience may receive against the data embedded in the page and its downloads. Inspect serialized chart and table data, hidden rows and columns, and hidden workbook sheets. For offline delivery, open the files and test required interactions without a network connection in the intended environment.
+Before distribution, check what the audience may receive against the data embedded in the page and its downloads. Inspect serialized chart and table data, hidden rows and columns, and hidden workbook sheets. For offline delivery, [test the files as delivered](#websites-and-interactive-reports) without a network connection in the intended environment.
 
 When HTML output is generated but may be defective, inspect only what matters for the task:
 
@@ -209,15 +210,45 @@ For presentation changes, choose checks from the actual reading tasks:
 - Use actual keyboard traversal to reach disclosure and enlargement controls; exercise activation and closing, visible focus, and focus return where applicable. For modal lightboxes, check initial focus inside the settled dialog, Tab containment, Escape, and return to the trigger; distinguish an opening animation from persistent focus failure. A clickable `div`, an ARIA label, or programmatic focus alone does not prove keyboard access. If the generated control fails, use a supported accessible component or a native `details`/`summary` disclosure for HTML when it preserves the content; then retest. Document unresolved runtime behavior rather than applying an unverified global patch. Do not hide required evidence in a failed widget.
 - For scripted checks, inspect returned conditions or assert them explicitly. Record failures separately from the automation process exit code; correct stale/ambiguous locators without changing the artifact just to satisfy the test.
 
-For structural verification when a local HTML artifact is available, run `python3 <skill-dir>/scripts/check_html_artifact.py report.html` for a read-only, standard-library check of duplicate IDs, same-document fragment targets, and local image/script/stylesheet paths. It is not required for a remote or served page without a local artifact. It reports suspicious markup inside code as review candidates: inspect the source and final subtree to decide whether this is an intended tutorial example or a broken report component. Do not automatically delete legitimate code or equate an empty error list with a verified artifact. Inspect repeated custom components, not merely the existence of a chart or table. The helper intentionally leaves CSS cascade/contrast, responsive layout, dynamic resources, and interactions unverified.
-
 Treat source inspection, successful render, structural inspection, visual inspection, and interactive testing as separate evidence levels. Finding a lightbox class in HTML does not prove that enlargement works; finding an SVG does not prove that a Mermaid diagram is legible. If browser execution is unavailable, report the affected checks as unverified.
 
 For Reveal.js, follow slide links such as `#/results` and `#/2` in the rendered deck and verify the destination. The structural helper skips these JavaScript routes when it detects Reveal.js deck markup.
 
 For public-facing reports with local terminology rules, inspect rendered headings, captions, table cells, legends, alt or ARIA text, SVG labels, navigation, and metadata when the task includes language-policy verification. A clean source-prose search does not prove that generated or hidden surfaces comply.
 
-Do not perform broad visual design or accessibility review here. Deep accessibility belongs to future `quarto-accessibility-quality`.
+### Local HTML structure
+
+Run the read-only Python helper on the local page under review. It checks duplicate IDs, same-document fragment targets and local image, script and stylesheet paths. It reports targets missing from the static HTML even if JavaScript supplies them later. Check such links in the live page before changing them. Inspect suspicious markup inside code in the final subtree. It could be an intentional tutorial example or an escaped component.
+
+```sh
+# Set skill_dir to the quarto-render-troubleshooting directory.
+python3 "$skill_dir/scripts/check_html_artifact.py" report.html
+python3 "$skill_dir/scripts/check_html_artifact.py" --bundle-root unpacked unpacked/site/index.html
+```
+
+In the second command, use the root of the **whole extracted delivery**. The optional check flags missing local files and dependencies outside that tree. Run it on affected pages, including inner pages at different depths. The helper does not crawl destinations, validate another page's fragments or evaluate query parameters. Check skipped paths such as root-relative URLs, directory links (including paths ending in `/`) and dynamic resources in the browser. Leave server routes to HTTP testing.
+
+### Websites and interactive reports
+
+Choose the checks that correspond to the promise made to the reader.
+
+- **Served pages.** Open the site at its intended base path. Distinguish a local preview from the final output served under a subpath. Check the browser console and requests for failed or unexpected loads.
+- **Disk delivery.** For a ZIP, extract it into a fresh directory away from the source tree. Inspect the files, including any `search.json` even if the search control is hidden. For a single-file promise, isolate that file. Open the entry file via `file:`. Exercise the links, downloads, search and controls readers need.
+- **Navigation.** Follow a representative route, such as a listing to an entry or a guide to its next page. Check the intended way back. If menus or headers changed, check keyboard access, enlarged text, menu collapse near the breakpoint and anchor visibility under fixed headers.
+- **Linked views.** Change one input to a value with a known result. Check that the affected displays, counts, text and links agree. Test reset and an empty result where supported. For shared scripts, check repeated instances and pages without the component where these occur.
+- **Stateful navigation.** For shareable or bookmarkable views, open the exact link or address in a new tab and reload. For return visits, try the return link, Back and Forward as applicable. Compare the controls, displayed result and position with the state each route should restore.
+
+#### When navigation or components fail
+
+Record the Quarto version, browser and URL scheme. Compare the source, emitted HTML and live DOM to locate the first divergence. The following reports describe specific symptoms. Check the installed version before applying a workaround.
+
+| Symptom | Discriminating check |
+| --- | --- |
+| Configured navbar and footer missing | Compare the effective page settings with a Bootstrap theme on a small copy. Check `minimal`, `theme: none` and `theme: pandoc` ([navigation report](https://github.com/quarto-dev/quarto-cli/issues/15596)). |
+| A filtered link still targets a source file | Compare a plain `.qmd#id` link with one carrying a query. If the latter remains unresolved, target the actual output filename for that link, preserving query and fragment. Check renamed outputs and nested pages ([query links](https://github.com/quarto-dev/quarto-cli/issues/15595)). |
+| Tabs or scripts fail only from disk | Check for blocked modules and local data requests. Try embedding on one page and retest each feature. Runtime requests, including search indexes, can still require HTTP ([local modules](https://github.com/quarto-dev/quarto-cli/issues/11904)). |
+| A fixed header hides more of the target on each return | Compare the target position after a fresh load and repeated history traversal. Check for duplicate offset handling before adding scroll corrections ([history navigation](https://github.com/quarto-dev/quarto-cli/issues/15594)). |
+| Link processing stops near an inline SVG | Inspect the first console error and compare links before and after the SVG under HTTP. Isolate that component before changing link handling site-wide ([SVG links](https://github.com/quarto-dev/quarto-cli/issues/15593)). |
 
 ### Table Controls and Downloads
 

@@ -5,13 +5,14 @@ Use these compact patterns when reviewing or editing Quarto output-format config
 ## Contents
 
 - [Format selection](#format-decision-matrix) · [YAML shape](#yaml-shape-patterns)
-- [HTML](#html-output) · [LaTeX PDF](#pdf-via-latex) · [Typst PDF](#pdf-via-typst) · [DOCX](#docx)
+- [HTML](#html-output) · [Themes](#html-themes-and-branding) · [Components and scripts](html-components.md)
+- [LaTeX PDF](#pdf-via-latex) · [Typst PDF](#pdf-via-typst) · [DOCX](#docx)
 - [Citations](#citations-and-rendered-references) · [Presentations](#presentations) · [Books/sites](#books-websites-manuscripts-and-epub)
 - [Multiformat](#minimal-multiformat-notes) · [Extensions/filters](#custom-formats-extensions-and-lua-filters)
 
 ## Format Decision Matrix
 
-- `html`: interactive or browser-first reports, websites, notebooks, dashboards, and shareable HTML.
+- `html` for browser-first reports, individual website pages, notebooks and shareable HTML. Use the [`dashboard` format](https://quarto.org/docs/dashboards/) for a dashboard layout. A website can link to either.
 - `pdf`: usually LaTeX-backed PDF for academic, publisher, or TeX-heavy workflows.
 - `typst`: Typst-backed PDF for simpler, faster PDF production when LaTeX-specific templates or packages are not required.
 - `docx`: editable Word documents, institutional review workflows, and Word style templates.
@@ -71,7 +72,27 @@ format:
     embed-resources: false
 ```
 
-Use `css` for small style changes. Use SCSS theme files when the user needs deeper Bootstrap or theme customization.
+Choose [how to deliver assets](html-components.md#match-the-delivery) separately from styling. Embedding resources applies to each HTML file.
+
+### HTML Themes and Branding
+
+Use `css` for local rules, scoped to a class on the component. A global `table`, `button` or `.active` rule can restyle the navigation or another widget. Check the generated wrappers and winning styles when moving existing components into a Bootstrap page.
+
+For shared colors, typography or navigation, use `theme: course.scss` to build on the default [Bootstrap theme](https://quarto.org/docs/output-formats/html-themes.html#custom-themes). To extend a named theme, use an ordered list such as `theme: [cosmo, course.scss]`. Check for remote font imports if the build or the reader will be offline. In `course.scss`, keep the section markers.
+
+```scss
+/*-- scss:defaults --*/
+$primary: #07595a;
+
+/*-- scss:rules --*/
+.course-filter output { font-weight: 600; }
+```
+
+Changing the theme can change behavior. `theme: none` and `theme: pandoc` remove Bootstrap, and [`minimal: true`](https://quarto.org/docs/reference/formats/html.html) disables built-in HTML features. If the site needs Quarto's navbar and footer, start with a Bootstrap theme and customize it. Preserve an intentional minimal standalone page when it needs none of those features.
+
+Use [`_brand.yml`](https://quarto.org/docs/authoring/brand.html) to share identity across supported outputs. Check how a selected theme consumes it. A local SCSS file needs no extension. Consider a [brand extension](https://quarto.org/docs/extensions/brand.html) when the same identity must be distributed across projects.
+
+### Lightbox
 
 For HTML executive or executive-academic reports with figures that readers may need to inspect closely, use `lightbox: true` as the default unless the user opts out:
 
@@ -108,17 +129,7 @@ For a uniformly scaled SVG, estimate displayed text size as source font size × 
 
 For wide tables, prefer a labeled local scroll region or coherent smaller tables over shrinking all text. Keep header/reference context available and verify that clipped columns can actually be reached. Defining a wrapper's CSS does nothing unless the rendered table is inside that wrapper; an unconditional table `min-width` can instead widen the entire page. Scope styling to the relevant component; inspect static and generated tables together. These choices identify risks and possible remedies; rendered visual and keyboard verification belongs to `quarto-render-troubleshooting`.
 
-HTML includes:
-
-```yaml
-format:
-  html:
-    include-in-header: header.html
-    include-before-body: before.html
-    include-after-body: after.html
-```
-
-Warn when raw HTML, JavaScript, widgets, or HTML-only layout features are expected to work the same way in PDF, DOCX, PowerPoint, or ePub.
+For raw HTML, widgets or custom controls, see [HTML components and JavaScript](html-components.md) for includes, delivery constraints and alternatives for static outputs.
 
 ## PDF via LaTeX
 

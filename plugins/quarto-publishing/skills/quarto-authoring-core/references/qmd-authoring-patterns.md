@@ -131,6 +131,8 @@ For a stable section reference, add an explicit section ID:
 See @sec-methods.
 ```
 
+When a Website moves that section to a separate page, link to it with `[Methods](methods.qmd#sec-methods)` from a sibling page. Check any references to tables or figures that moved with it. For shared content or navigation across pages, use `quarto-project-configuration`.
+
 ## Citations
 
 Use Pandoc citation syntax and make sure cited keys exist in the bibliography:
@@ -167,7 +169,7 @@ Prefer `note`, `tip`, `important`, `caution`, or `warning` according to the comm
 
 ## Raw HTML Components
 
-Prefer native fenced divs, callouts, tables, and figures when they express the intended component. For intentional custom HTML or inline SVG, use an explicit raw block:
+Use a fenced div with a class when the content needs Markdown processing and only the styling is custom. For intentional HTML or inline SVG, use an explicit raw block.
 
 ````markdown
 ```{=html}

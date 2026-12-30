@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only structural checks for one local rendered HTML artifact."""
+"""Check one HTML file, optionally including its links within a disk bundle."""
 
 from __future__ import annotations
 
@@ -10,6 +10,7 @@ from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
+from urllib.request import url2pathname
 
 
 MAX_ITEMS = 25
@@ -20,6 +21,11 @@ HTML_IN_CODE = re.compile(r"<\s*/?\s*[A-Za-z][^>]{0,240}>")
 def preview(value: object) -> str:
     text = " ".join(str(value).split())
     return text if len(text) <= MAX_PREVIEW else text[: MAX_PREVIEW - 1] + "…"
+
+
+def display_path(path: Path) -> str:
+    # A file URL can decode to native bytes that cannot be printed as UTF-8.
+    return str(path).encode("utf-8", "backslashreplace").decode("utf-8")
 
 
 def split_url(value: str):
@@ -123,9 +129,10 @@ class ArtifactParser(HTMLParser):
 
 
 def base_uri(artifact: Path, base_href: str | None) -> str | None:
+    base_href = (base_href or "").strip()
     if not base_href:
         return artifact.as_uri()
-    parsed = split_url(base_href.strip())
+    parsed = split_url(base_href)
     if parsed is None or base_href.startswith("//") or (not parsed.scheme and parsed.path.startswith("/")):
         return None
     try:
@@ -134,7 +141,7 @@ def base_uri(artifact: Path, base_href: str | None) -> str | None:
         return None
 
 
-def local_target(raw: str, artifact: Path, resolved_base: str | None) -> Path | None:
+def local_target(raw: str, resolved_base: str | None) -> Path | None:
     raw = raw.strip()
     parsed = split_url(raw)
     if parsed is None or not raw or raw.startswith("//"):
@@ -143,35 +150,32 @@ def local_target(raw: str, artifact: Path, resolved_base: str | None) -> Path | 
         return None
     if not parsed.scheme and parsed.path.startswith("/"):
         return None
-    if parsed.scheme.lower() == "file":
-        path = unquote(parsed.path)
-        return None if parsed.netloc not in {"", "localhost"} or "\0" in path else Path(path)
-    if resolved_base is None:
+    if resolved_base is None and not parsed.scheme:
         return None
     try:
-        resolved = urlsplit(urljoin(resolved_base, raw))
+        resolved = urlsplit(urljoin(resolved_base or "", raw))
     except ValueError:
         return None
     if resolved.scheme != "file" or resolved.netloc not in {"", "localhost"}:
         return None
-    path = unquote(resolved.path)
+    if not resolved.path.startswith("/"):
+        return None
+    try:
+        path = url2pathname(resolved.path)
+    except (OSError, ValueError):
+        return None
     return None if "\0" in path else Path(path)
 
 
-def same_document_fragment(raw: str, artifact: Path, resolved_base: str | None) -> str | None:
-    parsed = split_url(raw)
-    if parsed is None or not parsed.fragment:
-        return None
-    decoded = unquote(parsed.fragment)
-    if decoded.lower() == "top" or ":~:text=" in decoded:
-        return None
-    target = local_target(raw, artifact, resolved_base)
-    if target is None or target.resolve() != artifact.resolve():
-        return None
-    return decoded
+def inspect(artifact: Path, bundle_root: Path | None = None) -> dict[str, object]:
+    artifact = artifact.expanduser().resolve()
+    if artifact.suffix.lower() not in {".html", ".htm"} or not artifact.is_file():
+        raise ValueError("Path must be a readable local HTML file.")
+    if bundle_root is not None:
+        bundle_root = bundle_root.expanduser().resolve()
+        if not bundle_root.is_dir() or not artifact.is_relative_to(bundle_root):
+            raise ValueError("Bundle root must be a directory containing the page.")
 
-
-def inspect(artifact: Path) -> dict[str, object]:
     parser = ArtifactParser()
     parser.feed(artifact.read_text(encoding="utf-8", errors="replace"))
     parser.close()
@@ -185,17 +189,44 @@ def inspect(artifact: Path) -> dict[str, object]:
         if len(errors) < MAX_ITEMS:
             errors.append(issue)
 
+    def check_file(line: int, kind: str, reference: str, target: Path) -> None:
+        if bundle_root is not None and not target.is_relative_to(bundle_root):
+            problem = "outside_bundle"
+        elif not target.is_file():
+            problem = "missing_linked_file" if kind == "link" else "missing_local_asset"
+        else:
+            return
+        add_error({"type": problem, "line": line, "asset_kind": kind,
+                   "reference": preview(reference), "resolved_path": preview(display_path(target))})
+
     for identifier, lines in parser.ids.items():
         if len(lines) > 1:
             add_error({"type": "duplicate_id", "id": preview(identifier),
                        "occurrences": len(lines), "lines": lines[:5]})
     checked_anchors = 0
+    checked_links = 0
     for line, href in parser.anchor_refs:
-        fragment = same_document_fragment(href, artifact, resolved_base)
-        if fragment is None:
+        parsed = split_url(href.strip())
+        if parsed is None or (not parsed.fragment and bundle_root is None):
+            continue
+        target = local_target(href, resolved_base)
+        if target is None:
+            continue
+        target = target.resolve()
+        if target != artifact or parsed.path.endswith("/"):
+            if bundle_root is None:
+                continue
+            # A trailing slash denotes a directory even when Path drops it.
+            if target.is_relative_to(bundle_root) and (parsed.path.endswith("/") or target.is_dir()):
+                continue
+            checked_links += 1
+            check_file(line, "link", href, target)
+            continue
+        fragment = unquote(parsed.fragment)
+        if not fragment or fragment.lower() == "top" or ":~:text=" in fragment:
             continue
         # Reveal routes slash-prefixed hashes through its JavaScript navigator.
-        if parser.has_reveal_deck and urlsplit(href).fragment.startswith("/"):
+        if parser.has_reveal_deck and parsed.fragment.startswith("/"):
             continue
         checked_anchors += 1
         if fragment not in parser.targets:
@@ -203,17 +234,16 @@ def inspect(artifact: Path) -> dict[str, object]:
                        "href": preview(href), "fragment": preview(fragment)})
     checked_assets = 0
     for line, kind, reference in parser.asset_refs:
-        target = local_target(reference, artifact, resolved_base)
+        target = local_target(reference, resolved_base)
         if target is None:
             continue
         checked_assets += 1
-        if not target.is_file():
-            add_error({"type": "missing_local_asset", "line": line, "asset_kind": kind,
-                       "reference": preview(reference), "resolved_path": preview(target)})
+        check_file(line, kind, reference, target.resolve() if bundle_root is not None else target)
 
     error_count = sum(counts.values())
     return {
-        "artifact": str(artifact),
+        "artifact": display_path(artifact),
+        **({"bundle_root": display_path(bundle_root)} if bundle_root is not None else {}),
         "status": "definite_structural_errors_found" if error_count else "no_definite_structural_errors",
         "summary": {
             "definite_error_count": error_count,
@@ -224,7 +254,8 @@ def inspect(artifact: Path) -> dict[str, object]:
             "skipped_asset_reference_count": len(parser.asset_refs) - checked_assets,
             "anchor_reference_count": len(parser.anchor_refs),
             "checked_same_document_anchor_count": checked_anchors,
-            "skipped_anchor_reference_count": len(parser.anchor_refs) - checked_anchors,
+            "checked_linked_file_count": checked_links,
+            "skipped_anchor_reference_count": len(parser.anchor_refs) - checked_anchors - checked_links,
         },
         "errors": {"items": errors, "omitted_count": max(0, error_count - len(errors))},
         "review_candidates": {
@@ -235,28 +266,36 @@ def inspect(artifact: Path) -> dict[str, object]:
             "visual": "Layout, clipping, legibility, and appearance were not inspected.",
             "interactive": "Navigation, scripts, widgets, lightboxes, and controls were not exercised.",
             "asset_scope": "Remote, root-relative, malformed, inline/data, srcset, dynamic, and CSS-contained asset URLs were not checked.",
-            "anchor_scope": "External, root-relative, malformed, #top, text-fragment, Reveal.js hash routes, and dynamically created targets were not checked.",
+            "anchor_scope": (
+                "Missing targets are reported against static HTML. Check targets created by JavaScript in the browser. "
+                "External, root-relative and malformed URLs, #top, text fragments and Reveal.js hash routes were skipped."
+            ),
+            "linked_files": (
+                "Only local file destinations were checked. Directory links, other pages' contents, fragments and query behavior were not inspected."
+                if bundle_root is not None else
+                "Links to other pages and downloads were not checked. Use --bundle-root for files delivered together on disk."
+            ),
         },
         "exit_code": 1 if error_count else 0,
     }
 
 
 def main(argv: list[str]) -> int:
+    bundle_root = None
+    if len(argv) == 4 and argv[1] == "--bundle-root":
+        bundle_root = Path(argv[2])
+        argv = [argv[0], argv[3]]
     if len(argv) != 2:
-        result = {"status": "input_error", "message": "Provide exactly one local HTML path.",
+        result = {"status": "input_error", "message": "Usage: check_html_artifact.py [--bundle-root DIR] PAGE.html",
                   "exit_code": 2}
     else:
-        artifact = Path(argv[1]).expanduser().resolve()
-        if artifact.suffix.lower() not in {".html", ".htm"} or not artifact.is_file():
-            result = {"artifact": str(artifact), "status": "input_error",
-                      "message": "Path must be a readable local HTML file.", "exit_code": 2}
-        else:
-            try:
-                result = inspect(artifact)
-            except (OSError, UnicodeError, ValueError) as exc:
-                result = {"artifact": str(artifact), "status": "input_error",
-                          "message": preview(exc), "exit_code": 2}
-    json.dump(result, sys.stdout, indent=2, ensure_ascii=False, sort_keys=True)
+        artifact = Path(argv[1])
+        try:
+            result = inspect(artifact, bundle_root)
+        except (OSError, RuntimeError, ValueError) as exc:
+            result = {"artifact": display_path(artifact), "status": "input_error",
+                      "message": preview(exc), "exit_code": 2}
+    json.dump(result, sys.stdout, indent=2, sort_keys=True)
     sys.stdout.write("\n")
     return int(result["exit_code"])
 

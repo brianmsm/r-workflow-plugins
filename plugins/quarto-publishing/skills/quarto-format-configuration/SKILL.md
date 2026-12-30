@@ -1,6 +1,6 @@
 ---
 name: quarto-format-configuration
-description: Use for configuring Quarto output-format YAML and format behavior across HTML, DOCX, PDF (LaTeX/Typst), revealjs/PPTX/Beamer slides, books, websites, manuscripts and ePub, including styles, templates, citations and extensions. Hand off rendered-artifact verification. Not for ordinary QMD authoring, project configuration, report narrative, computation strategy, or render troubleshooting.
+description: Configure Quarto output formats, including HTML components, JavaScript, widgets, CSS/SCSS and themes for reports and websites. Use for format YAML, templates, citations and extensions across HTML, DOCX, PDF (LaTeX/Typst), revealjs/PPTX/Beamer slides, books, manuscripts and ePub. Excludes project structure, navigation, ordinary QMD, narrative, computation strategy and render troubleshooting or verification.
 ---
 
 # Quarto Format Configuration
@@ -13,9 +13,8 @@ Choose format-specific Quarto options for the intended delivered artifact.
 - Review the `format:` block first, identify each requested output format, and check whether options are nested under the correct format key.
 - Keep authoring and project architecture out of scope unless a format option directly affects rendering or placement.
 - Review format options inside `_quarto.yml`, `_metadata.yml`, or document YAML only as format configuration; metadata architecture belongs to `quarto-project-configuration`.
-- Prefer built-in Quarto format options before custom mechanisms.
+- Prefer built-in Quarto features when they meet the delivery requirements. Keep a working custom component when it handles a requirement the built-in feature does not.
 - Check HTML foreground/background pairs in the active theme, including title, subtitle, captions, and generated diagram labels. Judge figure text at its displayed size at the intended reading widths, not its canvas size; reflow or split dense panels before shrinking the whole figure. Use the HTML reference below for theme controls and responsive choices.
-- Use CSS/SCSS, reference documents, LaTeX includes, Typst options, templates, custom formats, extensions, or Lua filters only when simpler format options are insufficient.
 - Be explicit about format limitations: HTML-specific features may not survive PDF, DOCX, PowerPoint, or ePub output.
 - When configuring HTML executive or executive-academic reports with figures that benefit from close inspection, enable lightbox treatment by default unless the user opts out or the image should remain inline or non-interactive. In review-only tasks, recommend the change without editing. Keep the base figure legible without enlargement and treat lightbox as an HTML-only enhancement.
 - Treat LaTeX PDF, Typst PDF, DOCX, revealjs, PowerPoint, and Beamer as related but distinct output systems with different option sets and constraints.
@@ -24,12 +23,18 @@ Choose format-specific Quarto options for the intended delivered artifact.
 - Use post-render scripts only when built-in Quarto options and reference documents are insufficient; keep them scoped, documented, idempotent, format-guarded, and verified.
 - Hand off to `quarto-render-troubleshooting` once the question is whether the rendered artifact actually looks, links, cites, or paginates correctly.
 
+## HTML reports and website pages
+
+For styling, keep the features the page depends on. Use scoped CSS for local adjustments and a [Bootstrap theme or SCSS](references/quarto-format-configuration.md#html-themes-and-branding) for shared design. Check navigation before disabling the theme. Site structure belongs to `quarto-project-configuration`.
+
+For [interactive components](references/html-components.md), choose among native controls, widgets, Observable JS and custom JavaScript by the required behavior and where it must run. Establish whether readers get a URL, a folder opened from disk or one self-contained file. Use HTML includes for shared scripts before adding a postprocessor. Check [resource loading](references/html-components.md#match-the-delivery) before promising offline use.
+
 ## Review Checklist
 
 1. Match the selected output format to the deliverable; do not tune a format the user has not requested.
 2. Place format options under the correct `format:` key at document, directory or project level without redesigning project metadata.
 3. Distinguish HTML, LaTeX PDF, Typst PDF, DOCX and presentation engines: CSS, reference documents, templating and interactive features are not interchangeable.
-4. Use built-in format options before CSS/SCSS, includes, postprocessors or custom extensions; keep any advanced addition scoped and justified.
+4. Keep custom styles, includes, postprocessors and extensions scoped to the outputs that need them.
 5. For HTML, check requested theme colors, responsive figures, code options, citations and appropriate lightbox behavior; enlargement does not certify ordinary-page legibility.
 6. For DOCX, assess styles, captions, tables, page/section layout and `reference-doc` limitations; for slides, choose revealjs/PPTX/Beamer by actual delivery needs.
 7. Confirm multiformat outputs do not overwrite each other and report any unsupported cross-format expectation. Rendered visual/interactivity checks belong to troubleshooting.
@@ -40,7 +45,7 @@ Choose format-specific Quarto options for the intended delivered artifact.
 - For Word styles and `reference-doc`, use [DOCX](references/quarto-format-configuration.md#docx). Set project render targets in `quarto-project-configuration`.
 - For format options, go to [HTML](references/quarto-format-configuration.md#html-output), [LaTeX PDF](references/quarto-format-configuration.md#pdf-via-latex), [Typst PDF](references/quarto-format-configuration.md#pdf-via-typst) or the [format index](references/quarto-format-configuration.md#contents).
 
-Read **both only** when the task genuinely spans both lookup needs; do not load the general format guide merely because a slide deck uses Quarto.
+Read only the relevant guidance. A slide deck does not require the general HTML guide merely because it uses Quarto.
 
 ## Anti-Scope
 
