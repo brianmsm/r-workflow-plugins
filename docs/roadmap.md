@@ -18,7 +18,7 @@ The twelve published plugins contain 35 skills. The counts below refer to the ca
 | [`r-meta-analysis`](../plugins/r-meta-analysis/) | Independent and nested study effects | 1 | 0.1.1 |
 | [`r-package-development`](../plugins/r-package-development/) | Package engineering, checks and release preparation | 1 | 0.1.0 |
 | [`rmarkdown-workflows`](../plugins/rmarkdown-workflows/) | Classic R Markdown maintenance and rendering | 1 | 0.1.0 |
-| [`quarto-publishing`](../plugins/quarto-publishing/) | Report setup, authoring, design, configuration, computation and render checks | 7 | 0.3.1 |
+| [`quarto-publishing`](../plugins/quarto-publishing/) | Report setup, authoring, design, websites, configuration, computation and render checks | 7 | 0.4.0 |
 | [`quarto-bento`](../plugins/quarto-bento/) | Bento application workflow, composition and recovery | 1 | 0.2.3 |
 
 ### Cross-Plugin Boundaries

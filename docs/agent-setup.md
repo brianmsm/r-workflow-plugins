@@ -86,7 +86,7 @@ agy plugin list --json
 | Plugin | Tagged GitHub directory |
 | --- | --- |
 | `quarto-bento` | [quarto-bento-v0.2.3](https://github.com/brianmsm/r-workflow-plugins/tree/quarto-bento-v0.2.3/plugins/quarto-bento) |
-| `quarto-publishing` | [quarto-publishing-v0.3.1](https://github.com/brianmsm/r-workflow-plugins/tree/quarto-publishing-v0.3.1/plugins/quarto-publishing) |
+| `quarto-publishing` | [quarto-publishing-v0.4.0](https://github.com/brianmsm/r-workflow-plugins/tree/quarto-publishing-v0.4.0/plugins/quarto-publishing) |
 | `r-analytic-core` | [r-analytic-core-v0.3.0](https://github.com/brianmsm/r-workflow-plugins/tree/r-analytic-core-v0.3.0/plugins/r-analytic-core) |
 | `r-applied-analysis` | [r-applied-analysis-v0.2.1](https://github.com/brianmsm/r-workflow-plugins/tree/r-applied-analysis-v0.2.1/plugins/r-applied-analysis) |
 | `r-data-wrangling` | [r-data-wrangling-v0.3.0](https://github.com/brianmsm/r-workflow-plugins/tree/r-data-wrangling-v0.3.0/plugins/r-data-wrangling) |
